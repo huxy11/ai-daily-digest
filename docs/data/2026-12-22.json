@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "generatedAt": "2026/12/22 12:26",
+  "generatedAt": "2026/12/22 13:09",
   "stats": {
     "total": 53,
     "repos": 15,
@@ -24,8 +24,8 @@
         "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 38803,
-        "metricLabel": "★ 38,803",
+        "metric": 38848,
+        "metricLabel": "★ 38,848",
         "publishedAt": "2026-12-15T00:03:35Z"
       },
       {
@@ -46,8 +46,8 @@
         "description": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
         "source": "GitHub",
         "language": "Rust",
-        "metric": 5033,
-        "metricLabel": "★ 5,033",
+        "metric": 5039,
+        "metricLabel": "★ 5,039",
         "publishedAt": "2026-12-15T09:45:49Z"
       },
       {
@@ -57,8 +57,8 @@
         "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 3335,
-        "metricLabel": "★ 3,335",
+        "metric": 3338,
+        "metricLabel": "★ 3,338",
         "publishedAt": "2026-12-10T15:21:20Z"
       },
       {
@@ -68,8 +68,8 @@
         "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 2865,
-        "metricLabel": "★ 2,865",
+        "metric": 2876,
+        "metricLabel": "★ 2,876",
         "publishedAt": "2026-12-18T20:56:48Z"
       },
       {
@@ -79,8 +79,8 @@
         "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
         "source": "GitHub",
         "language": "TypeScript",
-        "metric": 2676,
-        "metricLabel": "★ 2,676",
+        "metric": 2678,
+        "metricLabel": "★ 2,678",
         "publishedAt": "2026-12-10T07:24:56Z"
       },
       {
@@ -90,8 +90,8 @@
         "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
         "source": "GitHub",
         "language": "JavaScript",
-        "metric": 2533,
-        "metricLabel": "★ 2,533",
+        "metric": 2542,
+        "metricLabel": "★ 2,542",
         "publishedAt": "2026-12-16T14:01:50Z"
       },
       {
@@ -101,8 +101,8 @@
         "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
         "source": "GitHub",
         "language": "Python",
-        "metric": 2227,
-        "metricLabel": "★ 2,227",
+        "metric": 2226,
+        "metricLabel": "★ 2,226",
         "publishedAt": "2026-12-17T18:51:24Z"
       },
       {
@@ -112,8 +112,8 @@
         "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
         "source": "GitHub",
         "language": "TypeScript",
-        "metric": 2036,
-        "metricLabel": "★ 2,036",
+        "metric": 2043,
+        "metricLabel": "★ 2,043",
         "publishedAt": "2026-12-14T16:35:31Z"
       },
       {
@@ -123,8 +123,8 @@
         "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 1874,
-        "metricLabel": "★ 1,874",
+        "metric": 1876,
+        "metricLabel": "★ 1,876",
         "publishedAt": "2026-12-16T12:56:18Z"
       },
       {
@@ -134,8 +134,8 @@
         "description": "Uncensored AI image & video generator for adults (18+). Design a realistic or anime character, then get photos and short videos of them right in the chat. No GPU, no setup. Start free: https://dchai.in/g/github.com/sn",
         "source": "GitHub",
         "language": "",
-        "metric": 1782,
-        "metricLabel": "★ 1,782",
+        "metric": 1781,
+        "metricLabel": "★ 1,781",
         "publishedAt": "2026-12-15T16:38:48Z"
       },
       {
@@ -145,8 +145,8 @@
         "description": "AI girlfriend photo & video generator: create your own AI girlfriend or boyfriend, chat, and ask for custom photos and short videos. Realistic or anime, uncensored for 18+. Start free: https://dchai.in/g/github.com/sn",
         "source": "GitHub",
         "language": "",
-        "metric": 1743,
-        "metricLabel": "★ 1,743",
+        "metric": 1742,
+        "metricLabel": "★ 1,742",
         "publishedAt": "2026-12-15T16:19:47Z"
       },
       {
@@ -156,8 +156,8 @@
         "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
         "source": "GitHub",
         "language": "TypeScript",
-        "metric": 1681,
-        "metricLabel": "★ 1,681",
+        "metric": 1682,
+        "metricLabel": "★ 1,682",
         "publishedAt": "2026-12-19T21:14:14Z"
       },
       {
@@ -167,8 +167,8 @@
         "description": "Best AI For Generating Images And Videos For Free. Realistic results, fast generation, and millions already using it daily here: https://aicompaniondesk.com",
         "source": "GitHub",
         "language": "",
-        "metric": 1449,
-        "metricLabel": "★ 1,449",
+        "metric": 1448,
+        "metricLabel": "★ 1,448",
         "publishedAt": "2026-12-18T16:12:00Z"
       },
       {
@@ -178,8 +178,8 @@
         "description": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
         "source": "GitHub",
         "language": "",
-        "metric": 1398,
-        "metricLabel": "★ 1,398",
+        "metric": 1399,
+        "metricLabel": "★ 1,399",
         "publishedAt": "2026-12-11T06:47:32Z"
       }
     ],
@@ -189,11 +189,11 @@
         "title": "Goodbye, Anthropic",
         "url": "https://verne.sh/goodbye-anthropic/",
         "hnUrl": "https://news.ycombinator.com/item?id=50983207",
-        "description": "1720 points · 901 comments",
+        "description": "1723 points · 903 comments",
         "source": "Hacker News",
-        "metric": 1720,
-        "metricLabel": "▲ 1720",
-        "comments": 901,
+        "metric": 1723,
+        "metricLabel": "▲ 1723",
+        "comments": 903,
         "publishedAt": "2026-12-20T23:50:36Z"
       },
       {
@@ -201,11 +201,11 @@
         "title": "I hope Anthropic don’t bring an end to our luck",
         "url": "https://simmsreeve.com/blog/lucky/",
         "hnUrl": "https://news.ycombinator.com/item?id=50991352",
-        "description": "874 points · 457 comments",
+        "description": "875 points · 458 comments",
         "source": "Hacker News",
-        "metric": 874,
-        "metricLabel": "▲ 874",
-        "comments": 457,
+        "metric": 875,
+        "metricLabel": "▲ 875",
+        "comments": 458,
         "publishedAt": "2026-12-21T14:47:45Z"
       },
       {
@@ -225,27 +225,39 @@
         "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
         "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
         "hnUrl": "https://news.ycombinator.com/item?id=50983657",
-        "description": "598 points · 218 comments",
+        "description": "599 points · 218 comments",
         "source": "Hacker News",
-        "metric": 598,
-        "metricLabel": "▲ 598",
+        "metric": 599,
+        "metricLabel": "▲ 599",
         "comments": 218,
         "publishedAt": "2026-12-21T00:41:17Z"
       },
       {
         "id": "hn-5",
+        "title": "Upload your agent logs to accelerate open-source LLM research",
+        "url": "https://commontraces.org/",
+        "hnUrl": "https://news.ycombinator.com/item?id=50996047",
+        "description": "584 points · 229 comments",
+        "source": "Hacker News",
+        "metric": 584,
+        "metricLabel": "▲ 584",
+        "comments": 229,
+        "publishedAt": "2026-12-21T19:52:37Z"
+      },
+      {
+        "id": "hn-6",
         "title": "OpenAI Voyager",
         "url": "https://openai.com/index/voyager/",
         "hnUrl": "https://news.ycombinator.com/item?id=50990681",
-        "description": "576 points · 401 comments",
+        "description": "584 points · 401 comments",
         "source": "Hacker News",
-        "metric": 576,
-        "metricLabel": "▲ 576",
+        "metric": 584,
+        "metricLabel": "▲ 584",
         "comments": 401,
         "publishedAt": "2026-12-21T13:58:01Z"
       },
       {
-        "id": "hn-6",
+        "id": "hn-7",
         "title": "Anthropic's developer backlash has officially broken a GitHub record",
         "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
         "hnUrl": "https://news.ycombinator.com/item?id=50983734",
@@ -257,28 +269,16 @@
         "publishedAt": "2026-12-21T00:50:08Z"
       },
       {
-        "id": "hn-7",
+        "id": "hn-8",
         "title": "Anthropic to block Claude from being used to pretrain new AI models",
         "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
         "hnUrl": "https://news.ycombinator.com/item?id=50984048",
-        "description": "564 points · 129 comments",
+        "description": "564 points · 130 comments",
         "source": "Hacker News",
         "metric": 564,
         "metricLabel": "▲ 564",
-        "comments": 129,
+        "comments": 130,
         "publishedAt": "2026-12-21T01:30:52Z"
-      },
-      {
-        "id": "hn-8",
-        "title": "Upload your agent logs to accelerate open-source LLM research",
-        "url": "https://commontraces.org/",
-        "hnUrl": "https://news.ycombinator.com/item?id=50996047",
-        "description": "552 points · 68 comments",
-        "source": "Hacker News",
-        "metric": 552,
-        "metricLabel": "▲ 552",
-        "comments": 68,
-        "publishedAt": "2026-12-21T19:52:37Z"
       },
       {
         "id": "hn-9",
@@ -297,10 +297,10 @@
         "title": "GPT‑Ada helps physicists make progress on decades-old problems",
         "url": "https://openai.com/index/gpt-ada-physics/",
         "hnUrl": "https://news.ycombinator.com/item?id=50990663",
-        "description": "350 points · 163 comments",
+        "description": "353 points · 163 comments",
         "source": "Hacker News",
-        "metric": 350,
-        "metricLabel": "▲ 350",
+        "metric": 353,
+        "metricLabel": "▲ 353",
         "comments": 163,
         "publishedAt": "2026-12-21T13:56:21Z"
       },
@@ -309,10 +309,10 @@
         "title": "EY study finds AI value is lost where work hasn’t been redesigned",
         "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
         "hnUrl": "https://news.ycombinator.com/item?id=50984235",
-        "description": "320 points · 221 comments",
+        "description": "321 points · 221 comments",
         "source": "Hacker News",
-        "metric": 320,
-        "metricLabel": "▲ 320",
+        "metric": 321,
+        "metricLabel": "▲ 321",
         "comments": 221,
         "publishedAt": "2026-12-21T01:58:31Z"
       },
@@ -321,10 +321,10 @@
         "title": "Anthropic designed Rattle to prevent ML research",
         "url": "https://twitter.com/macintogdev/status/2134722652149358923",
         "hnUrl": "https://news.ycombinator.com/item?id=50984921",
-        "description": "301 points · 99 comments",
+        "description": "303 points · 99 comments",
         "source": "Hacker News",
-        "metric": 301,
-        "metricLabel": "▲ 301",
+        "metric": 303,
+        "metricLabel": "▲ 303",
         "comments": 99,
         "publishedAt": "2026-12-21T03:09:08Z"
       },
@@ -333,35 +333,35 @@
         "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
         "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
         "hnUrl": "https://news.ycombinator.com/item?id=50992330",
-        "description": "289 points · 88 comments",
+        "description": "293 points · 88 comments",
         "source": "Hacker News",
-        "metric": 289,
-        "metricLabel": "▲ 289",
+        "metric": 293,
+        "metricLabel": "▲ 293",
         "comments": 88,
         "publishedAt": "2026-12-21T15:50:02Z"
       },
       {
         "id": "hn-14",
-        "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
-        "url": "https://words.filippo.io/yubikey-agent-pqc/",
-        "hnUrl": "https://news.ycombinator.com/item?id=50984249",
-        "description": "221 points · 46 comments",
+        "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+        "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51000839",
+        "description": "264 points · 109 comments",
         "source": "Hacker News",
-        "metric": 221,
-        "metricLabel": "▲ 221",
-        "comments": 46,
-        "publishedAt": "2026-12-21T01:59:29Z"
+        "metric": 264,
+        "metricLabel": "▲ 264",
+        "comments": 109,
+        "publishedAt": "2026-12-22T02:18:16Z"
       },
       {
         "id": "hn-15",
         "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
         "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
         "hnUrl": "https://news.ycombinator.com/item?id=50999634",
-        "description": "196 points · 39 comments",
+        "description": "229 points · 42 comments",
         "source": "Hacker News",
-        "metric": 196,
-        "metricLabel": "▲ 196",
-        "comments": 39,
+        "metric": 229,
+        "metricLabel": "▲ 229",
+        "comments": 42,
         "publishedAt": "2026-12-22T00:09:39Z"
       }
     ],
@@ -372,8 +372,8 @@
         "url": "https://huggingface.co/papers/2612.12272",
         "description": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learni...",
         "source": "HF Papers",
-        "metric": 141,
-        "metricLabel": "⬆ 141",
+        "metric": 142,
+        "metricLabel": "⬆ 142",
         "publishedAt": "2026-12-07T19:00:00.000Z"
       },
       {
@@ -402,22 +402,12 @@
         "url": "https://huggingface.co/papers/2612.19990",
         "description": "Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can video generation models really learn to reason through post-...",
         "source": "HF Papers",
-        "metric": 60,
-        "metricLabel": "⬆ 60",
+        "metric": 61,
+        "metricLabel": "⬆ 61",
         "publishedAt": "2026-12-11T19:00:00.000Z"
       },
       {
         "id": "hf-5",
-        "title": "FEAL: The First Exam for Agentic Laboratories",
-        "url": "https://huggingface.co/papers/2612.25628",
-        "description": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize wh...",
-        "source": "HF Papers",
-        "metric": 55,
-        "metricLabel": "⬆ 55",
-        "publishedAt": "2026-12-14T19:00:00.000Z"
-      },
-      {
-        "id": "hf-6",
         "title": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
         "url": "https://huggingface.co/papers/2612.28863",
         "description": "Modern software and terminal agents are post-trained and evaluated inside uniform \"greenhouse\" containers with permissive defaults, creating a structural train-inference environment mismatch that hides whether models can genuinely adapt to heterogeneous hos...",
@@ -427,7 +417,7 @@
         "publishedAt": "2026-12-16T19:00:00.000Z"
       },
       {
-        "id": "hf-7",
+        "id": "hf-6",
         "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
         "url": "https://huggingface.co/papers/2612.29491",
         "description": "Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step probl...",
@@ -437,7 +427,7 @@
         "publishedAt": "2026-12-16T19:00:00.000Z"
       },
       {
-        "id": "hf-8",
+        "id": "hf-7",
         "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
         "url": "https://huggingface.co/papers/2612.31262",
         "description": "While autonomous agents increasingly master software code and symbolic reasoning, synthesizing physical hardware remains an uncrossed chasm. Real-world printed circuit boards (PCBs) require agents to jointly navigate discrete spatial placement and continuou...",
@@ -445,6 +435,16 @@
         "metric": 32,
         "metricLabel": "⬆ 32",
         "publishedAt": "2026-12-17T19:00:00.000Z"
+      },
+      {
+        "id": "hf-8",
+        "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+        "url": "https://huggingface.co/papers/2612.18102",
+        "description": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism. M...",
+        "source": "HF Papers",
+        "metric": 23,
+        "metricLabel": "⬆ 23",
+        "publishedAt": "2026-12-10T19:00:00.000Z"
       },
       {
         "id": "hf-9",
@@ -478,13 +478,13 @@
       },
       {
         "id": "hf-12",
-        "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
-        "url": "https://huggingface.co/papers/2612.18102",
-        "description": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism. M...",
+        "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+        "url": "https://huggingface.co/papers/2612.28290",
+        "description": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill ga...",
         "source": "HF Papers",
-        "metric": 15,
-        "metricLabel": "⬆ 15",
-        "publishedAt": "2026-12-10T19:00:00.000Z"
+        "metric": 14,
+        "metricLabel": "⬆ 14",
+        "publishedAt": "2026-12-17T04:52:55.000Z"
       }
     ],
     "news": [
