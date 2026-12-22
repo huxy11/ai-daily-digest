@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "generatedAt": "2026/12/22 13:09",
+  "generatedAt": "2026/12/22 13:21",
   "stats": {
     "total": 53,
     "repos": 15,
@@ -24,8 +24,8 @@
         "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 38848,
-        "metricLabel": "★ 38,848",
+        "metric": 38860,
+        "metricLabel": "★ 38,860",
         "publishedAt": "2026-12-15T00:03:35Z"
       },
       {
@@ -35,8 +35,8 @@
         "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 8359,
-        "metricLabel": "★ 8,359",
+        "metric": 8360,
+        "metricLabel": "★ 8,360",
         "publishedAt": "2026-12-10T16:25:28Z"
       },
       {
@@ -68,8 +68,8 @@
         "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 2876,
-        "metricLabel": "★ 2,876",
+        "metric": 2880,
+        "metricLabel": "★ 2,880",
         "publishedAt": "2026-12-18T20:56:48Z"
       },
       {
@@ -79,8 +79,8 @@
         "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
         "source": "GitHub",
         "language": "TypeScript",
-        "metric": 2678,
-        "metricLabel": "★ 2,678",
+        "metric": 2679,
+        "metricLabel": "★ 2,679",
         "publishedAt": "2026-12-10T07:24:56Z"
       },
       {
@@ -112,8 +112,8 @@
         "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
         "source": "GitHub",
         "language": "TypeScript",
-        "metric": 2043,
-        "metricLabel": "★ 2,043",
+        "metric": 2047,
+        "metricLabel": "★ 2,047",
         "publishedAt": "2026-12-14T16:35:31Z"
       },
       {
@@ -123,8 +123,8 @@
         "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
         "source": "GitHub",
         "language": "Python",
-        "metric": 1876,
-        "metricLabel": "★ 1,876",
+        "metric": 1879,
+        "metricLabel": "★ 1,879",
         "publishedAt": "2026-12-16T12:56:18Z"
       },
       {
@@ -156,8 +156,8 @@
         "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
         "source": "GitHub",
         "language": "TypeScript",
-        "metric": 1682,
-        "metricLabel": "★ 1,682",
+        "metric": 1684,
+        "metricLabel": "★ 1,684",
         "publishedAt": "2026-12-19T21:14:14Z"
       },
       {
@@ -178,8 +178,8 @@
         "description": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
         "source": "GitHub",
         "language": "",
-        "metric": 1399,
-        "metricLabel": "★ 1,399",
+        "metric": 1400,
+        "metricLabel": "★ 1,400",
         "publishedAt": "2026-12-11T06:47:32Z"
       }
     ],
@@ -189,10 +189,10 @@
         "title": "Goodbye, Anthropic",
         "url": "https://verne.sh/goodbye-anthropic/",
         "hnUrl": "https://news.ycombinator.com/item?id=50983207",
-        "description": "1723 points · 903 comments",
+        "description": "1726 points · 903 comments",
         "source": "Hacker News",
-        "metric": 1723,
-        "metricLabel": "▲ 1723",
+        "metric": 1726,
+        "metricLabel": "▲ 1726",
         "comments": 903,
         "publishedAt": "2026-12-20T23:50:36Z"
       },
@@ -201,10 +201,10 @@
         "title": "I hope Anthropic don’t bring an end to our luck",
         "url": "https://simmsreeve.com/blog/lucky/",
         "hnUrl": "https://news.ycombinator.com/item?id=50991352",
-        "description": "875 points · 458 comments",
+        "description": "876 points · 458 comments",
         "source": "Hacker News",
-        "metric": 875,
-        "metricLabel": "▲ 875",
+        "metric": 876,
+        "metricLabel": "▲ 876",
         "comments": 458,
         "publishedAt": "2026-12-21T14:47:45Z"
       },
@@ -237,11 +237,11 @@
         "title": "Upload your agent logs to accelerate open-source LLM research",
         "url": "https://commontraces.org/",
         "hnUrl": "https://news.ycombinator.com/item?id=50996047",
-        "description": "584 points · 229 comments",
+        "description": "589 points · 230 comments",
         "source": "Hacker News",
-        "metric": 584,
-        "metricLabel": "▲ 584",
-        "comments": 229,
+        "metric": 589,
+        "metricLabel": "▲ 589",
+        "comments": 230,
         "publishedAt": "2026-12-21T19:52:37Z"
       },
       {
@@ -249,10 +249,10 @@
         "title": "OpenAI Voyager",
         "url": "https://openai.com/index/voyager/",
         "hnUrl": "https://news.ycombinator.com/item?id=50990681",
-        "description": "584 points · 401 comments",
+        "description": "587 points · 401 comments",
         "source": "Hacker News",
-        "metric": 584,
-        "metricLabel": "▲ 584",
+        "metric": 587,
+        "metricLabel": "▲ 587",
         "comments": 401,
         "publishedAt": "2026-12-21T13:58:01Z"
       },
@@ -333,10 +333,10 @@
         "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
         "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
         "hnUrl": "https://news.ycombinator.com/item?id=50992330",
-        "description": "293 points · 88 comments",
+        "description": "295 points · 88 comments",
         "source": "Hacker News",
-        "metric": 293,
-        "metricLabel": "▲ 293",
+        "metric": 295,
+        "metricLabel": "▲ 295",
         "comments": 88,
         "publishedAt": "2026-12-21T15:50:02Z"
       },
@@ -345,11 +345,11 @@
         "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
         "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
         "hnUrl": "https://news.ycombinator.com/item?id=51000839",
-        "description": "264 points · 109 comments",
+        "description": "283 points · 116 comments",
         "source": "Hacker News",
-        "metric": 264,
-        "metricLabel": "▲ 264",
-        "comments": 109,
+        "metric": 283,
+        "metricLabel": "▲ 283",
+        "comments": 116,
         "publishedAt": "2026-12-22T02:18:16Z"
       },
       {
@@ -357,10 +357,10 @@
         "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
         "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
         "hnUrl": "https://news.ycombinator.com/item?id=50999634",
-        "description": "229 points · 42 comments",
+        "description": "238 points · 42 comments",
         "source": "Hacker News",
-        "metric": 229,
-        "metricLabel": "▲ 229",
+        "metric": 238,
+        "metricLabel": "▲ 238",
         "comments": 42,
         "publishedAt": "2026-12-22T00:09:39Z"
       }
