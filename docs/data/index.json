@@ -3,8 +3,8 @@
     "date": "2026-12-23",
     "total": 79,
     "agentMemory": 18,
-    "headline": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
-    "llmEnabled": false
+    "headline": "记忆架构聚焦版本与遗忘治理，NVIDIA开源NOCA桌面智能体",
+    "llmEnabled": true
   },
   {
     "date": "2026-12-22",
