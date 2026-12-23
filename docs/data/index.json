@@ -1,7 +1,15 @@
 [
   {
+    "date": "2026-12-23",
+    "total": 79,
+    "agentMemory": 18,
+    "headline": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+    "llmEnabled": false
+  },
+  {
     "date": "2026-12-22",
     "total": 53,
+    "agentMemory": 0,
     "headline": "Claude 5.6发布伴争议，OpenAI启动Voyager",
     "llmEnabled": true
   }
