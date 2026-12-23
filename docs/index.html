@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Daily Digest · 每日 AI 情报</title>
+  <title>AI Daily Digest · Agent 记忆架构 & 每日 AI 情报</title>
   <style>
     :root {
       --bg: #f7f8fa;
@@ -13,7 +13,12 @@
       --text: #111827;
       --muted: #6b7280;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --mem-accent: #7c3aed;
+      --mem-soft: rgba(124, 58, 237, 0.07);
+      --mem-border: rgba(124, 58, 237, 0.28);
+      --mem-tag-bg: rgba(124, 58, 237, 0.12);
+      --mem-tag-text: #6d28d9;
       --badge-bg: #eef2ff;
       --badge-text: #3730a3;
       --radius: 12px;
@@ -29,6 +34,11 @@
         --muted: #9ca3af;
         --accent: #60a5fa;
         --accent-soft: rgba(96, 165, 250, 0.14);
+        --mem-accent: #a78bfa;
+        --mem-soft: rgba(167, 139, 250, 0.1);
+        --mem-border: rgba(167, 139, 250, 0.32);
+        --mem-tag-bg: rgba(167, 139, 250, 0.16);
+        --mem-tag-text: #ddd6fe;
         --badge-bg: rgba(99, 102, 241, 0.18);
         --badge-text: #c7d2fe;
         --shadow: none;
@@ -43,6 +53,11 @@
       --muted: #9ca3af;
       --accent: #60a5fa;
       --accent-soft: rgba(96, 165, 250, 0.14);
+      --mem-accent: #a78bfa;
+      --mem-soft: rgba(167, 139, 250, 0.1);
+      --mem-border: rgba(167, 139, 250, 0.32);
+      --mem-tag-bg: rgba(167, 139, 250, 0.16);
+      --mem-tag-text: #ddd6fe;
       --badge-bg: rgba(99, 102, 241, 0.18);
       --badge-text: #c7d2fe;
       --shadow: none;
@@ -58,7 +73,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 24px 18px 64px;
     }
@@ -115,7 +130,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
     .summary-card .headline {
@@ -132,17 +147,43 @@
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       font-size: 12px;
       color: var(--muted);
       margin-top: 10px;
+    }
+
+    .memory-focus-box {
+      background: var(--mem-soft);
+      border: 1px solid var(--mem-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .memory-focus-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .memory-focus-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--mem-accent);
+      margin: 0;
+    }
+    .memory-insight {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text);
     }
 
     .tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin: 20px 0 18px;
     }
     .tab {
       padding: 6px 12px;
@@ -152,9 +193,17 @@
       font-size: 13px;
       cursor: pointer;
     }
+    .tab.mem-tab {
+      border-color: var(--mem-border);
+    }
     .tab.active {
       background: var(--accent);
       border-color: var(--accent);
+      color: #fff;
+    }
+    .tab.mem-tab.active {
+      background: var(--mem-accent);
+      border-color: var(--mem-accent);
       color: #fff;
     }
 
@@ -168,7 +217,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 12px;
     }
     .list {
@@ -184,7 +233,11 @@
       box-shadow: var(--shadow);
       transition: border-color 0.15s ease;
     }
+    .card.mem-card {
+      border-color: var(--mem-border);
+    }
     .card:hover { border-color: var(--accent); }
+    .card.mem-card:hover { border-color: var(--mem-accent); }
     .card-head {
       display: flex;
       align-items: flex-start;
@@ -199,6 +252,7 @@
       word-break: break-word;
     }
     .card a.title:hover { color: var(--accent); }
+    .card.mem-card a.title:hover { color: var(--mem-accent); }
     .badge {
       flex-shrink: 0;
       font-size: 12px;
@@ -207,6 +261,20 @@
       background: var(--badge-bg);
       color: var(--badge-text);
       white-space: nowrap;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .mem-tag {
+      font-size: 11.5px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--mem-tag-bg);
+      color: var(--mem-tag-text);
+      font-weight: 500;
     }
     .card .zh {
       margin: 6px 0 0;
@@ -222,6 +290,7 @@
     .card .foot {
       margin-top: 8px;
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       font-size: 12px;
       color: var(--muted);
@@ -243,11 +312,11 @@
     <header>
       <div class="brand">
         <h1>AI Daily Digest</h1>
-        <p>每日 08:00 自动聚合 · 开源 Repo / Hacker News / HF Papers / AI Lab 资讯</p>
+        <p>Agent & 记忆架构专项 + 全领域 AI 动态 · arXiv / GitHub Trending / HF Papers / HN / AI Lab</p>
       </div>
       <div class="controls">
         <select id="dateSelect" aria-label="选择日期"></select>
-        <input id="searchInput" type="search" placeholder="筛选关键词..." />
+        <input id="searchInput" type="search" placeholder="筛选 memory / graph / kv..." />
         <button id="themeBtn" type="button" title="切换深浅色">🌓</button>
       </div>
     </header>
@@ -273,7 +342,10 @@
       state.index = await res.json();
       const sel = document.getElementById("dateSelect");
       sel.innerHTML = state.index
-        .map((d) => `<option value="${esc(d.date)}">${esc(d.date)} (${d.total})</option>`)
+        .map((d) => {
+          const memLabel = d.agentMemory ? ` · 🧠${d.agentMemory}` : "";
+          return `<option value="${esc(d.date)}">${esc(d.date)} (${d.total}${memLabel})</option>`;
+        })
         .join("");
 
       const params = new URLSearchParams(location.search);
@@ -296,24 +368,32 @@
       const q = state.query.trim().toLowerCase();
       if (!q) return items;
       return items.filter((it) =>
-        `${it.title} ${it.description || ""} ${it.zhSummary || ""} ${it.source || ""} ${it.language || ""}`
+        `${it.title} ${it.description || ""} ${it.zhSummary || ""} ${it.source || ""} ${it.language || ""} ${(it.tags || []).join(" ")}`
           .toLowerCase()
           .includes(q)
       );
     }
 
-    function renderCard(it) {
+    function renderTags(tags = []) {
+      if (!tags.length) return "";
+      return `<div class="tag-row">${tags.map((t) => `<span class="mem-tag">${esc(t)}</span>`).join("")}</div>`;
+    }
+
+    function renderCard(it, isMemorySection = false) {
+      const isMem = isMemorySection || (it.memoryScore || 0) >= 4;
       return `
-        <article class="card">
+        <article class="card ${isMem ? "mem-card" : ""}">
           <div class="card-head">
             <a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
             <span class="badge">${esc(it.metricLabel || it.source)}</span>
           </div>
+          ${renderTags(it.tags)}
           ${it.zhSummary ? `<p class="zh">${esc(it.zhSummary)}</p>` : ""}
           ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
           <div class="foot">
             <span>${esc(it.source)}</span>
             ${it.language ? `<span>${esc(it.language)}</span>` : ""}
+            ${it.pdfUrl ? `<a href="${esc(it.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
             ${it.hnUrl ? `<a href="${esc(it.hnUrl)}" target="_blank" rel="noopener noreferrer">HN 讨论</a>` : ""}
           </div>
         </article>
@@ -324,17 +404,19 @@
       const d = state.digest;
       if (!d) return;
 
+      const memItems = filterItems(d.sections?.agentMemory || []);
       const sections = [
-        { key: "repos", label: "热门开源 Repo", items: filterItems(d.sections.repos || []) },
-        { key: "hackernews", label: "社区热议 HN", items: filterItems(d.sections.hackernews || []) },
-        { key: "papers", label: "前沿论文 HF", items: filterItems(d.sections.papers || []) },
-        { key: "news", label: "官方博客与资讯", items: filterItems(d.sections.news || []) },
+        { key: "agentMemory", label: "🧠 Agent & 记忆架构", items: memItems, isMem: true },
+        { key: "repos", label: "热门开源 Repo", items: filterItems(d.sections?.repos || []) },
+        { key: "hackernews", label: "社区热议 HN", items: filterItems(d.sections?.hackernews || []) },
+        { key: "papers", label: "前沿论文 HF", items: filterItems(d.sections?.papers || []) },
+        { key: "news", label: "官方博客与资讯", items: filterItems(d.sections?.news || []) },
       ];
 
       let html = "";
 
       if (!d.llm?.enabled) {
-        html += `<div class="banner">当前为规则聚合模式。在仓库 <b>Settings → Secrets → Actions</b> 配置 <code>LLM_API_KEY</code>（以及可选的 <code>LLM_BASE_URL</code> / <code>LLM_MODEL</code>）即可开启每日 AI 中文总结与精选。</div>`;
+        html += `<div class="banner">当前为规则聚合模式。在仓库 <b>Settings → Secrets → Actions</b> 配置 <code>LLM_API_KEY</code>（以及可选的 <code>LLM_BASE_URL</code> / <code>LLM_MODEL</code>）即可开启每日 AI 中文总结与记忆架构深度拆解。</div>`;
       }
 
       html += `
@@ -349,13 +431,46 @@
             <span>日期：${esc(d.date)}</span>
             <span>更新：${esc(d.generatedAt)} (UTC+8)</span>
             <span>总计：${d.stats?.total || 0} 条</span>
+            ${d.stats?.agentMemory ? `<span>🧠 记忆架构专项：${d.stats.agentMemory} 条</span>` : ""}
             ${d.llm?.enabled ? `<span>模型：${esc(d.llm.model)}</span>` : ""}
           </div>
         </section>
       `;
 
+      // Agent & 记忆架构研究焦点卡片
+      const hasMemFocus = d.llm?.memory_insight || d.llm?.memory_picks?.length;
+      if (hasMemFocus && (state.tab === "all" || state.tab === "agentMemory") && !state.query) {
+        html += `
+          <section class="memory-focus-box">
+            <div class="memory-focus-head">
+              <p class="memory-focus-title">🧠 Agent 记忆架构 & 上下文工程 · 研究观察</p>
+            </div>
+            ${d.llm?.memory_insight ? `<p class="memory-insight">${esc(d.llm.memory_insight)}</p>` : ""}
+            ${
+              d.llm?.memory_picks?.length
+                ? `<div class="grid">${d.llm.memory_picks
+                    .map(
+                      (p) => `
+                        <article class="card mem-card">
+                          <div class="card-head">
+                            <a class="title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
+                            <span class="badge">${esc(p.metricLabel || p.source)}</span>
+                          </div>
+                          ${renderTags(p.tags)}
+                          <p class="zh">${esc(p.architecture_takeaway)}</p>
+                          <div class="foot"><span>${esc(p.source)}</span></div>
+                        </article>
+                      `
+                    )
+                    .join("")}</div>`
+                : ""
+            }
+          </section>
+        `;
+      }
+
       if (d.llm?.highlights?.length && state.tab === "all" && !state.query) {
-        html += `<div class="section-title">🔥 今日精选</div><div class="grid">`;
+        html += `<div class="section-title">🔥 全领域今日精选</div><div class="grid">`;
         for (const h of d.llm.highlights) {
           html += `
             <article class="card">
@@ -373,13 +488,17 @@
 
       const tabDefs = [
         { key: "all", label: `全部 (${sections.reduce((n, s) => n + s.items.length, 0)})` },
-        ...sections.map((s) => ({ key: s.key, label: `${s.label} (${s.items.length})` })),
+        ...sections.map((s) => ({
+          key: s.key,
+          label: `${s.label} (${s.items.length})`,
+          isMem: Boolean(s.isMem),
+        })),
       ];
 
       html += `<div class="tabs">${tabDefs
         .map(
           (t) =>
-            `<button class="tab ${state.tab === t.key ? "active" : ""}" data-tab="${t.key}">${esc(t.label)}</button>`
+            `<button class="tab ${t.isMem ? "mem-tab" : ""} ${state.tab === t.key ? "active" : ""}" data-tab="${t.key}">${esc(t.label)}</button>`
         )
         .join("")}</div>`;
 
@@ -391,7 +510,7 @@
         if (!s.items.length) continue;
         renderedAny = true;
         html += `<div class="section-title">${esc(s.label)}</div><div class="list">${s.items
-          .map(renderCard)
+          .map((it) => renderCard(it, Boolean(s.isMem)))
           .join("")}</div>`;
       }
       if (!renderedAny) {
