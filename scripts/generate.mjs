@@ -601,11 +601,11 @@ async function summarizeWithLlm(date, sections) {
   const model = (process.env.LLM_MODEL || "gpt-4o-mini").trim();
 
   const compactItems = [
-    ...sections.agentMemory.slice(0, 14),
-    ...sections.repos.slice(0, 8),
-    ...sections.hackernews.slice(0, 8),
-    ...sections.papers.slice(0, 8),
-    ...sections.news.slice(0, 8),
+    ...sections.agentMemory.slice(0, 12),
+    ...sections.repos.slice(0, 7),
+    ...sections.hackernews.slice(0, 7),
+    ...sections.papers.slice(0, 6),
+    ...sections.news.slice(0, 6),
   ].map((it) => ({
     id: it.id,
     section: it.id.startsWith("mem-") ? "agent_memory" : "general",
@@ -613,7 +613,7 @@ async function summarizeWithLlm(date, sections) {
     title: it.title,
     metric: it.metricLabel,
     tags: it.tags || [],
-    description: (it.description || "").slice(0, 200),
+    description: (it.description || "").slice(0, 170),
     url: it.url,
   }));
 
@@ -656,7 +656,7 @@ async function summarizeWithLlm(date, sections) {
         ],
       }),
     },
-    60000
+    180000
   );
 
   const data = await res.json();
