@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-24",
+    "total": 79,
+    "agentMemory": 18,
+    "headline": "记忆架构迈向数据库治理，英伟达开源NOCA，Claude新政引热议",
+    "llmEnabled": true
+  },
+  {
     "date": "2026-12-23",
     "total": 79,
     "agentMemory": 18,

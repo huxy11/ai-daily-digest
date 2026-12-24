@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-23",
-  "generatedAt": "2026/12/23 11:50",
+  "date": "2026-12-24",
+  "generatedAt": "2026/12/24 11:53",
   "stats": {
     "total": 79,
     "agentMemory": 18,
@@ -12,55 +12,42 @@
   "llm": {
     "enabled": true,
     "model": "gemini-4-neon",
-    "headline": "长程记忆深化版本与遗忘控制，NOCA开源，Claude护栏引争议",
+    "headline": "记忆架构迈向数据库治理，英伟达开源NOCA，Claude新政引热议",
     "executive_summary": [
-      "Agent记忆架构迎来密集突破：arXiv单日涌现多篇长程记忆论文，研究重心从朴素向量检索转向5W分层可审计过滤（TAGGRAPH v2）、范围完备检索（RepeatMem）、版本状态重构（T-MEM）与三级遗忘基准（AgentForgetBench）。",
-      "电脑操作智能体与基础设施生态升温：NVIDIA开源隔离环境桌面/终端Agent框架NOCA单日暴涨2518星，DeepSeek分布式文件系统3FS持续攀升，同时MiniSkydive与Intellect-4分别推进全双工交互与长程RL协同设计。",
-      "前沿实验室加速垂直落地与安全治理：OpenAI发布搭载GPT-6.3 Astra的金融服务版ChatGPT并更新“安全案例”决策机制，Mistral推出面向科学研究的Mistral Discovery，DeepMind披露AI Agent实时安全监督代理。",
-      "Anthropic安全护栏引发开发者集体反弹：Hacker News多条高赞热帖集中抨击Claude与Opus 5.6在自有网站XSS审计、个人家谱查询等正常任务中的过度拦截，触发Max退订与向替代编程Agent迁移的讨论潮。"
+      "Agent 记忆架构正加速从朴素向量检索迈向系统级治理：今日集中涌现数据库负载建模、查询无关冲突消解、版本感知检索、专用记忆写入器及上下文编译器等多维进展。",
+      "开源计算机操控与工程代理工具链爆发：NVIDIA 开源面向隔离桌面与终端环境的计算机代理 NOCA（单日暴涨近三千星），网站逆向 API 客户端等编码代理生态工具热度高涨。",
+      "闭源前沿模型策略引发开发者强烈反弹：HN 热榜密集讨论 Claude 过度拒答、Claude 5.6 取消 JSON 强保证且失败照常计费，以及 Cloudflare 移除了不训练数据的公开承诺。",
+      "多智能体涌现行为与 AI4Math 纵深推进：OpenAI 揭示多智能体团队的意外社交与创作行为及其对齐风险，Anthropic 展示基于 Lean 形式化量子拓扑学数学库的工具链实践。"
     ],
-    "memory_insight": "今日 Agent 记忆架构研究呈现出清晰的“去朴素 RAG 化”与“全生命周期治理”趋势：一方面，学术界正系统性修补稠密嵌入检索在长程交互中的召回盲区，通过 5W 分层图谱过滤（TAGGRAPH v2）、范围完备检索（RepeatMem）、结构保持框架（Super-Mem）与跨版本状态重构（T-MEM），破解证据碎片化与事实演化漂移难题；另一方面，记忆系统的底层工程基建加速成型，从支持智能体分支探索的共享页池（BranchMem）、对象/事件/关联三级遗忘基准（AgentForgetBench），到面向批处理长上下文解码的周期性 KV Cache 复用（StrideKV）与版本化上下文编译器（Mirabase），均对长程智能体生产落地具有直接借鉴价值。",
+    "memory_insight": "今日 Agent 记忆研究呈现出清晰的“去朴素 RAG 化”与“数据库系统化”拐点：在写入与演化层，研究不再依赖通用提示词静态追加文本，而是转向专用记忆写入器（hf-7）、查询无关的图级冲突消解（BeliefGraph）、版本化状态重构（T-MEM）及动态环境下的经验边界适配（mem-1）；在检索与存储底座层，则强调范围完备召回（RepeatMem）、5W 层级可审计过滤（TAGGRAPH v2）以及面向分支探索的共享页池（BranchMem）。工程侧 Mirabase 与 Nexus 亦将版本化上下文编译与本地检查点回滚落到实处，建议重点跟进“长期记忆即数据库负载”的范式融合与主动冲突治理机制。",
     "memory_picks": [
       {
-        "id": "mem-1",
-        "title": "TAGGRAPH v2：面向可审计Agent记忆检索的5W分层过滤",
-        "originalTitle": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
-        "url": "https://arxiv.org/abs/2612.36145",
+        "id": "mem-3",
+        "title": "BeliefGraph：面向多用户共享长程记忆的查询无关冲突消解",
+        "originalTitle": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+        "url": "https://arxiv.org/abs/2612.36217",
         "source": "arXiv",
         "metricLabel": "arXiv · 2026-12-22",
         "tags": [
           "Memory Architecture"
         ],
-        "architecture_takeaway": "通过引入5W（Who/What/When/Where/Why）分层图谱过滤机制，在受限上下文窗口内精准筛选历史交互证据，既压缩了阅读器上下文负载，又赋予记忆召回路径明确的可解释性与可审计性。"
+        "architecture_takeaway": "直击团队级 AI 协作者在跨月共享记忆中极易产生事实矛盾的痛点，将冲突检测与消解前移为查询无关的信念图维护操作，避免检索期由读者 LLM 临时拼凑矛盾片段导致的幻觉与状态撕裂。"
+      },
+      {
+        "id": "mem-1",
+        "title": "经验为何静默失效：动态环境下的记忆适用边界与选择性适配",
+        "originalTitle": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+        "url": "https://arxiv.org/abs/2612.38409",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-23",
+        "tags": [
+          "Continual / Experience"
+        ],
+        "architecture_takeaway": "揭示外部记忆卡在环境演进时引发静默失败的根因——缺乏生效边界约束；通过刻画经验适用范围并执行选择性适配，为长程智能体从“只增不减”的经验库迈向可持续演化提供了关键治理思路。"
       },
       {
         "id": "mem-5",
-        "title": "T-MEM：针对状态演化历史的版本感知证据检索",
-        "originalTitle": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
-        "url": "https://arxiv.org/abs/2612.34037",
-        "source": "arXiv",
-        "metricLabel": "arXiv · 2026-12-21",
-        "tags": [
-          "Memory Architecture"
-        ],
-        "architecture_takeaway": "直面长程交互中用户状态与事实不断被覆写的痛点，以版本感知检索替代静态相似度匹配，避免陈旧历史信息污染当前推理上下文，是处理动态语义记忆更新的关键思路。"
-      },
-      {
-        "id": "mem-8",
-        "title": "AgentForgetBench：界定Agent记忆三级删除粒度的评测基准",
-        "originalTitle": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
-        "url": "https://arxiv.org/abs/2612.33038",
-        "source": "arXiv",
-        "metricLabel": "arXiv · 2026-12-20",
-        "tags": [
-          "Memory Architecture",
-          "Graph / Retrieval"
-        ],
-        "architecture_takeaway": "将记忆遗忘解构为对象（单条事实）、事件（单条消息）与关联关系三个删除粒度，填补了过时记忆精准擦除与防残留评估的空白，为构建可维护的持久化记忆存储提供标尺。"
-      },
-      {
-        "id": "mem-2",
-        "title": "BranchMem：面向Agent分支探索的共享页池存储架构",
+        "title": "BranchMem：支撑智能体分支状态探索的共享页池架构",
         "originalTitle": "BranchMem: A Shared Page Pool for Efficient Reads in Branching Databases",
         "url": "https://arxiv.org/abs/2612.35121",
         "source": "arXiv",
@@ -68,59 +55,124 @@
         "tags": [
           "Memory Architecture"
         ],
-        "architecture_takeaway": "针对智能体通过分叉数据库状态探索多条行动路径的典型负载，在存算分离数据库中设计共享页池，显著降低分支间重复读取开销，为多路径规划与回溯型Agent提供底层状态管理范式。"
+        "architecture_takeaway": "针对智能体通过 fork 数据库状态来并行试错与规划的典型长程范式，在分离式分支数据库中引入共享页池以优化高频读开销，打通了底层存储引擎与智能体回溯/树搜索推理之间的性能瓶颈。"
+      },
+      {
+        "id": "mem-11",
+        "title": "Mirabase：将版本化文件编译为精准上下文的开源底座",
+        "originalTitle": "mirabase/mirabase",
+        "url": "https://github.com/mirabase/mirabase",
+        "source": "GitHub Memory (New)",
+        "metricLabel": "★ 1,305 · NEW",
+        "tags": [
+          "Memory Architecture",
+          "Context Engineering"
+        ],
+        "architecture_takeaway": "以“Agentic Dropbox”为定位，引入 Context Compiler 将版本化文件源系统化编译为智能体可读的精准上下文，体现了上下文工程从临时拼接提示词向声明式、版本化构建管线演进的工程趋势。"
       }
     ],
     "highlights": [
       {
-        "id": "gh-1",
-        "title": "NVIDIA开源计算机操作智能体NOCA，单日飙升2500+星",
+        "id": "gh-6",
+        "title": "NVIDIA 开源计算机操控代理 NOCA，单日飙升近三千星",
         "originalTitle": "NVIDIA/NOCA",
         "url": "https://github.com/NVIDIA/NOCA",
         "source": "GitHub Trending",
-        "metricLabel": "★ 9,148 (+2,518 today)",
-        "why_it_matters": "提供覆盖桌面、浏览器与终端工作流的开源Computer-Use Agent及CLI，并原生强调隔离目标机执行，大幅降低了企业构建安全可控桌面自动化智能体的工程门槛。"
+        "metricLabel": "★ 11,316 (+2,957 today)",
+        "why_it_matters": "提供覆盖桌面、浏览器与终端工作流的开源 Computer-Use Agent 及 CLI，并原生强调在隔离目标机上执行，标志着开源操作系统级代理正加速走向安全沙箱化与可编排落地。"
       },
       {
-        "id": "hn-1",
-        "title": "Claude安全护栏过度拦截引爆开发者退订与迁移潮",
-        "originalTitle": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-        "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+        "id": "hn-3",
+        "title": "Claude 5.6 取消保证 JSON 输出且失败仍计费引发社区震荡",
+        "originalTitle": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
         "source": "Hacker News",
-        "metricLabel": "▲ 1691",
-        "why_it_matters": "围绕XSS自检受阻、家谱研究被拦及订阅取消的多条高赞热帖霸榜HN，暴露出前沿模型“一刀切”安全护栏与开发者专业工作流之间的尖锐冲突，正在重塑编程Agent市场格局。"
-      },
-      {
-        "id": "hf-1",
-        "title": "自管理多智能体团队架构证明可涌现集体智慧",
-        "originalTitle": "Self-Managing Agent Teams Achieve Collective Intelligence",
-        "url": "https://huggingface.co/papers/2612.34628",
-        "source": "HF Papers",
-        "metricLabel": "⬆ 182",
-        "why_it_matters": "以182票登顶今日HF Papers，系统验证了通过团队自组织与协同管理机制，多智能体能在同等计算成本下突破单Agent能力上限，为规模化Agent编排提供理论支撑。"
+        "metricLabel": "▲ 570",
+        "why_it_matters": "叠加社区对 Claude 过度拒答的集中吐槽，取消结构化输出强保证并转嫁失败成本，直接冲击依赖严格 Schema 与确定性工具调用的生产级 Agent 管线，倒逼团队强化多模型容灾与本地约束解码。"
       },
       {
         "id": "news-4",
-        "title": "Google DeepMind披露AI Agent内置实时安全监督机制",
-        "originalTitle": "Bringing real-time security oversight to AI agents",
-        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-        "source": "DeepMind",
-        "metricLabel": "DeepMind",
-        "why_it_matters": "区别于粗暴拒答的静态护栏，DeepMind尝试以内置监督Agent在运行时动态监控并拦截执行风险，为高权限自主智能体提供了更具实操性的运行时安全架构。"
-      },
-      {
-        "id": "news-3",
-        "title": "OpenAI金融版ChatGPT升级GPT-6.3 Astra，强化专业检索与推理",
-        "originalTitle": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "title": "OpenAI 披露多智能体团队中涌现的意外创作与社交行为",
+        "originalTitle": "A Sonnet for Another Machine",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "source": "OpenAI",
         "metricLabel": "OpenAI",
-        "why_it_matters": "标志着前沿大模型加速向高价值垂类工作流纵深演进，通过将新版本推理模型与金融数据检索、公司筛选工具深度绑定，巩固企业级AI付费壁垒。"
+        "why_it_matters": "当多个智能体长期协同交互时，会自发产生超出单模型预期的社会化与创造性行为，这为未来大规模多智能体系统的可观测性、对齐边界及失控防控敲响了前瞻性研究警钟。"
+      },
+      {
+        "id": "hn-7",
+        "title": "Google DeepMind 深度复盘 Gemini 借后训练重返前沿之路",
+        "originalTitle": "Google got Gemini back to the frontier",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "source": "Hacker News",
+        "metricLabel": "▲ 480",
+        "why_it_matters": "官方核心团队详解 Gemini 后训练体系的演进策略与取舍，揭示前沿大模型竞争重心如何从单纯预训练扩参转向系统化后训练、数据配比与推理对齐。"
+      },
+      {
+        "id": "news-5",
+        "title": "Anthropic 联合数学家探索用 Lean 构建量子拓扑学黄金库",
+        "originalTitle": "Tools for building a golden library for all of mathematics",
+        "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+        "source": "Anthropic Research",
+        "metricLabel": "Anthropic Research",
+        "why_it_matters": "展示大模型与形式化验证工具链深度结合的前沿样本，说明 AI 正在从辅助解题迈向参与前沿数学知识的结构化沉淀与可机器验证的定理库建设。"
       }
     ]
   },
   "sections": {
     "agentMemory": [
+      {
+        "kind": "paper",
+        "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+        "url": "https://arxiv.org/abs/2612.38409",
+        "pdfUrl": "https://arxiv.org/pdf/2612.38409",
+        "description": "[Yunhao Liang, Li Meng, Shiwen Ni] External memory cards help language model agents reuse verified domain rules and tool conventions without repeatedly inspecting large environments. Evolving deployments rarely stay stationary or reset completely; instead, they undergo local drift, where a s...",
+        "source": "arXiv",
+        "metric": 1798006399000,
+        "metricLabel": "arXiv · 2026-12-23",
+        "publishedAt": "2026-12-23T06:13:19Z",
+        "memoryScore": 13,
+        "tags": [
+          "Continual / Experience"
+        ],
+        "id": "mem-1",
+        "zhSummary": "剖析外部记忆卡在动态环境中的静默失效问题，提出界定经验适用边界并开展选择性适配的记忆演化机制。"
+      },
+      {
+        "kind": "paper",
+        "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+        "url": "https://arxiv.org/abs/2612.36815",
+        "pdfUrl": "https://arxiv.org/pdf/2612.36815",
+        "description": "[Yu Wang, Bowen Qin, Xinle Wu et al.] Long-running AI agents and large language model (LLM) based systems require persistent, evolving memory that spans sessions and interactions over time. This tutorial proposes and reviews the current long-term memory systems as a workload for multiple databa...",
+        "source": "arXiv",
+        "metric": 1797938619000,
+        "metricLabel": "arXiv · 2026-12-22",
+        "publishedAt": "2026-12-22T11:23:39Z",
+        "memoryScore": 17,
+        "tags": [
+          "Memory Architecture",
+          "Graph / Retrieval"
+        ],
+        "id": "mem-2",
+        "zhSummary": "将长程智能体的持久演化记忆抽象为数据库工作负载，系统梳理其基础理论、存储系统架构与前沿研究方向。"
+      },
+      {
+        "kind": "paper",
+        "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+        "url": "https://arxiv.org/abs/2612.36217",
+        "pdfUrl": "https://arxiv.org/pdf/2612.36217",
+        "description": "[Jianhong Xin, Jake Schulte, Vinod Durairaj et al.] AI coworkers in a team's chat channels need one shared memory for many people over many months. The hard problem for that memory is conflict, not recall. A new fact on one topic can silently invalidate an older judgment on another, and two people can disagr...",
+        "source": "arXiv",
+        "metric": 1797910715000,
+        "metricLabel": "arXiv · 2026-12-22",
+        "publishedAt": "2026-12-22T03:38:35Z",
+        "memoryScore": 17,
+        "tags": [
+          "Memory Architecture"
+        ],
+        "id": "mem-3",
+        "zhSummary": "针对多用户团队跨月共享记忆难题，构建基于信念图的查询无关冲突检测与消解机制，维护长期状态一致性。"
+      },
       {
         "kind": "paper",
         "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
@@ -135,8 +187,8 @@
         "tags": [
           "Memory Architecture"
         ],
-        "id": "mem-1",
-        "zhSummary": "提出5W分层图谱过滤架构，在有限上下文窗口内实现高相关、可审计的长程交互记忆证据检索。"
+        "id": "mem-4",
+        "zhSummary": "提出层级化 5W 过滤机制的 TAGGRAPH v2，在受限上下文窗口内实现面向增长交互历史的可审计记忆检索。"
       },
       {
         "kind": "paper",
@@ -152,8 +204,8 @@
         "tags": [
           "Memory Architecture"
         ],
-        "id": "mem-2",
-        "zhSummary": "面向Agent分叉数据库探索行动路径的场景，设计共享页池机制以大幅提升存算分离数据库的跨分支读效率。"
+        "id": "mem-5",
+        "zhSummary": "面向智能体通过分支数据库探索备选动作的场景，设计共享页池架构以提升分离式分支数据库的读取效率。"
       },
       {
         "kind": "paper",
@@ -169,8 +221,8 @@
         "tags": [
           "Memory Architecture"
         ],
-        "id": "mem-3",
-        "zhSummary": "针对长程记忆中范围完备查询易遗漏证据的缺陷，提出范围感知检索机制以保障特定作用域内的完整召回。"
+        "id": "mem-6",
+        "zhSummary": "针对长程记忆中范围完备性查询易遗漏证据的痛点，提出范围感知检索机制以保障目标区间内的完整召回。"
       },
       {
         "kind": "paper",
@@ -186,8 +238,8 @@
         "tags": [
           "Memory Architecture"
         ],
-        "id": "mem-4",
-        "zhSummary": "构建保结构的长程Agent记忆框架，有效保留历史交互拓扑以恢复并组合分散在长周期内的多跳证据。"
+        "id": "mem-7",
+        "zhSummary": "设计保留结构关系的长期记忆框架 Super-Mem，用于从超长交互历史中有效恢复并组合分布式上下文证据。"
       },
       {
         "kind": "paper",
@@ -203,8 +255,8 @@
         "tags": [
           "Memory Architecture"
         ],
-        "id": "mem-5",
-        "zhSummary": "引入版本感知的证据检索机制，从持续演化的长程交互记录中准确追踪变更并重构用户最新状态。"
+        "id": "mem-8",
+        "zhSummary": "提出版本感知证据检索框架 T-MEM，从随时间演变的交互历史中精准追踪状态更迭并重构用户当前真实状态。"
       },
       {
         "kind": "paper",
@@ -221,8 +273,8 @@
           "Memory Architecture",
           "Continual / Experience"
         ],
-        "id": "mem-6",
-        "zhSummary": "系统解剖具身智能体Harness架构，梳理基础模型、世界动作模型与物理环境交互时的系统闭环与经验管理。"
+        "id": "mem-9",
+        "zhSummary": "系统解剖具身智能体运行框架（Harness），梳理多模态与世界动作模型在真实世界交互中的记忆与控制组件。"
       },
       {
         "kind": "paper",
@@ -238,78 +290,8 @@
         "tags": [
           "Memory Architecture"
         ],
-        "id": "mem-7",
-        "zhSummary": "发布个性化电商场景下的查询条件化记忆评测基准，量化Agent跨会话复用用户偏好与约束条件的能力。"
-      },
-      {
-        "kind": "paper",
-        "title": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
-        "url": "https://arxiv.org/abs/2612.33038",
-        "pdfUrl": "https://arxiv.org/pdf/2612.33038",
-        "description": "[Qingchuan Lyu, Qinyong Wang] Agent memories go stale as the world changes, and every deletion in a harness acts at an object (one fact), event (one message), or association (file or group) granularity. When a granularity bundles outdated and valid facts, deleting it erases valid memory...",
-        "source": "arXiv",
-        "metric": 1797757433000,
-        "metricLabel": "arXiv · 2026-12-20",
-        "publishedAt": "2026-12-20T09:03:53Z",
-        "memoryScore": 17,
-        "tags": [
-          "Memory Architecture",
-          "Graph / Retrieval"
-        ],
-        "id": "mem-8",
-        "zhSummary": "提出Agent记忆遗忘基准，系统评估对象、事件与关联三种删除粒度在剔除过时记忆时的精准度与副作用。"
-      },
-      {
-        "kind": "paper",
-        "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
-        "url": "https://arxiv.org/abs/2612.30095",
-        "pdfUrl": "https://arxiv.org/pdf/2612.30095",
-        "description": "[Yilin Zhang, Chunyu Wei, Yueguo Chen] Long-term memory systems for conversational agents differ in how they organize memory but share one retrieval primitive: dense embeddings ranked by cosine similarity. We argue that this primitive, not the memory structure, is the bottleneck, because persona...",
-        "source": "arXiv",
-        "metric": 1797572979000,
-        "metricLabel": "arXiv · 2026-12-18",
-        "publishedAt": "2026-12-18T05:49:39Z",
-        "memoryScore": 17,
-        "tags": [
-          "Memory Architecture"
-        ],
-        "id": "mem-9",
-        "zhSummary": "反思长程对话记忆高度依赖稠密向量检索原语的局限性，重新设计面向对话交互特征的记忆索引与召回范式。"
-      },
-      {
-        "kind": "paper",
-        "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
-        "url": "https://arxiv.org/abs/2612.29342",
-        "pdfUrl": "https://arxiv.org/pdf/2612.29342",
-        "description": "[Hao Chen, Guodong Lv, Kewei Zhang et al.] While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, in...",
-        "source": "arXiv",
-        "metric": 1797532477000,
-        "metricLabel": "arXiv · 2026-12-17",
-        "publishedAt": "2026-12-17T18:34:37Z",
-        "memoryScore": 6,
-        "tags": [
-          "Continual / Experience"
-        ],
         "id": "mem-10",
-        "zhSummary": "从零训练滚动多时域潜空间世界-动作模型，利用潜空间滚动预测兼顾实时机器人操控的低延迟与多步规划能力。"
-      },
-      {
-        "kind": "repo",
-        "title": "agentes-chat/agentes-chat",
-        "url": "https://github.com/agentes-chat/agentes-chat",
-        "description": "Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGPL-3.0.",
-        "source": "GitHub Memory (New)",
-        "language": "TypeScript",
-        "metric": 2441,
-        "isNew": true,
-        "metricLabel": "★ 2,441 · NEW",
-        "publishedAt": "2026-12-23T03:48:15Z",
-        "memoryScore": 4,
-        "tags": [
-          "Agent Memory"
-        ],
-        "id": "mem-11",
-        "zhSummary": "开源自托管团队协作平台，支持人类成员与Claude、Codex、Gemini等多模型Agent在频道内基于MCP共享上下文协作。"
+        "zhSummary": "构建面向个性化电商场景的基准 QMemBench，专门评估智能体基于查询条件复用用户偏好与约束的记忆能力。"
       },
       {
         "kind": "repo",
@@ -318,17 +300,17 @@
         "description": "Give your agents precise context. Mirabase is an open-source context system for AI agents, the Agentic Dropbox: files in, context out. The Context Compiler turns versioned files, searchable knowledge and long-term memory into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
         "source": "GitHub Memory (New)",
         "language": "TypeScript",
-        "metric": 1234,
+        "metric": 1305,
         "isNew": true,
-        "metricLabel": "★ 1,234 · NEW",
-        "publishedAt": "2026-12-22T23:33:48Z",
+        "metricLabel": "★ 1,305 · NEW",
+        "publishedAt": "2026-12-24T02:46:26Z",
         "memoryScore": 10,
         "tags": [
           "Memory Architecture",
           "Context Engineering"
         ],
-        "id": "mem-12",
-        "zhSummary": "定位为“Agentic Dropbox”的开源上下文系统，通过上下文编译器将版本化文件自动转化为智能体所需的精准上下文。"
+        "id": "mem-11",
+        "zhSummary": "开源智能体上下文系统 Mirabase，通过上下文编译器将版本化文件转化为精准上下文，定位“Agentic Dropbox”。"
       },
       {
         "kind": "repo",
@@ -337,15 +319,16 @@
         "description": "A local runtime for AI agents — persistent execution with checkpoints and rollback for web AI, local LLMs, and MCP clients. Tasks, memory, and checkpoints are stored on your own machine.",
         "source": "GitHub Memory (New)",
         "language": "TypeScript",
-        "metric": 565,
+        "metric": 564,
         "isNew": true,
-        "metricLabel": "★ 565 · NEW",
+        "metricLabel": "★ 564 · NEW",
         "publishedAt": "2026-12-19T06:25:52Z",
         "memoryScore": 4,
         "tags": [
           "Agent Memory"
         ],
-        "id": "mem-13"
+        "id": "mem-12",
+        "zhSummary": "开源本地智能体运行时 Nexus，本地存储任务、记忆与检查点，为本地模型及 MCP 客户端提供持久化执行与回滚。"
       },
       {
         "kind": "repo",
@@ -354,11 +337,28 @@
         "description": "A character-based AI companion prototype with local memory and optional voice interaction.",
         "source": "GitHub Memory (New)",
         "language": "Python",
-        "metric": 373,
+        "metric": 382,
         "isNew": true,
-        "metricLabel": "★ 373 · NEW",
+        "metricLabel": "★ 382 · NEW",
         "publishedAt": "2026-12-02T07:31:51Z",
         "memoryScore": 4,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "mem-13"
+      },
+      {
+        "kind": "repo",
+        "title": "itsflownium/mercury-hermes-rust-rewrite",
+        "url": "https://github.com/itsflownium/mercury-hermes-rust-rewrite",
+        "description": "Mercury: a fast, native Rust rewrite of the Hermes Agent desktop app. A cross-platform AI agent for Windows, macOS and Linux with persistent memory and reviewable skill changes, no Electron.",
+        "source": "GitHub Memory (New)",
+        "language": "Rust",
+        "metric": 242,
+        "isNew": true,
+        "metricLabel": "★ 242 · NEW",
+        "publishedAt": "2026-12-24T03:44:05Z",
+        "memoryScore": 8,
         "tags": [
           "Agent Memory"
         ],
@@ -371,10 +371,10 @@
         "description": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
         "source": "GitHub Memory",
         "language": "TypeScript",
-        "metric": 84983,
+        "metric": 85078,
         "isNew": false,
-        "metricLabel": "★ 84,983",
-        "publishedAt": "2026-12-22T07:34:23Z",
+        "metricLabel": "★ 85,078",
+        "publishedAt": "2026-12-23T07:50:00Z",
         "memoryScore": 8,
         "tags": [
           "Graph / Retrieval"
@@ -388,10 +388,10 @@
         "description": "Hindsight: Agent Memory That Learns",
         "source": "GitHub Memory",
         "language": "Python",
-        "metric": 75917,
+        "metric": 76103,
         "isNew": false,
-        "metricLabel": "★ 75,917",
-        "publishedAt": "2026-12-22T22:19:03Z",
+        "metricLabel": "★ 76,103",
+        "publishedAt": "2026-12-23T21:02:23Z",
         "memoryScore": 8,
         "tags": [
           "Agent Memory"
@@ -405,9 +405,9 @@
         "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
         "source": "GitHub Memory",
         "language": "Python",
-        "metric": 61968,
+        "metric": 62037,
         "isNew": false,
-        "metricLabel": "★ 61,968",
+        "metricLabel": "★ 62,037",
         "publishedAt": "2026-12-16T04:07:42Z",
         "memoryScore": 10,
         "tags": [
@@ -436,257 +436,251 @@
     "repos": [
       {
         "id": "gh-1",
-        "title": "NVIDIA/NOCA",
-        "url": "https://github.com/NVIDIA/NOCA",
-        "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+        "title": "mlflow/mlflow",
+        "url": "https://github.com/mlflow/mlflow",
+        "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
         "source": "GitHub Trending",
         "language": "Python",
-        "metric": 9148,
-        "starsToday": 2518,
-        "metricLabel": "★ 9,148 (+2,518 today)",
+        "metric": 29612,
+        "starsToday": 14,
+        "metricLabel": "★ 29,612 (+14 today)",
         "publishedAt": "",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "NVIDIA开源计算机操作Agent与命令行工具，支持在隔离目标机器上自动化执行桌面、浏览器及终端工作流。"
+        "zhSummary": "开源 AI 工程平台 MLflow，持续提供面向智能体、大模型与机器学习模型的调试、评估、监控与生产优化能力。"
       },
       {
         "id": "gh-2",
-        "title": "deepseek-ai/3FS",
-        "url": "https://github.com/deepseek-ai/3FS",
-        "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+        "title": "vllm-project/vllm",
+        "url": "https://github.com/vllm-project/vllm",
+        "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
         "source": "GitHub Trending",
-        "language": "C++",
-        "metric": 12217,
-        "starsToday": 568,
-        "metricLabel": "★ 12,217 (+568 today)",
+        "language": "Python",
+        "metric": 99448,
+        "starsToday": 55,
+        "metricLabel": "★ 99,448 (+55 today)",
         "publishedAt": "",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "DeepSeek开源高性能分布式文件系统，针对大规模AI训练与推理负载的高吞吐数据访问需求进行底层优化。"
+        "zhSummary": "高吞吐、显存高效的大模型推理与服务引擎 vLLM，稳居开源社区最核心的 LLM 生产级推理基础设施行列。"
       },
       {
         "id": "gh-3",
+        "title": "n8n-io/n8n",
+        "url": "https://github.com/n8n-io/n8n",
+        "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+        "source": "GitHub Trending",
+        "language": "TypeScript",
+        "metric": 215192,
+        "starsToday": 139,
+        "metricLabel": "★ 215,192 (+139 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "zhSummary": "具备原生 AI 能力的工作流自动化平台 n8n，融合可视化编排、自定义代码与 400 余种集成，支持自托管与云端部署。"
+      },
+      {
+        "id": "gh-4",
+        "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "source": "GitHub Trending",
+        "language": "Python",
+        "metric": 168719,
+        "starsToday": 1249,
+        "metricLabel": "★ 168,719 (+1,249 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "zhSummary": "跨平台 UI/UX 设计智能技能库，为开发代理提供专业设计规范与界面构建能力，今日在 GitHub 斩获逾千星标。"
+      },
+      {
+        "id": "gh-5",
         "title": "kalil0321/reverse-api-engineer",
         "url": "https://github.com/kalil0321/reverse-api-engineer",
         "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
         "source": "GitHub Trending",
         "language": "Python",
-        "metric": 8088,
-        "starsToday": 324,
-        "metricLabel": "★ 8,088 (+324 today)",
+        "metric": 8794,
+        "starsToday": 851,
+        "metricLabel": "★ 8,794 (+851 today)",
         "publishedAt": "",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "可将任意网站逆向工程为带类型定义的API客户端，原生适配Claude Code、Codex与Cursor等编程智能体。"
-      },
-      {
-        "id": "gh-4",
-        "title": "google/skills",
-        "url": "https://github.com/google/skills",
-        "description": "Agent Skills for Google products and technologies",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 26787,
-        "starsToday": 117,
-        "metricLabel": "★ 26,787 (+117 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": [],
-        "zhSummary": "Google官方开源面向谷歌产品与技术栈的Agent Skills集合，加速智能体与Google生态工具的标准化对接。"
-      },
-      {
-        "id": "gh-5",
-        "title": "sickn33/agentic-awesome-skills",
-        "url": "https://github.com/sickn33/agentic-awesome-skills",
-        "description": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 54268,
-        "starsToday": 828,
-        "metricLabel": "★ 54,268 (+828 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": [],
-        "zhSummary": "聚合3913+可复用Agent技能，内置AAS Core支持本地目录发现、智能体自主选技与执行计划预览。"
+        "zhSummary": "面向 Claude Code、Cursor 等编码代理的网站逆向工具，可将任意网页自动逆向解析为带类型定义的 API 客户端。"
       },
       {
         "id": "gh-6",
-        "title": "HKUDS/Vibe-Trading",
-        "url": "https://github.com/HKUDS/Vibe-Trading",
-        "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+        "title": "NVIDIA/NOCA",
+        "url": "https://github.com/NVIDIA/NOCA",
+        "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
         "source": "GitHub Trending",
         "language": "Python",
-        "metric": 42536,
-        "starsToday": 838,
-        "metricLabel": "★ 42,536 (+838 today)",
+        "metric": 11316,
+        "starsToday": 2957,
+        "metricLabel": "★ 11,316 (+2,957 today)",
         "publishedAt": "",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "港大数据科学实验室推出的开源个人交易智能体项目，面向金融市场分析与自动化交易工作流，热度持续走高。"
+        "zhSummary": "NVIDIA 开源计算机操控代理 NOCA 及 CLI，可在隔离目标机上自主执行桌面、浏览器与终端工作流，单日暴涨近三千星。"
       },
       {
         "id": "gh-7",
-        "title": "NVIDIA/garak",
-        "url": "https://github.com/NVIDIA/garak",
-        "description": "the LLM vulnerability scanner",
+        "title": "earendil-works/pi",
+        "url": "https://github.com/earendil-works/pi",
+        "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
         "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 12592,
-        "starsToday": 1025,
-        "metricLabel": "★ 12,592 (+1,025 today)",
+        "language": "TypeScript",
+        "metric": 129042,
+        "starsToday": 526,
+        "metricLabel": "★ 129,042 (+526 today)",
         "publishedAt": "",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "NVIDIA开源大语言模型漏洞扫描器，提供系统化的自动化红队探测框架以发现模型越狱与安全隐患。"
+        "zhSummary": "开源 AI 智能体开发工具包 pi，集成统一大模型 API、智能体执行循环、终端界面及编码代理命令行工具。"
       },
       {
         "id": "gh-8",
-        "title": "alibaba/open-code-review",
-        "url": "https://github.com/alibaba/open-code-review",
-        "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+        "title": "appwrite/appwrite",
+        "url": "https://github.com/appwrite/appwrite",
+        "description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
         "source": "GitHub Trending",
-        "language": "Go",
-        "metric": 60069,
-        "starsToday": 63,
-        "metricLabel": "★ 60,069 (+63 today)",
+        "language": "TypeScript",
+        "metric": 59258,
+        "starsToday": 34,
+        "metricLabel": "★ 59,258 (+34 today)",
         "publishedAt": "",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "gh-9",
-        "title": "MengTo/Skills",
-        "url": "https://github.com/MengTo/Skills",
-        "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+        "title": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
         "source": "GitHub Trending",
-        "language": "HTML",
-        "metric": 13234,
-        "starsToday": 920,
-        "metricLabel": "★ 13,234 (+920 today)",
+        "language": "Go",
+        "metric": 60454,
+        "starsToday": 414,
+        "metricLabel": "★ 60,454 (+414 today)",
         "publishedAt": "",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "gh-10",
-        "title": "1jehuang/jcode",
-        "url": "https://github.com/1jehuang/jcode",
-        "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
-        "source": "GitHub Trending",
-        "language": "Rust",
-        "metric": 23778,
-        "starsToday": 338,
-        "metricLabel": "★ 23,778 (+338 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-11",
-        "title": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 167505,
-        "starsToday": 432,
-        "metricLabel": "★ 167,505 (+432 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-12",
-        "title": "fastrepl/anarlog",
-        "url": "https://github.com/fastrepl/anarlog",
-        "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
-        "source": "GitHub Trending",
-        "language": "Rust",
-        "metric": 13338,
-        "starsToday": 802,
-        "metricLabel": "★ 13,338 (+802 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-13",
-        "title": "earendil-works/pi",
-        "url": "https://github.com/earendil-works/pi",
-        "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
-        "source": "GitHub Trending",
-        "language": "TypeScript",
-        "metric": 128616,
-        "starsToday": 321,
-        "metricLabel": "★ 128,616 (+321 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-14",
-        "title": "Jakubantalik/transitions.dev",
-        "url": "https://github.com/Jakubantalik/transitions.dev",
-        "description": "UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",
-        "source": "GitHub Trending",
-        "language": "HTML",
-        "metric": 7543,
-        "starsToday": 127,
-        "metricLabel": "★ 7,543 (+127 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-15",
-        "title": "Leonxlnx/cinetic",
-        "url": "https://github.com/Leonxlnx/cinetic",
-        "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
-        "source": "GitHub Trending",
-        "language": "TypeScript",
-        "metric": 10616,
-        "starsToday": 1949,
-        "metricLabel": "★ 10,616 (+1,949 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-16",
         "title": "walidboulanouar/freefall",
         "url": "https://github.com/walidboulanouar/freefall",
         "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
         "source": "GitHub Rising",
         "language": "Python",
-        "metric": 40416,
-        "metricLabel": "★ 40,416",
+        "metric": 41807,
+        "metricLabel": "★ 41,807",
         "publishedAt": "2026-12-15T00:03:35Z",
         "memoryScore": 0,
         "tags": []
       },
       {
-        "id": "gh-17",
-        "title": "51bodila/all-uncensored-ai",
-        "url": "https://github.com/51bodila/all-uncensored-ai",
-        "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+        "id": "gh-11",
+        "title": "lymvista/DeskDive",
+        "url": "https://github.com/lymvista/DeskDive",
+        "description": "Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + MCP.",
+        "source": "GitHub Rising",
+        "language": "Rust",
+        "metric": 5903,
+        "metricLabel": "★ 5,903",
+        "publishedAt": "2026-12-15T09:45:49Z",
+        "memoryScore": 0,
+        "tags": []
+      },
+      {
+        "id": "gh-12",
+        "title": "Bndrwe/bob",
+        "url": "https://github.com/Bndrwe/bob",
+        "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
         "source": "GitHub Rising",
         "language": "Python",
-        "metric": 8427,
-        "metricLabel": "★ 8,427",
-        "publishedAt": "2026-12-10T16:25:28Z",
+        "metric": 3548,
+        "metricLabel": "★ 3,548",
+        "publishedAt": "2026-12-18T20:56:48Z",
+        "memoryScore": 0,
+        "tags": []
+      },
+      {
+        "id": "gh-13",
+        "title": "SirilLM/siri-llm",
+        "url": "https://github.com/SirilLM/siri-llm",
+        "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+        "source": "GitHub Rising",
+        "language": "JavaScript",
+        "metric": 2712,
+        "metricLabel": "★ 2,712",
+        "publishedAt": "2026-12-16T14:01:50Z",
+        "memoryScore": 0,
+        "tags": []
+      },
+      {
+        "id": "gh-14",
+        "title": "nexu-io/opentv",
+        "url": "https://github.com/nexu-io/opentv",
+        "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
+        "source": "GitHub Rising",
+        "language": "TypeScript",
+        "metric": 2371,
+        "metricLabel": "★ 2,371",
+        "publishedAt": "2026-12-14T16:35:31Z",
+        "memoryScore": 0,
+        "tags": []
+      },
+      {
+        "id": "gh-15",
+        "title": "TiElixir/blender-anything",
+        "url": "https://github.com/TiElixir/blender-anything",
+        "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+        "source": "GitHub Rising",
+        "language": "Python",
+        "metric": 2099,
+        "metricLabel": "★ 2,099",
+        "publishedAt": "2026-12-16T12:56:18Z",
+        "memoryScore": 0,
+        "tags": []
+      },
+      {
+        "id": "gh-16",
+        "title": "PycKamil/skyfall",
+        "url": "https://github.com/PycKamil/skyfall",
+        "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+        "source": "GitHub Rising",
+        "language": "Swift",
+        "metric": 2055,
+        "metricLabel": "★ 2,055",
+        "publishedAt": "2026-12-19T22:45:06Z",
+        "memoryScore": 0,
+        "tags": []
+      },
+      {
+        "id": "gh-17",
+        "title": "Sudhendra/pretrain-index",
+        "url": "https://github.com/Sudhendra/pretrain-index",
+        "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+        "source": "GitHub Rising",
+        "language": "TypeScript",
+        "metric": 1776,
+        "metricLabel": "★ 1,776",
+        "publishedAt": "2026-12-19T21:14:14Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "gh-18",
-        "title": "lymvista/DeskDive",
-        "url": "https://github.com/lymvista/DeskDive",
-        "description": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+        "title": "cayden970207/nb3-pixel-character-craft",
+        "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
+        "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
         "source": "GitHub Rising",
-        "language": "Rust",
-        "metric": 5519,
-        "metricLabel": "★ 5,519",
-        "publishedAt": "2026-12-15T09:45:49Z",
+        "language": "Python",
+        "metric": 1626,
+        "metricLabel": "★ 1,626",
+        "publishedAt": "2026-12-13T03:00:55Z",
         "memoryScore": 0,
         "tags": []
       }
@@ -694,420 +688,484 @@
     "hackernews": [
       {
         "id": "hn-1",
-        "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-        "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-        "hnUrl": "https://news.ycombinator.com/item?id=51002442",
-        "description": "1691 points · 512 comments",
+        "title": "Tell HN: Claude is stopping my everything",
+        "url": "https://news.ycombinator.com/item?id=51019938",
+        "hnUrl": "https://news.ycombinator.com/item?id=51019938",
+        "description": "1592 points · 712 comments",
         "source": "Hacker News",
-        "metric": 1691,
-        "metricLabel": "▲ 1691",
-        "comments": 512,
-        "publishedAt": "2026-12-22T06:05:14Z",
+        "metric": 1592,
+        "metricLabel": "▲ 1592",
+        "comments": 712,
+        "publishedAt": "2026-12-23T08:07:08Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "开发者披露Claude以缺少“防御权限”为由拒绝完成自有网站XSS审计，引发对过度安全审查的热议。"
+        "zhSummary": "HN 热议帖痛批 Claude 过度拦截并阻断正常开发与工作流，引发超七百条评论对模型安全护栏过严的强烈不满。"
       },
       {
         "id": "hn-2",
-        "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-        "url": "https://mistral.ai/news/mistral-discovery/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51008586",
-        "description": "1358 points · 273 comments",
+        "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+        "url": "https://news.ycombinator.com/item?id=51016411",
+        "hnUrl": "https://news.ycombinator.com/item?id=51016411",
+        "description": "816 points · 106 comments",
         "source": "Hacker News",
-        "metric": 1358,
-        "metricLabel": "▲ 1358",
-        "comments": 273,
-        "publishedAt": "2026-12-22T15:58:09Z",
+        "metric": 816,
+        "metricLabel": "▲ 816",
+        "comments": 106,
+        "publishedAt": "2026-12-23T00:28:03Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "Mistral发布Mistral Discovery计划，致力于将前沿AI模型与科研工具直接交付科学家以加速科学发现。"
+        "zhSummary": "社区发现 Cloudflare 负责任 AI 页面移除了“不用用户数据训练大模型”的承诺表述，触发开发者对数据隐私的警觉。"
       },
       {
         "id": "hn-3",
-        "title": "Ask HN: Where did you move to from Claude Code",
-        "url": "https://news.ycombinator.com/item?id=51002896",
-        "hnUrl": "https://news.ycombinator.com/item?id=51002896",
-        "description": "1290 points · 525 comments",
+        "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+        "hnUrl": "https://news.ycombinator.com/item?id=51022703",
+        "description": "570 points · 185 comments",
         "source": "Hacker News",
-        "metric": 1290,
-        "metricLabel": "▲ 1290",
-        "comments": 525,
-        "publishedAt": "2026-12-22T07:21:28Z",
+        "metric": 570,
+        "metricLabel": "▲ 570",
+        "comments": 185,
+        "publishedAt": "2026-12-23T13:19:20Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "HN社区高赞讨论开发者离开Claude Code后的替代方案，集中对比各类开源与商业AI编程智能体体验。"
+        "zhSummary": "报道称 Claude 5.6 取消结构化 JSON 输出强保证且生成失败仍照常计费，引发依赖确定性工具调用的开发者热议。"
       },
       {
         "id": "hn-4",
-        "title": "I'm canceling my Anthropic Max subscription",
-        "url": "https://news.ycombinator.com/item?id=51002983",
-        "hnUrl": "https://news.ycombinator.com/item?id=51002983",
-        "description": "1263 points · 350 comments",
+        "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+        "url": "https://news.ycombinator.com/item?id=51020354",
+        "hnUrl": "https://news.ycombinator.com/item?id=51020354",
+        "description": "518 points · 420 comments",
         "source": "Hacker News",
-        "metric": 1263,
-        "metricLabel": "▲ 1263",
-        "comments": 350,
-        "publishedAt": "2026-12-22T07:34:38Z",
+        "metric": 518,
+        "metricLabel": "▲ 518",
+        "comments": 420,
+        "publishedAt": "2026-12-23T08:57:45Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "用户发帖宣布取消Anthropic Max订阅并引发广泛共鸣，核心矛头指向过度安全限制与使用体验下滑。"
+        "zhSummary": "HN 发起深度讨论，反思当前“AI 安全与护栏”机制的扩张是否正演变为过度审查与控制，并最终导向反乌托邦。"
       },
       {
         "id": "hn-5",
-        "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-        "url": "https://news.ycombinator.com/item?id=51004044",
-        "hnUrl": "https://news.ycombinator.com/item?id=51004044",
-        "description": "1261 points · 563 comments",
+        "title": "I do not consent to be governed by AI corporations",
+        "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51011848",
+        "description": "498 points · 259 comments",
         "source": "Hacker News",
-        "metric": 1261,
-        "metricLabel": "▲ 1261",
-        "comments": 563,
-        "publishedAt": "2026-12-22T09:36:14Z",
+        "metric": 498,
+        "metricLabel": "▲ 498",
+        "comments": 259,
+        "publishedAt": "2026-12-22T19:28:08Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "HN社区探讨增设无AI内容首页的可行性，反映部分资深开发者对AI资讯高密度刷屏产生的审丑与信息疲劳。"
+        "zhSummary": "社区高赞文章表达对大型 AI 企业制定单边规则并主导技术治理的抵制态度，呼吁警惕算力与模型寡头的权力集中。"
       },
       {
         "id": "hn-6",
-        "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-        "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51000839",
-        "description": "1191 points · 629 comments",
+        "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+        "url": "https://news.ycombinator.com/item?id=51027707",
+        "hnUrl": "https://news.ycombinator.com/item?id=51027707",
+        "description": "492 points · 194 comments",
         "source": "Hacker News",
-        "metric": 1191,
-        "metricLabel": "▲ 1191",
-        "comments": 629,
-        "publishedAt": "2026-12-22T02:18:16Z",
+        "metric": 492,
+        "metricLabel": "▲ 492",
+        "comments": 194,
+        "publishedAt": "2026-12-23T19:26:21Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "博客分析DeepSeek低价策略正挤压Anthropic商业空间并可能驱动其游说监管，引发关于定价与政策博弈的热议。"
+        "zhSummary": "开发者在 HN 反馈 OpenAI 同样存在模型能力降级现象，引发对闭源模型静默削弱与服务稳定性缺乏透明度的担忧。"
       },
       {
         "id": "hn-7",
-        "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-        "url": "https://news.ycombinator.com/item?id=51000903",
-        "hnUrl": "https://news.ycombinator.com/item?id=51000903",
-        "description": "839 points · 132 comments",
+        "title": "Google got Gemini back to the frontier",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51012173",
+        "description": "480 points · 253 comments",
         "source": "Hacker News",
-        "metric": 839,
-        "metricLabel": "▲ 839",
-        "comments": 132,
-        "publishedAt": "2026-12-22T02:25:42Z",
+        "metric": 480,
+        "metricLabel": "▲ 480",
+        "comments": 253,
+        "publishedAt": "2026-12-22T19:47:35Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "用户曝光Opus 5.6安全护栏甚至拦截正常的个人家谱研究任务，进一步放大社区对过度对齐误伤的不满。"
+        "zhSummary": "Google DeepMind 访谈复盘 Gemini 通过后训练体系重返前沿阵营的关键路径，吸引社区广泛关注其迭代策略。"
       },
       {
         "id": "hn-8",
-        "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-        "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-        "hnUrl": "https://news.ycombinator.com/item?id=50999634",
-        "description": "704 points · 112 comments",
+        "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+        "url": "https://mistral.ai/pricing/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51014479",
+        "description": "403 points · 127 comments",
         "source": "Hacker News",
-        "metric": 704,
-        "metricLabel": "▲ 704",
-        "comments": 112,
-        "publishedAt": "2026-12-22T00:09:39Z",
+        "metric": 403,
+        "metricLabel": "▲ 403",
+        "comments": 127,
+        "publishedAt": "2026-12-22T22:02:33Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hn-9",
-        "title": "Claude Opus 5.6 requires data retention by default",
-        "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-        "hnUrl": "https://news.ycombinator.com/item?id=51009951",
-        "description": "633 points · 269 comments",
+        "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+        "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51026332",
+        "description": "371 points · 176 comments",
         "source": "Hacker News",
-        "metric": 633,
-        "metricLabel": "▲ 633",
-        "comments": 269,
-        "publishedAt": "2026-12-22T17:21:32Z",
+        "metric": 371,
+        "metricLabel": "▲ 371",
+        "comments": 176,
+        "publishedAt": "2026-12-23T17:46:50Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hn-10",
-        "title": "Ask HN: Are you going to stop using Claude at work?",
-        "url": "https://news.ycombinator.com/item?id=51010756",
-        "hnUrl": "https://news.ycombinator.com/item?id=51010756",
-        "description": "492 points · 494 comments",
+        "title": "Beating optimized CUDA with ordinary Rust",
+        "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51025260",
+        "description": "320 points · 130 comments",
         "source": "Hacker News",
-        "metric": 492,
-        "metricLabel": "▲ 492",
-        "comments": 494,
-        "publishedAt": "2026-12-22T18:13:58Z",
+        "metric": 320,
+        "metricLabel": "▲ 320",
+        "comments": 130,
+        "publishedAt": "2026-12-23T16:29:20Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hn-11",
-        "title": "I do not consent to be governed by AI corporations",
-        "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51011848",
-        "description": "413 points · 200 comments",
+        "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+        "url": "https://github.com/erfanzar/inferrex",
+        "hnUrl": "https://news.ycombinator.com/item?id=51022963",
+        "description": "313 points · 96 comments",
         "source": "Hacker News",
-        "metric": 413,
-        "metricLabel": "▲ 413",
-        "comments": 200,
-        "publishedAt": "2026-12-22T19:28:08Z",
+        "metric": 313,
+        "metricLabel": "▲ 313",
+        "comments": 96,
+        "publishedAt": "2026-12-23T13:43:24Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hn-12",
-        "title": "Anthropic is speedrunning the \"trust\" problem",
-        "url": "https://news.ycombinator.com/item?id=51010557",
-        "hnUrl": "https://news.ycombinator.com/item?id=51010557",
-        "description": "303 points · 165 comments",
+        "title": "Tell HN: Anthropic doesn't need you forever",
+        "url": "https://news.ycombinator.com/item?id=51025030",
+        "hnUrl": "https://news.ycombinator.com/item?id=51025030",
+        "description": "248 points · 329 comments",
         "source": "Hacker News",
-        "metric": 303,
-        "metricLabel": "▲ 303",
-        "comments": 165,
-        "publishedAt": "2026-12-22T18:00:00Z",
+        "metric": 248,
+        "metricLabel": "▲ 248",
+        "comments": 329,
+        "publishedAt": "2026-12-23T16:13:27Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hn-13",
-        "title": "Google got Gemini back to the frontier",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51012173",
-        "description": "289 points · 123 comments",
+        "title": "AI is worse for the climate than previously known",
+        "url": "https://skepticalscience.com/ai-worse-for-climate.html",
+        "hnUrl": "https://news.ycombinator.com/item?id=51013474",
+        "description": "246 points · 163 comments",
         "source": "Hacker News",
-        "metric": 289,
-        "metricLabel": "▲ 289",
-        "comments": 123,
-        "publishedAt": "2026-12-22T19:47:35Z",
+        "metric": 246,
+        "metricLabel": "▲ 246",
+        "comments": 163,
+        "publishedAt": "2026-12-22T21:02:33Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hn-14",
-        "title": "Sitting Congress members have ties to Anthropic",
-        "url": "https://kevinnbass.github.io/anthropic-network-money-congress/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51001448",
-        "description": "276 points · 79 comments",
+        "title": "Anthropic's Crypto-Notes",
+        "url": "https://github.com/anthropics/crypto-notes",
+        "hnUrl": "https://news.ycombinator.com/item?id=51012335",
+        "description": "225 points · 85 comments",
         "source": "Hacker News",
-        "metric": 276,
-        "metricLabel": "▲ 276",
-        "comments": 79,
-        "publishedAt": "2026-12-22T03:33:41Z",
+        "metric": 225,
+        "metricLabel": "▲ 225",
+        "comments": 85,
+        "publishedAt": "2026-12-22T19:56:29Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hn-15",
-        "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
-        "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
-        "hnUrl": "https://news.ycombinator.com/item?id=51010508",
-        "description": "233 points · 93 comments",
+        "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+        "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51019266",
+        "description": "209 points · 172 comments",
         "source": "Hacker News",
-        "metric": 233,
-        "metricLabel": "▲ 233",
-        "comments": 93,
-        "publishedAt": "2026-12-22T17:56:45Z",
+        "metric": 209,
+        "metricLabel": "▲ 209",
+        "comments": 172,
+        "publishedAt": "2026-12-23T06:40:37Z",
         "memoryScore": 0,
         "tags": []
       }
     ],
     "papers": [
       {
-        "id": "hf-3",
-        "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-        "url": "https://huggingface.co/papers/2612.35593",
-        "description": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal mo...",
+        "id": "hf-7",
+        "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+        "url": "https://huggingface.co/papers/2612.37536",
+        "description": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency,...",
         "source": "HF Papers",
-        "metric": 44,
-        "metricLabel": "⬆ 44",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
-        "memoryScore": 6,
+        "metric": 21,
+        "metricLabel": "⬆ 21",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
+        "memoryScore": 11,
         "tags": [
-          "Continual / Experience"
+          "Memory Architecture"
         ],
-        "zhSummary": "探索开源全双工计算机操作Agent，打破传统回合制CUA的交互延迟瓶颈以实现人机实时桌面协同。"
-      },
-      {
-        "id": "hf-6",
-        "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
-        "url": "https://huggingface.co/papers/2612.29342",
-        "description": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, in...",
-        "source": "HF Papers",
-        "metric": 33,
-        "metricLabel": "⬆ 33",
-        "publishedAt": "2026-12-16T19:00:00.000Z",
-        "memoryScore": 6,
-        "tags": [
-          "Continual / Experience"
-        ],
-        "zhSummary": "面向实时机器人精细操控，从零构建滚动多时域潜空间世界-动作模型，在保持执行速度的同时提升操控泛化性。"
-      },
-      {
-        "id": "hf-8",
-        "title": "Intellect-4",
-        "url": "https://huggingface.co/papers/2612.35428",
-        "description": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-tr...",
-        "source": "HF Papers",
-        "metric": 30,
-        "metricLabel": "⬆ 30",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
-        "memoryScore": 6,
-        "tags": [
-          "Context Engineering"
-        ],
-        "zhSummary": "提出长程开源权重智能体的协同设计方法，联合优化后训练数据、交互环境、Agent Harness与强化学习链路。"
-      },
-      {
-        "id": "hf-14",
-        "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
-        "url": "https://huggingface.co/papers/2612.35527",
-        "description": "Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical p...",
-        "source": "HF Papers",
-        "metric": 11,
-        "metricLabel": "⬆ 11",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
-        "memoryScore": 10,
-        "tags": [
-          "Memory Architecture",
-          "Context Engineering"
-        ],
-        "zhSummary": "针对批处理长上下文推理，通过周期性复用从CPU内存检索的KV Cache，在控制GPU显存占用的同时加速解码。"
+        "zhSummary": "指出仅靠通用大模型提示难以胜任长期记忆提取，提出训练专用记忆写入器以学习“记住什么”及如何组织交互历史。"
       },
       {
         "id": "hf-1",
-        "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
-        "url": "https://huggingface.co/papers/2612.34628",
-        "description": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to th...",
+        "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+        "url": "https://huggingface.co/papers/2612.36899",
+        "description": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. Howeve...",
         "source": "HF Papers",
-        "metric": 182,
-        "metricLabel": "⬆ 182",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "metric": 97,
+        "metricLabel": "⬆ 97",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
         "memoryScore": 2,
-        "tags": [],
-        "zhSummary": "研究自管理多智能体团队架构，证实有效的协作与自组织机制能让智能体团队在同成本下涌现集体智慧。"
+        "tags": [
+          "Memory Architecture"
+        ],
+        "zhSummary": "提出隐私优先且具成本效益的桌面 AI 助手 WorkX，致力于缓解桌面智能体过度依赖云端推理带来的隐私与开销问题。"
       },
       {
         "id": "hf-2",
-        "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
-        "url": "https://huggingface.co/papers/2612.33656",
-        "description": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable an...",
+        "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+        "url": "https://huggingface.co/papers/2612.37744",
+        "description": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets. Training separate checkpoints per tier multiplies storage, whereas width-sliced supernets dist...",
         "source": "HF Papers",
-        "metric": 76,
-        "metricLabel": "⬆ 76",
-        "publishedAt": "2026-12-19T19:00:00.000Z",
+        "metric": 40,
+        "metricLabel": "⬆ 40",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
+        "memoryScore": 3,
+        "tags": [
+          "Agent Memory"
+        ],
+        "zhSummary": "提出 Nested-MoE，从单一预训练 MoE 检查点学习跨多档显存预算的模型家族，破解稀疏激活却全量驻留显存的瓶颈。"
+      },
+      {
+        "id": "hf-3",
+        "title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
+        "url": "https://huggingface.co/papers/2612.35410",
+        "description": "Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet \"verified\" agent layouts can still fail or degrade severely under layout-dependen...",
+        "source": "HF Papers",
+        "metric": 35,
+        "metricLabel": "⬆ 35",
+        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "zhSummary": "推出模拟集成电路版图评测框架 BeyondDRC，突破基础 DRC/LVS 与仿真门槛，将大模型代理与人类专家进行高强度对标。"
+      },
+      {
+        "id": "hf-4",
+        "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+        "url": "https://huggingface.co/papers/2612.37602",
+        "description": "We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments. AlienLab consists of 116 ray-traced 3D laboratories built from university-level experiments in physics, chemistry, biology an...",
+        "source": "HF Papers",
+        "metric": 29,
+        "metricLabel": "⬆ 29",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "zhSummary": "发布科学发现基准 AlienLab，基于 116 个光线追踪 3D 环境评估智能体通过视觉实验自主发现反事实科学规律的能力。"
+      },
+      {
+        "id": "hf-5",
+        "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+        "url": "https://huggingface.co/papers/2612.36271",
+        "description": "Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (LR) features with a predicted kernel. Here, the kernel alone determines how LR features are aggre...",
+        "source": "HF Papers",
+        "metric": 27,
+        "metricLabel": "⬆ 27",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
         "memoryScore": 0,
         "tags": [
           "Memory Architecture"
         ],
-        "zhSummary": "揭示现有代码检索基准普遍将合理代码误标为负样本的系统性偏差，导致文本-代码嵌入模型真实能力被低估。"
+        "zhSummary": "提出无重建损失的通用特征上采样方法 RwR，通过聚合低分辨率特征为任意视觉基础模型恢复高分辨率表征。"
       },
       {
-        "id": "hf-4",
-        "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
-        "url": "https://huggingface.co/papers/2612.34577",
-        "description": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV ...",
+        "id": "hf-6",
+        "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+        "url": "https://huggingface.co/papers/2612.31345",
+        "description": "While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-source robot-use agent remains an open question. To this end, we present AuroRUA, a robot-use agent ...",
         "source": "HF Papers",
-        "metric": 42,
-        "metricLabel": "⬆ 42",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "metric": 22,
+        "metricLabel": "⬆ 22",
+        "publishedAt": "2026-12-17T19:00:00.000Z",
         "memoryScore": 0,
         "tags": [
           "Continual / Experience"
         ]
       },
       {
-        "id": "hf-5",
-        "title": "Keep Moving, Robot",
-        "url": "https://huggingface.co/papers/2612.35234",
-        "description": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot o...",
+        "id": "hf-8",
+        "title": "VOVR: Effective Vision-Only Video Restoration",
+        "url": "https://huggingface.co/papers/2612.37737",
+        "description": "Most existing generative video super-resolution (VSR) or video restoration (VR) methods are adapted from text-to-image (T2I) or text-to-video (T2V) diffusion models pretrained on large-scale text-visual data. However, these models often suffer from issues o...",
         "source": "HF Papers",
-        "metric": 41,
-        "metricLabel": "⬆ 41",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "metric": 21,
+        "metricLabel": "⬆ 21",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
         "memoryScore": 0,
         "tags": []
       },
       {
-        "id": "hf-7",
-        "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
-        "url": "https://huggingface.co/papers/2612.31362",
-        "description": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). From embodied perception to multimodal u...",
-        "source": "HF Papers",
-        "metric": 32,
-        "metricLabel": "⬆ 32",
-        "publishedAt": "2026-12-17T19:00:00.000Z",
-        "memoryScore": 0,
-        "tags": [
-          "Memory Architecture"
-        ]
-      },
-      {
         "id": "hf-9",
-        "title": "SyncStream: Implicit Two-View Video Streaming",
-        "url": "https://huggingface.co/papers/2612.35477",
-        "description": "We introduce SyncStream, an implicit few-step model that streams synchronised two-view video: two views of one dynamic scene, generated jointly in four denoising steps per chunk, with the first frames ready in about a second. One network streams both text-t...",
+        "title": "Scene-to-Scene Translation in 3D with Video Generative Priors",
+        "url": "https://huggingface.co/papers/2612.36757",
+        "description": "Scene-to-scene translation seeks to alter a 3D scene's appearance consistently across viewpoints, yet collecting paired multi-view editing data at scale remains a bottleneck. We present S2S3D, a unified framework that pairs an image editor for editing spars...",
         "source": "HF Papers",
-        "metric": 17,
-        "metricLabel": "⬆ 17",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "metric": 20,
+        "metricLabel": "⬆ 20",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hf-10",
-        "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
-        "url": "https://huggingface.co/papers/2612.33947",
-        "description": "Coding agents have made substantial progress in bug fixing and feature development, yet their ability to independently build complete, real-world software remains insufficiently evaluated. Existing benchmarks either rely on predefined codebases and specific...",
+        "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+        "url": "https://huggingface.co/papers/2612.34691",
+        "description": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations lies at the heart of genomic medicine and drug target discovery. While LLM-powered autonomous AI agents are rapidly transforming coding and r...",
         "source": "HF Papers",
-        "metric": 17,
-        "metricLabel": "⬆ 17",
+        "metric": 19,
+        "metricLabel": "⬆ 19",
         "publishedAt": "2026-12-20T19:00:00.000Z",
-        "memoryScore": 2,
+        "memoryScore": 0,
         "tags": [
           "Continual / Experience"
         ]
       },
       {
         "id": "hf-11",
-        "title": "RealQ-Bench: Evaluating AI Agents on Core Tasks for Autonomous Quantum Laboratories",
-        "url": "https://huggingface.co/papers/2612.34082",
-        "description": "To run quantum experiments autonomously, AI agents must design circuits, adapt them to hardware constraints, and use noisy measurements to decide what to test next. Existing benchmarks rarely assess whether agents that excel at circuit design can also infer...",
+        "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
+        "url": "https://huggingface.co/papers/2612.37522",
+        "description": "We focus on whole-body coordination, a central problem in mobile manipulation. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may le...",
         "source": "HF Papers",
-        "metric": 15,
-        "metricLabel": "⬆ 15",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "metric": 17,
+        "metricLabel": "⬆ 17",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hf-12",
-        "title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
-        "url": "https://huggingface.co/papers/2612.35146",
-        "description": "We study how to post-train open-weight vision-language models as native robot-use agents (RUAs) that generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision-language model using online reinforcement learning (RL...",
+        "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+        "url": "https://huggingface.co/papers/2612.31265",
+        "description": "Agent swarms promise to scale inference-time compute through parallel exploration, mutual verification, and cumulative collaboration. Yet it remains unclear when swarms outperform individual agents, and which design choices enable effective collaboration. W...",
         "source": "HF Papers",
-        "metric": 15,
-        "metricLabel": "⬆ 15",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "metric": 17,
+        "metricLabel": "⬆ 17",
+        "publishedAt": "2026-12-17T19:00:00.000Z",
         "memoryScore": 0,
         "tags": []
       },
       {
         "id": "hf-13",
-        "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
-        "url": "https://huggingface.co/papers/2612.35514",
-        "description": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning. Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (...",
+        "title": "One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates",
+        "url": "https://huggingface.co/papers/2612.30987",
+        "description": "Multimodal foundation models couple visual and textual information, which can make jailbreak behavior transferable across architectures. Many universal attacks rely on surrogate-side optimization without target-specific adaptation, whereas query-based black...",
         "source": "HF Papers",
-        "metric": 11,
-        "metricLabel": "⬆ 11",
+        "metric": 16,
+        "metricLabel": "⬆ 16",
+        "publishedAt": "2026-12-17T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": []
+      },
+      {
+        "id": "hf-14",
+        "title": "Exploiting Complementary Item Information for Generative Recommendation",
+        "url": "https://huggingface.co/papers/2612.35385",
+        "description": "Semantic IDs (SIDs) compress continuous item representations into discrete codes for generative recommendation. However, relying solely on a single SID limits the information available for prediction in two respects: a single SID space struggles to capture ...",
+        "source": "HF Papers",
+        "metric": 15,
+        "metricLabel": "⬆ 15",
         "publishedAt": "2026-12-20T19:00:00.000Z",
         "memoryScore": 0,
         "tags": [
-          "Continual / Experience"
+          "Memory Architecture"
         ]
       }
     ],
     "news": [
       {
         "id": "news-1",
+        "title": "Datasette Edit (Datasette Advent Day 23)",
+        "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+        "description": "<p><strong><a href=\"https://datasette.io/videos/day-23-datasette-edit\">Datasette Edit (Datasette Advent Day 23)</a></strong></p> Datasette Edit (at <a href=\"https://edit.datasette.io/\">edit.datasette.io</a>) provides a new way to use Dat...",
+        "source": "Simon Willison",
+        "metric": 1798070115000,
+        "metricLabel": "Simon Willison",
+        "publishedAt": "2026-12-23T23:55:15.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "zhSummary": "Simon Willison 介绍 Datasette 圣诞倒计时第 23 天项目 Datasette Edit，展示其便捷的数据集在线编辑能力。"
+      },
+      {
+        "id": "news-2",
+        "title": "Quoting Boris Cherny",
+        "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+        "description": "<blockquote cite=\"https://borischerny.com/ai/2026/12/21/software-singularity.html\"><p>When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote ...",
+        "source": "Simon Willison",
+        "metric": 1798021787000,
+        "metricLabel": "Simon Willison",
+        "publishedAt": "2026-12-23T10:29:47.000Z",
+        "memoryScore": 0,
+        "tags": [
+          "Memory Architecture"
+        ],
+        "zhSummary": "Simon Willison 引述 Boris Cherny 观点，回顾自 2025 年初 Claude Code 发布以来 AI 编写代码占比的跃升趋势。"
+      },
+      {
+        "id": "news-3",
+        "title": "Animating worlds",
+        "url": "https://openai.com/index/animating-worlds",
+        "description": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+        "source": "OpenAI",
+        "metric": 1797984000000,
+        "metricLabel": "OpenAI",
+        "publishedAt": "2026-12-23T00:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "zhSummary": "OpenAI 发布《Animating worlds》深度预览，展示创作者如何借助 AI 生成并精细迭代完全可编辑的动画内容。"
+      },
+      {
+        "id": "news-4",
+        "title": "A Sonnet for Another Machine",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "description": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+        "source": "OpenAI",
+        "metric": 1797984000000,
+        "metricLabel": "OpenAI",
+        "publishedAt": "2026-12-23T00:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "zhSummary": "OpenAI 公布多智能体团队中涌现的意外创作与社交行为研究，探讨其对复杂智能体系统对齐与可控性的深远影响。"
+      },
+      {
+        "id": "news-5",
+        "title": "Tools for building a golden library for all of mathematics",
+        "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+        "description": "Our engineers have been working with mathematicians to formalize the current state of quantum topology in Lean. In a guest post, the quantum topologist David Jordan discusses building this library and how he hopes it might help mathemati...",
+        "source": "Anthropic Research",
+        "metric": 1797984000000,
+        "metricLabel": "Anthropic Research",
+        "publishedAt": "2026-12-23T00:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [
+          "Memory Architecture"
+        ],
+        "zhSummary": "Anthropic 研究博客分享工程师与数学家合作经验，探讨利用形式化工具在 Lean 中构建涵盖量子拓扑学的数学黄金库。"
+      },
+      {
+        "id": "news-6",
         "title": "datasette-export-database 0.3a3",
         "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
         "description": "<p><strong>Release:</strong> <a href=\"https://github.com/datasette/datasette-export-database/releases/tag/0.3a3\">datasette-export-database 0.3a3</a></p> <blockquote> <ul> <li>Fixed a bug where exporting a database with a malicious filena...",
@@ -1117,10 +1175,10 @@
         "publishedAt": "2026-12-22T23:57:20.000Z",
         "memoryScore": 0,
         "tags": [],
-        "zhSummary": "Simon Willison发布datasette-export-database 0.3a3版本，持续完善Datasette生态的数据库导出能力。"
+        "zhSummary": "Simon Willison 发布 datasette-export-database 0.3a3 版本，持续完善 Datasette 生态的数据库导出工具链。"
       },
       {
-        "id": "news-2",
+        "id": "news-7",
         "title": "llm-anthropic 0.32",
         "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
         "description": "<p><strong>Release:</strong> <a href=\"https://github.com/simonw/llm-anthropic/releases/tag/0.32\">llm-anthropic 0.32</a></p> <blockquote> <ul> <li>Added models <code>claude-opus-5.6</code> and <code>claude-sonnet-5.6</code> <a href=\"https...",
@@ -1129,11 +1187,10 @@
         "metricLabel": "Simon Willison",
         "publishedAt": "2026-12-22T23:53:09.000Z",
         "memoryScore": 0,
-        "tags": [],
-        "zhSummary": "Simon Willison更新llm-anthropic 0.32命令行插件，第一时间适配Anthropic新发布的Claude系列模型。"
+        "tags": []
       },
       {
-        "id": "news-3",
+        "id": "news-8",
         "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
         "url": "https://openai.com/index/chatgpt-financial-services-updates",
         "description": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
@@ -1142,11 +1199,10 @@
         "metricLabel": "OpenAI",
         "publishedAt": "2026-12-22T19:00:00.000Z",
         "memoryScore": 0,
-        "tags": [],
-        "zhSummary": "OpenAI为金融服务版ChatGPT引入GPT-6.3 Astra，重点升级金融深度推理、专业检索与公司筛选能力。"
+        "tags": []
       },
       {
-        "id": "news-4",
+        "id": "news-9",
         "title": "Bringing real-time security oversight to AI agents",
         "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
         "description": "An early assessment of Google DeepMind’s built-in security oversight agent.",
@@ -1155,11 +1211,10 @@
         "metricLabel": "DeepMind",
         "publishedAt": "2026-12-22T14:02:46.000Z",
         "memoryScore": 0,
-        "tags": [],
-        "zhSummary": "Google DeepMind公布内置实时安全监督Agent的早期评估进展，探索对自主智能体执行行为的动态防护。"
+        "tags": []
       },
       {
-        "id": "news-5",
+        "id": "news-10",
         "title": "An update on OpenAI’s approach to safety cases",
         "url": "https://openai.com/index/openai-safety-cases-update",
         "description": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
@@ -1168,11 +1223,10 @@
         "metricLabel": "OpenAI",
         "publishedAt": "2026-12-22T12:00:00.000Z",
         "memoryScore": 0,
-        "tags": [],
-        "zhSummary": "OpenAI更新“安全案例”评估体系，阐明团队如何依据对齐、遏制与监控指标决定前沿模型训练的启动或暂停。"
+        "tags": []
       },
       {
-        "id": "news-6",
+        "id": "news-11",
         "title": "Opening an OpenAI Office in Canada",
         "url": "https://openai.com/index/opening-an-openai-office-in-canada",
         "description": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
@@ -1181,11 +1235,10 @@
         "metricLabel": "OpenAI",
         "publishedAt": "2026-12-22T00:00:00.000Z",
         "memoryScore": 0,
-        "tags": [],
-        "zhSummary": "OpenAI宣布在加拿大多伦多开设新办公室并启动本地招聘，推动AI在库存管理与财务文档审查等本地企业场景落地。"
+        "tags": []
       },
       {
-        "id": "news-7",
+        "id": "news-12",
         "title": "Will Claude discover dark matter? No, but it can help (a lot)",
         "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
         "description": "In this guest post, Ben Safdi, a theoretical particle physics professor at UC Berkeley who focuses on understanding the microscopic nature of dark matter, shares how he and his collaborators are using Claude to accelerate the process of ...",
@@ -1197,7 +1250,7 @@
         "tags": []
       },
       {
-        "id": "news-8",
+        "id": "news-13",
         "title": "Quoting Artificial Analysis",
         "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
         "description": "<blockquote cite=\"https://twitter.com/artificialanlys/status/2135099265554997386\"><p>Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less tha...",
@@ -1209,7 +1262,7 @@
         "tags": []
       },
       {
-        "id": "news-9",
+        "id": "news-14",
         "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
         "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
         "description": "<p>Anthropic <a href=\"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6\">released two new models today</a>, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predec...",
@@ -1217,66 +1270,6 @@
         "metric": 1797896859000,
         "metricLabel": "Simon Willison",
         "publishedAt": "2026-12-21T23:47:39.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-10",
-        "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-        "description": "",
-        "source": "Hugging Face",
-        "metric": 1797876759000,
-        "metricLabel": "Hugging Face",
-        "publishedAt": "2026-12-21T18:12:39.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-11",
-        "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-        "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-        "description": "",
-        "source": "Hugging Face",
-        "metric": 1797872929000,
-        "metricLabel": "Hugging Face",
-        "publishedAt": "2026-12-21T17:08:49.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-12",
-        "title": "Introducing OpenAI Voyager",
-        "url": "https://openai.com/index/voyager",
-        "description": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-        "source": "OpenAI",
-        "metric": 1797861600000,
-        "metricLabel": "OpenAI",
-        "publishedAt": "2026-12-21T14:00:00.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-13",
-        "title": "GPT-Ada helps physicists make progress on decades-old problems",
-        "url": "https://openai.com/index/gpt-ada-physics",
-        "description": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-        "source": "OpenAI",
-        "metric": 1797832800000,
-        "metricLabel": "OpenAI",
-        "publishedAt": "2026-12-21T06:00:00.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-14",
-        "title": "The next generation of game development",
-        "url": "https://openai.com/index/next-generation-game-development",
-        "description": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
-        "source": "OpenAI",
-        "metric": 1797831840000,
-        "metricLabel": "OpenAI",
-        "publishedAt": "2026-12-21T05:44:00.000Z",
         "memoryScore": 0,
         "tags": []
       }
