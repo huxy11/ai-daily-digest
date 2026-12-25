@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-25",
+    "total": 79,
+    "agentMemory": 18,
+    "headline": "英伟达进军前沿模型，Agent 记忆迈向数据库化与权限治理",
+    "llmEnabled": true
+  },
+  {
     "date": "2026-12-24",
     "total": 79,
     "agentMemory": 18,
