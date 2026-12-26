@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-26",
+    "total": 73,
+    "agentMemory": 18,
+    "headline": "Agent记忆聚焦权限治理与冲突消解，混合架构上下文机制现新洞察",
+    "llmEnabled": true
+  },
+  {
     "date": "2026-12-25",
     "total": 79,
     "agentMemory": 18,
