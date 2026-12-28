@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-28",
+    "total": 74,
+    "agentMemory": 18,
+    "headline": "超图记忆与混合模型KV陷阱引关注，端侧开源追平前沿缩至11个月",
+    "llmEnabled": true
+  },
+  {
     "date": "2026-12-27",
     "total": 73,
     "agentMemory": 18,
