@@ -1,27 +1,532 @@
 {
+  "schemaVersion": 3,
   "date": "2026-12-29",
-  "generatedAt": "2026/12/29 13:05",
+  "generatedAt": "2026/12/29 16:54",
   "stats": {
-    "total": 71,
-    "agentMemory": 18,
-    "repos": 18,
-    "hackernews": 15,
-    "papers": 14,
-    "news": 6
+    "total": 32,
+    "agentMemory": 7,
+    "repos": 4,
+    "hackernews": 7,
+    "papers": 12,
+    "news": 2,
+    "dedupedCrossDay": 37,
+    "clusterMerged": 3
   },
   "llm": {
-    "enabled": false,
-    "model": "",
-    "headline": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
-    "executive_summary": [],
-    "memory_insight": "",
-    "memory_picks": [],
-    "highlights": []
+    "enabled": true,
+    "model": "deepseek/deepseek-v4-flash + google/gemini-4-hydrogen",
+    "fastModel": "deepseek/deepseek-v4-flash",
+    "strongModel": "google/gemini-4-hydrogen",
+    "headline": "Agent记忆深化防投毒与指针编译，MCP生态升温且闭源信任承压",
+    "executive_summary": [
+      "Agent记忆与上下文工程向无损、防投毒与经济性演进：SPECTRA以状态差分与逐字指针编译替代有损摘要，TimingAttack揭露动态图记忆更新不完备的抗修复投毒风险，Engram与QCover分别建立共享记忆成本核算与无外部查询知识自净化机制。",
+      "MCP成为Agent工具与记忆交互的事实枢纽：开源自主红队Agent Decepticon（近2.9万星）通过CLI、SDK与MCP/Skill无缝接入Claude Code生态，FastAPI官方引入MCP支持，Graphiti同步发布MCP Server 2.0.0强化显式图组隔离。",
+      "底层推理与原生空间智能持续提效：vLLM v0.36.0落地Hopper FP8-KV、NVFP4+FP8混合KV缓存及Humming WNA16反量化加速并支持Qwen4 MoE；原生多模态模型Uspace实现单次前向统一流式3D重建与空间问答（33ms/帧）。",
+      "AI平台治理与系统评测面临信任审视：Anthropic因研究构想条款、封号及隐藏设备检测在HN引发激烈争议；同期侧信道隐私泄露实证（Big Agent is Watching You）与RAG/记忆评测误差审计共同敲响可信与安全警钟。"
+    ],
+    "memory_insight": "今日 Agent 记忆研究从前期的结构搭建与权限治理，进一步演进至无损编译、复用经济学与对抗鲁棒性的深水区。延续近期 T-MEM 与 Mirabase 用确定性上下文编译取代高噪声摘要的趋势，SPECTRA 借助状态差分索引与逐字轨迹指针编译在保留因果结构的同时实现超 5 倍延迟降幅，QCover 则以缺陷导向查询合成与 BeliefGraph 互补完善了无外部监督的知识库自净化。相较过去五日偏重数据库存储引擎与授权边界的设计，今日研究显著转向对动态机制脆弱性与实际收益的压力测试：TimingAttack 揭示了类似 Graphiti/HarnessKG 的时序图更新若缺乏完备性将产生难以清除的投毒面，Engram 首次以工程实测证明共享记忆只有在严格验证与控本下才具净收益，mem-5 则直指当前记忆基准的测量误差虚高。这表明长程记忆架构正告别单纯的结构堆叠，状态更新完备性、经济正收益与严谨评测已成为落地的硬门槛。",
+    "memory_picks": [
+      {
+        "id": "mem-1",
+        "title": "TimingAttack：动态图智能体记忆的抗修复投毒攻击",
+        "originalTitle": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+        "url": "https://arxiv.org/abs/2612.45072",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-28",
+        "tags": [
+          "Graph / Retrieval"
+        ],
+        "architecture_takeaway": "设计动态图记忆架构时必须重视状态更新的完备性与抗投毒鲁棒性，此类攻击方法亦可反向用于评估记忆更新机制的完整程度。",
+        "deepRead": {
+          "title": "TimingAttack：动态图智能体记忆的抗修复投毒攻击",
+          "background": "动态图记忆虽能将交互组织为时序感知的实体关系以支撑长程任务，但信息更新机制的不完备性却带来了全新的攻击面，使历史错误或恶意内容难被彻底清除。",
+          "mechanism": "作者提出仅通过普通用户注入即可实施的 TimingAttack，结合三项策略使攻击在记忆更新与防御后依然有效：利用隐式关系推理链传播虚假信息、改写关键支撑图节点以削弱正确信息的支持度，以及借助文本支持三元组单元（TTSUs）强化注入内容。在 Graphiti 框架的六组数据集-防御组合实验中，该方法均取得最高防御后攻击成功率，相对三种对比方法最高提升 68.7%。",
+          "takeaway": "设计动态图记忆架构时必须重视状态更新的完备性与抗投毒鲁棒性，此类攻击方法亦可反向用于评估记忆更新机制的完整程度。",
+          "history_connection": "近期归档中的 HarnessKG 与 T-MEM 致力于优化动态超图演化及版本感知状态检索，本文则从安全视角揭示了此类时序更新机制若处理不完备时的被投毒风险。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-28",
+              "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+              "url": "https://arxiv.org/abs/2612.19018"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34037"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+              "url": "https://huggingface.co/papers/2612.37536"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "mem-4",
+        "title": "SPECTRA：面向长程智能体的结构化指针记忆编译",
+        "originalTitle": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+        "url": "https://arxiv.org/abs/2612.44151",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-28",
+        "tags": [
+          "Continual / Experience"
+        ],
+        "architecture_takeaway": "以状态差分索引与逐字轨迹编译替代有损摘要重写，可在保留因果结构的同时兼顾前提完备性与低延迟，为长程记忆提供新工程范式。",
+        "deepRead": {
+          "title": "SPECTRA：面向长程智能体的结构化指针记忆编译",
+          "background": "长程智能体轨迹庞大，扁平检索会割裂状态结构与转移因果，代码型方案延迟过高，而用控制器将日志改写为文本又易造成结构遗漏与错误前提反驳。",
+          "mechanism": "SPECTRA 将记忆检索重构为结构化指针证据编译：离线构建三层结构与状态差分存储；在线采用受预算约束的导航器（经无泄漏多教师共识与前缀对齐步级偏好优化对齐），在完备性约束前提门控下逐字编译原始轨迹片段。在三项长程记忆基准上，其性能超越检索、生成摘要、图及摘要控制器方案，并将同栈查询延迟降低超 5 倍。",
+          "takeaway": "以状态差分索引与逐字轨迹编译替代有损摘要重写，可在保留因果结构的同时兼顾前提完备性与低延迟，为长程记忆提供新工程范式。",
+          "history_connection": "衔接近期聚焦状态演进追踪的 T-MEM 与防局部证据遗漏的 RepeatMem，SPECTRA 进一步以指针编译替代有损检索改写，兼顾结构完整与推理低延迟。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34037"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+              "url": "https://huggingface.co/papers/2612.29491"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34253"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "mem-6",
+        "title": "Engram：Agent 的可验证共享记忆与成本核算层",
+        "originalTitle": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+        "url": "https://arxiv.org/abs/2612.41935",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-25",
+        "tags": [
+          "Agent Memory"
+        ],
+        "architecture_takeaway": "共享记忆仅在复用足够精准、可验证且收益大于检索与审查成本时才具价值，为工程化 Agent 确立了严谨的成本收益评估标准。",
+        "deepRead": {
+          "title": "Engram：Agent 的可验证共享记忆与成本核算层",
+          "background": "工具型 Agent 在跨任务协作中缺乏可靠的经验复用机制，盲目共享记忆易引入误导性动作，并带来不可忽视的检索与上下文开销。",
+          "mechanism": "Engram 作为共享记忆与验证层，存储受限主题记忆、已验证查询经验、根因索引计划及溯源信息。它对候选发现输出“已存在、新增或需复核”，保留实时证据与人工审查权威性，并全程核算检索、重读及上下文成本。在 SQL Server 工程 Agent 评估中（21,150 条记忆），黄金回放拦截全部 7 项误导草稿，计划匹配率达 58.1%；33 次实测净省 2.2% 成本（仅 9 次单次净正），双 Agent 对照运行净省 11.5%。",
+          "takeaway": "共享记忆仅在复用足够精准、可验证且收益大于检索与审查成本时才具价值，为工程化 Agent 确立了严谨的成本收益评估标准。",
+          "history_connection": "与同日归档的 BeliefGraph 均关注共享记忆质量，但前者侧重查询前冲突消解，本文聚焦复用验证与成本核算。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+              "url": "https://arxiv.org/abs/2612.36217"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+              "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "ysunyang4/Nexus",
+              "url": "https://github.com/ysunyang4/Nexus"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "mem-2",
+        "title": "QCover：面向知识自完善的覆盖保障查询合成",
+        "originalTitle": "QCover: Coverage-Guaranteed Query Synthesis for Knowledge Self-Improvement",
+        "url": "https://arxiv.org/abs/2612.44536",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-28",
+        "tags": [
+          "Agent Memory"
+        ],
+        "architecture_takeaway": "通过结构化分区与缺陷导向查询合成，可在无外部查询监督下兼顾覆盖度与调用成本，为 Agent 记忆与知识库的离线自净化提供了实用思路。",
+        "deepRead": {
+          "title": "QCover：面向知识自完善的覆盖保障查询合成",
+          "background": "LLM 构建的知识库常存在事实缺失与错误，损害 RAG 与 Agent 记忆表现。现有基于源文的修正对下游增益有限，而依赖外部查询的方法受限于查询稀缺、覆盖不全且难以暴露缺陷。",
+          "mechanism": "QCover 仅依托知识库自身及原始语料合成查询以实现自完善：一是通过近树状结构将知识库划分为适配单次 LLM 调用的子区域，并提供双向覆盖边界；二是针对各区域潜在缺失或错误事实合成缺陷导向查询；三是按区域单次调用批处理全部查询完成修正。在 4 个基准与 4 种检索器上，该方法无需使用基准问题，即可在未见问题上持续提升下游表现并超越强基线。",
+          "takeaway": "通过结构化分区与缺陷导向查询合成，可在无外部查询监督下兼顾覆盖度与调用成本，为 Agent 记忆与知识库的离线自净化提供了实用思路。",
+          "history_connection": "与此前同样不依赖外部查询的 BeliefGraph 互补：后者聚焦长期记忆的冲突检测与消解，QCover 则通过分区与合成查询主动修补知识库事实缺陷。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-26",
+              "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+              "url": "https://arxiv.org/abs/2612.36145"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "QMemBench: Benchmarking Query-Conditioned Agent Memory for Personalized E-Commerce",
+              "url": "https://arxiv.org/abs/2612.33267"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+              "url": "https://arxiv.org/abs/2612.36217"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "highlights": [
+      {
+        "id": "hn-1",
+        "title": "Anthropic 遭指窃取研究构想与封号引发争议",
+        "originalTitle": "Anthropic is stealing researchers' work and banning their accounts?",
+        "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+        "source": "Hacker News",
+        "metricLabel": "▲ 1972",
+        "why_it_matters": "闭源模型在隐私豁免条款与风控机制上的不透明正快速透支品牌信用，促使研究者与工程师评估开源权重或替代方案。",
+        "deepRead": {
+          "title": "Anthropic 遭指窃取研究构想与封号引发争议",
+          "background": "一条质疑 Anthropic 窃取研究构想并封禁账号的贴文登上 HN 热榜，伴随隐藏设备检测等话题发酵，引发社区对闭源 AI 平台数据边界的质疑。",
+          "mechanism": "争议聚焦于两项指控：有研究者称仅在 Claude 对话中讨论的未公开构想收到 Anthropic 员工来信；其 Claude Conjectures 资助条款第 3.4 与 3.5 节亦规定提交内容不保密且用户须放弃相似性索赔。同期，Claude Desktop 隐藏设备检测与移除反欺诈测试等事件同步曝光。",
+          "takeaway": "闭源模型在隐私豁免条款与风控机制上的不透明正快速透支品牌信用，促使研究者与工程师评估开源权重或替代方案。",
+          "history_connection": "近 30 天归档已记录其扣款后 48 小时封号拒退、被质疑隐藏 HN 讨论贴及政策转向争议，本次风波进一步加剧信任危机。",
+          "community_pulse": "部分用户因不满而转向 DeepSeek、GLM 5.3 或呼吁拥抱开源权重；但也有评论指出 24 小时内连现三条未证实推特传闻，呼吁严格事实核查。",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "I hope Anthropic don’t bring an end to our luck",
+              "url": "https://simmsreeve.com/blog/lucky/"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+              "url": "https://news.ycombinator.com/item?id=51080871"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+              "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": false
+        }
+      },
+      {
+        "id": "gh-2",
+        "title": "Decepticon：面向红队的自主攻击 Agent",
+        "originalTitle": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "source": "GitHub Trending",
+        "metricLabel": "★ 28,961 (+1,546 today)",
+        "why_it_matters": "将红队能力封装为 CLI、SDK 与 MCP/Skill 三种形态，是专业安全工具融入通用编码 Agent 生态的高效工程范式。",
+        "deepRead": {
+          "title": "Decepticon：面向红队的自主攻击 Agent",
+          "background": "面向红队对自动化渗透的需求，BitterSecurity 开源了自主攻击 Agent Decepticon（GitHub 28,961 星，单日增 1,546）。",
+          "mechanism": "项目提供含 `/plan`、`/new` 等命令的交互式 CLI（设计参考 Claude Code 等工具），并支持以 `decepticon mcp serve` 与 Skill 接入 Claude Code 或 Codex。同时提供 pip 安装的 Python SDK 用于二次开发，整合 PayloadsAllTheThings 等知识库，并基于 XBOW 基准进行评测。",
+          "takeaway": "将红队能力封装为 CLI、SDK 与 MCP/Skill 三种形态，是专业安全工具融入通用编码 Agent 生态的高效工程范式。",
+          "history_connection": "不同于专注模型漏洞扫描的 NVIDIA/garak，Decepticon 面向红队自主攻击，且借 MCP 接入 Claude Code，呼应了 claude-code-action 的生态集成趋势。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-23",
+              "title": "NVIDIA/garak",
+              "url": "https://github.com/NVIDIA/garak"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "NVIDIA/NOCA",
+              "url": "https://github.com/NVIDIA/NOCA"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "anthropics/claude-code-action",
+              "url": "https://github.com/anthropics/claude-code-action"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hf-4",
+        "title": "Uspace：原生统一流式空间推理与 3D 重建的 MLLM",
+        "originalTitle": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+        "url": "https://huggingface.co/papers/2612.41456",
+        "source": "HF Papers",
+        "metricLabel": "⬆ 91",
+        "why_it_matters": "验证了几何监督可反哺空间推理，表明长期分立的在线 3D 重建与多模态推理可整合进单一原生模型，精简实时空间交互架构。",
+        "deepRead": {
+          "title": "Uspace：原生统一流式空间推理与 3D 重建的 MLLM",
+          "background": "针对视频流空间理解的割裂现状，3D 重建模型缺乏推理能力，而现有 MLLM 难以输出完整几何信息或需外挂独立 3D 模块。",
+          "mechanism": "Uspace 在单次因果前向传播中直接从 MLLM 隐状态解码逐帧稠密深度与相机位姿，并基于同源状态完成问答与作答时机判断，无需外置几何模块；同时引入 StreamLink 在视觉编码器早期建立跨帧关联。经几何与空间指令联合训练，Uspace-4B 单卡耗时约 33 ms/帧，VSI-Bench 达 74.2 分，Stream3D-Bench 时机准确率 96.1%，Co3Dv2 位姿持平且 KITTI 深度超越流式模型 CUT3R。",
+          "takeaway": "验证了几何监督可反哺空间推理，表明长期分立的在线 3D 重建与多模态推理可整合进单一原生模型，精简实时空间交互架构。",
+          "history_connection": "相较近期聚焦流式三维重建增量记忆的 Delta3R，Uspace 更进一步，将在线几何重建与空间问答统一于单一 MLLM 权重内。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+              "url": "https://huggingface.co/papers/2612.31363"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+              "url": "https://huggingface.co/papers/2612.36271"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+              "url": "https://huggingface.co/papers/2612.29342"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "news-2",
+        "title": "vLLM v0.36.0：低比特KV缓存与异构推理升级",
+        "originalTitle": "vllm-project/vllm v0.36.0",
+        "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "source": "Release · vLLM",
+        "metricLabel": "Release · vLLM",
+        "why_it_matters": "混合精度 KV 缓存、专用解码路径与消除逐次反量化，正成为高吞吐大模型推理的关键工程范式。",
+        "deepRead": {
+          "title": "vLLM v0.36.0：低比特KV缓存与异构推理升级",
+          "background": "面对多模态与 MoE 模型快速迭代及异构硬件部署需求，vLLM v0.36.0 汇集 427 位贡献者的 1,055 次提交，重点解决跨平台适配与显存吞吐瓶颈。",
+          "mechanism": "模型侧支持 Qwen4 MoE、Amazon-FMR Ergo 及 Molmo3 等多模态与语音架构，覆盖 NVIDIA、AMD MI350X/MI355X 与 Intel XPU。注意力引入 Hopper FP8-KV（FA4）、NVFP4+FP8 混合 KV 缓存、CAKE 后端及自投机解码。NVIDIA 端凭借 Humming WNA16 替代逐次反量化（1.1–3.4 倍吞吐）、GLM-5.3-Flash 专用解码（+11.8–12.0%）及约 3 倍速 Triton 采样大幅提效。",
+          "takeaway": "混合精度 KV 缓存、专用解码路径与消除逐次反量化，正成为高吞吐大模型推理的关键工程范式。",
+          "history_connection": "呼应 12 月归档中作为核心生产级推理基础设施的定位，该版本进一步拓宽了异构硬件与多模态支持边界。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "vllm-project/vllm",
+              "url": "https://github.com/vllm-project/vllm"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "datasette-export-database 0.3a3",
+              "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Napster – Visible AI Agents with Voice, Video and Memory",
+              "url": "https://www.napster.com"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "stats": {
+      "fastModel": "deepseek/deepseek-v4-flash",
+      "strongModel": "google/gemini-4-hydrogen",
+      "dualModel": true,
+      "callsUsed": 11,
+      "maxCalls": 20,
+      "clusterMergedCount": 3,
+      "enrichedCount": 8,
+      "stages": {
+        "clusterAndRank": "ok",
+        "batchSummaries": "ok",
+        "deepEnrichment": "ok",
+        "executiveSynthesis": "ok"
+      },
+      "errors": []
+    }
   },
   "sections": {
     "agentMemory": [
       {
         "kind": "paper",
+        "arxivId": "2612.45072",
+        "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+        "url": "https://arxiv.org/abs/2612.45072",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45072",
+        "description": "[Yanli Jiang, Changsheng Lu, Siyu Xia] Dynamic graph memory can organize changing user interactions into retrievable, time-aware entity relations, enabling agents to handle different tasks in a long-running session. However, incomplete handling of information updates creates a new attack surface...",
+        "source": "arXiv",
+        "metric": 1798473808000,
+        "metricLabel": "arXiv · 2026-12-28",
+        "publishedAt": "2026-12-28T16:03:28Z",
+        "memoryScore": 17,
+        "tags": [
+          "Graph / Retrieval"
+        ],
+        "id": "mem-1",
+        "aiScore": 8,
+        "zhSummary": "提出针对动态图Agent记忆的修复弹性定向投毒攻击，利用时间感知实体关系组织交互，揭示检索漏洞。",
+        "deepRead": {
+          "title": "TimingAttack：动态图智能体记忆的抗修复投毒攻击",
+          "background": "动态图记忆虽能将交互组织为时序感知的实体关系以支撑长程任务，但信息更新机制的不完备性却带来了全新的攻击面，使历史错误或恶意内容难被彻底清除。",
+          "mechanism": "作者提出仅通过普通用户注入即可实施的 TimingAttack，结合三项策略使攻击在记忆更新与防御后依然有效：利用隐式关系推理链传播虚假信息、改写关键支撑图节点以削弱正确信息的支持度，以及借助文本支持三元组单元（TTSUs）强化注入内容。在 Graphiti 框架的六组数据集-防御组合实验中，该方法均取得最高防御后攻击成功率，相对三种对比方法最高提升 68.7%。",
+          "takeaway": "设计动态图记忆架构时必须重视状态更新的完备性与抗投毒鲁棒性，此类攻击方法亦可反向用于评估记忆更新机制的完整程度。",
+          "history_connection": "近期归档中的 HarnessKG 与 T-MEM 致力于优化动态超图演化及版本感知状态检索，本文则从安全视角揭示了此类时序更新机制若处理不完备时的被投毒风险。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-28",
+              "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+              "url": "https://arxiv.org/abs/2612.19018"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34037"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+              "url": "https://huggingface.co/papers/2612.37536"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.44536",
+        "title": "QCover: Coverage-Guaranteed Query Synthesis for Knowledge Self-Improvement",
+        "url": "https://arxiv.org/abs/2612.44536",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44536",
+        "description": "[Yang Wei, Haoyu Huang, Yisen Gao et al.] Knowledge bases (KBs), such as knowledge graphs, ground large language models (LLMs) in knowledge beyond their parameters for retrieval-augmented generation and agent memory. Yet LLM-constructed KBs contain defects such as missing and incorrect facts, which...",
+        "source": "arXiv",
+        "metric": 1798450045000,
+        "metricLabel": "arXiv · 2026-12-28",
+        "publishedAt": "2026-12-28T09:27:25Z",
+        "memoryScore": 8,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "mem-2",
+        "aiScore": 7,
+        "zhSummary": "QCover通过覆盖保证的查询合成实现知识库自改进，确保检索覆盖全面性，提升LLM知识 grounding。",
+        "deepRead": {
+          "title": "QCover：面向知识自完善的覆盖保障查询合成",
+          "background": "LLM 构建的知识库常存在事实缺失与错误，损害 RAG 与 Agent 记忆表现。现有基于源文的修正对下游增益有限，而依赖外部查询的方法受限于查询稀缺、覆盖不全且难以暴露缺陷。",
+          "mechanism": "QCover 仅依托知识库自身及原始语料合成查询以实现自完善：一是通过近树状结构将知识库划分为适配单次 LLM 调用的子区域，并提供双向覆盖边界；二是针对各区域潜在缺失或错误事实合成缺陷导向查询；三是按区域单次调用批处理全部查询完成修正。在 4 个基准与 4 种检索器上，该方法无需使用基准问题，即可在未见问题上持续提升下游表现并超越强基线。",
+          "takeaway": "通过结构化分区与缺陷导向查询合成，可在无外部查询监督下兼顾覆盖度与调用成本，为 Agent 记忆与知识库的离线自净化提供了实用思路。",
+          "history_connection": "与此前同样不依赖外部查询的 BeliefGraph 互补：后者聚焦长期记忆的冲突检测与消解，QCover 则通过分区与合成查询主动修补知识库事实缺陷。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-26",
+              "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+              "url": "https://arxiv.org/abs/2612.36145"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "QMemBench: Benchmarking Query-Conditioned Agent Memory for Personalized E-Commerce",
+              "url": "https://arxiv.org/abs/2612.33267"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+              "url": "https://arxiv.org/abs/2612.36217"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.44300",
+        "title": "NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?",
+        "url": "https://arxiv.org/abs/2612.44300",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44300",
+        "description": "[Minki Hong] A socially competent dialogue system must remember negotiated expectations without overgeneralizing them across people or settings. We test a falsifiable proposition: numeric state convergence during multi-agent simulation is neither a sufficient proxy for ...",
+        "source": "arXiv",
+        "metric": 1798437451000,
+        "metricLabel": "arXiv · 2026-12-28",
+        "publishedAt": "2026-12-28T05:57:31Z",
+        "memoryScore": 8,
+        "tags": [
+          "Memory Architecture"
+        ],
+        "id": "mem-3",
+        "aiScore": 6,
+        "zhSummary": "NormGenesis-Evo验证多智能体社会模拟能否学习范围敏感的对话适应，避免过度泛化协商期望。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.44151",
+        "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+        "url": "https://arxiv.org/abs/2612.44151",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44151",
+        "description": "[Zhengjun Huang, Zhoujin Tian, Junle Chen et al.] Long-horizon agents accumulate massive state-action trajectories, yet flat retrieval severs state structure and transition causality while coding agents incur high latency. Meanwhile, rewriting logs into prose via a compact controller introduces structural ...",
+        "source": "arXiv",
+        "metric": 1798426748000,
+        "metricLabel": "arXiv · 2026-12-28",
+        "publishedAt": "2026-12-28T02:59:08Z",
+        "memoryScore": 10,
+        "tags": [
+          "Continual / Experience"
+        ],
+        "id": "mem-4",
+        "aiScore": 8,
+        "zhSummary": "SPECTRA用结构化指针证据编译轨迹，保留状态结构与转移因果，改善长时程Agent记忆检索。",
+        "deepRead": {
+          "title": "SPECTRA：面向长程智能体的结构化指针记忆编译",
+          "background": "长程智能体轨迹庞大，扁平检索会割裂状态结构与转移因果，代码型方案延迟过高，而用控制器将日志改写为文本又易造成结构遗漏与错误前提反驳。",
+          "mechanism": "SPECTRA 将记忆检索重构为结构化指针证据编译：离线构建三层结构与状态差分存储；在线采用受预算约束的导航器（经无泄漏多教师共识与前缀对齐步级偏好优化对齐），在完备性约束前提门控下逐字编译原始轨迹片段。在三项长程记忆基准上，其性能超越检索、生成摘要、图及摘要控制器方案，并将同栈查询延迟降低超 5 倍。",
+          "takeaway": "以状态差分索引与逐字轨迹编译替代有损摘要重写，可在保留因果结构的同时兼顾前提完备性与低延迟，为长程记忆提供新工程范式。",
+          "history_connection": "衔接近期聚焦状态演进追踪的 T-MEM 与防局部证据遗漏的 RepeatMem，SPECTRA 进一步以指针编译替代有损检索改写，兼顾结构完整与推理低延迟。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34037"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+              "url": "https://huggingface.co/papers/2612.29491"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34253"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.43880",
+        "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+        "url": "https://arxiv.org/abs/2612.43880",
+        "pdfUrl": "https://arxiv.org/pdf/2612.43880",
+        "description": "[Jason McInerney] The accuracy reported for a retrieval-augmented generation or agent-memory system can mislead when its questions are answerable without retrieval, when its judge or answer key grades incorrectly, or when the comparison gives competing systems different toke...",
+        "source": "arXiv",
+        "metric": 1798398009000,
+        "metricLabel": "arXiv · 2026-12-27",
+        "publishedAt": "2026-12-27T19:00:09Z",
+        "memoryScore": 17,
+        "tags": [
+          "Graph / Retrieval"
+        ],
+        "id": "mem-5",
+        "aiScore": 7,
+        "zhSummary": "审计RAG与Agent记忆评估中的测量误差率，指出可无检索回答等问题导致准确率虚高。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.41935",
         "title": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
         "url": "https://arxiv.org/abs/2612.41935",
         "pdfUrl": "https://arxiv.org/pdf/2612.41935",
@@ -34,770 +539,338 @@
         "tags": [
           "Agent Memory"
         ],
-        "id": "mem-1"
-      },
-      {
-        "kind": "paper",
-        "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
-        "url": "https://arxiv.org/abs/2612.41075",
-        "pdfUrl": "https://arxiv.org/pdf/2612.41075",
-        "description": "[Zhimei Chen, Mu Chen] Assistants built on large language model agents keep a long-term memory of what users tell them and keep rewriting it into summaries, entity indexes and inferred conclusions. When a user asks the assistant to delete an entry, the request is honoured only if...",
-        "source": "arXiv",
-        "metric": 1798123672000,
-        "metricLabel": "arXiv · 2026-12-24",
-        "publishedAt": "2026-12-24T14:47:52Z",
-        "memoryScore": 17,
-        "tags": [
-          "Memory Architecture"
-        ],
-        "id": "mem-2"
-      },
-      {
-        "kind": "paper",
-        "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
-        "url": "https://arxiv.org/abs/2612.40465",
-        "pdfUrl": "https://arxiv.org/pdf/2612.40465",
-        "description": "[Haotian Chen] Memory benchmarks for LLM agents test whether an assistant can remember what a user said, but rarely whether it may, and for how long. This authorization is personal and changes over time: users stop categories, delete facts and narrow consent, and time-lim...",
-        "source": "arXiv",
-        "metric": 1798096604000,
-        "metricLabel": "arXiv · 2026-12-24",
-        "publishedAt": "2026-12-24T07:16:44Z",
-        "memoryScore": 17,
-        "tags": [
-          "Agent Memory"
-        ],
-        "id": "mem-3"
-      },
-      {
-        "kind": "paper",
-        "title": "SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents",
-        "url": "https://arxiv.org/abs/2612.40302",
-        "pdfUrl": "https://arxiv.org/pdf/2612.40302",
-        "description": "[Shenshen Gao, Junrui Wei, Zhao Zhang et al.] Agent-memory systems typically rank records by their usefulness to the current query, but persistent authorization asks whether a record may continue influencing future decisions. We formalize persistent authorization as a sequential decision problem and pr...",
-        "source": "arXiv",
-        "metric": 1798087128000,
-        "metricLabel": "arXiv · 2026-12-24",
-        "publishedAt": "2026-12-24T04:38:48Z",
-        "memoryScore": 19,
-        "tags": [
-          "Memory Architecture"
-        ],
-        "id": "mem-4"
-      },
-      {
-        "kind": "paper",
-        "title": "Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents",
-        "url": "https://arxiv.org/abs/2612.39085",
-        "pdfUrl": "https://arxiv.org/pdf/2612.39085",
-        "description": "[Igor Santos-Grueiro] Language-model agents now act for the same user again and again, on services that keep a linked record of every choice. Deleting the agent's memory is the standard way to protect the user. We show that, against a service that links choices, deletion can rev...",
-        "source": "arXiv",
-        "metric": 1798032504000,
-        "metricLabel": "arXiv · 2026-12-23",
-        "publishedAt": "2026-12-23T13:28:24Z",
-        "memoryScore": 4,
-        "tags": [
-          "Memory Architecture"
-        ],
-        "id": "mem-5"
-      },
-      {
-        "kind": "paper",
-        "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
-        "url": "https://arxiv.org/abs/2612.38409",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38409",
-        "description": "[Yunhao Liang, Li Meng, Shiwen Ni] External memory cards help language model agents reuse verified domain rules and tool conventions without repeatedly inspecting large environments. Evolving deployments rarely stay stationary or reset completely; instead, they undergo local drift, where a s...",
-        "source": "arXiv",
-        "metric": 1798006399000,
-        "metricLabel": "arXiv · 2026-12-23",
-        "publishedAt": "2026-12-23T06:13:19Z",
-        "memoryScore": 13,
-        "tags": [
-          "Continual / Experience"
-        ],
-        "id": "mem-6"
-      },
-      {
-        "kind": "paper",
-        "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
-        "url": "https://arxiv.org/abs/2612.36815",
-        "pdfUrl": "https://arxiv.org/pdf/2612.36815",
-        "description": "[Yu Wang, Bowen Qin, Xinle Wu et al.] Long-running AI agents and large language model (LLM) based systems require persistent, evolving memory that spans sessions and interactions over time. This tutorial proposes and reviews the current long-term memory systems as a workload for multiple databa...",
-        "source": "arXiv",
-        "metric": 1797938619000,
-        "metricLabel": "arXiv · 2026-12-22",
-        "publishedAt": "2026-12-22T11:23:39Z",
-        "memoryScore": 17,
-        "tags": [
-          "Memory Architecture",
-          "Graph / Retrieval"
-        ],
-        "id": "mem-7"
-      },
-      {
-        "kind": "paper",
-        "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
-        "url": "https://arxiv.org/abs/2612.36217",
-        "pdfUrl": "https://arxiv.org/pdf/2612.36217",
-        "description": "[Jianhong Xin, Jake Schulte, Vinod Durairaj et al.] AI coworkers in a team's chat channels need one shared memory for many people over many months. The hard problem for that memory is conflict, not recall. A new fact on one topic can silently invalidate an older judgment on another, and two people can disagr...",
-        "source": "arXiv",
-        "metric": 1797910715000,
-        "metricLabel": "arXiv · 2026-12-22",
-        "publishedAt": "2026-12-22T03:38:35Z",
-        "memoryScore": 17,
-        "tags": [
-          "Memory Architecture"
-        ],
-        "id": "mem-8"
-      },
-      {
-        "kind": "paper",
-        "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
-        "url": "https://arxiv.org/abs/2612.36145",
-        "pdfUrl": "https://arxiv.org/pdf/2612.36145",
-        "description": "[Yu-Shu Chen, Yu-Jung Liang, Pengtao Xie] LLM agents must deliver relevant evidence from growing interaction histories within limited reader contexts. Preserved interactions can still be excluded during retrieval and context selection. TagGraph preserves source interactions and indexes them with gr...",
-        "source": "arXiv",
-        "metric": 1797906697000,
-        "metricLabel": "arXiv · 2026-12-22",
-        "publishedAt": "2026-12-22T02:31:37Z",
-        "memoryScore": 17,
-        "tags": [
-          "Memory Architecture"
-        ],
-        "id": "mem-9"
-      },
-      {
-        "kind": "paper",
-        "title": "BranchMem: A Shared Page Pool for Efficient Reads in Branching Databases",
-        "url": "https://arxiv.org/abs/2612.35121",
-        "pdfUrl": "https://arxiv.org/pdf/2612.35121",
-        "description": "[Arsalan Khan, Hamid Alian, Denghong Liao et al.] LLM agents increasingly explore alternative actions by forking database state, and disaggregated databases make such forks cheap by sharing unchanged pages across branches in storage. Reading a branch, however, remains expensive. Each branch runs on its own...",
-        "source": "arXiv",
-        "metric": 1797870105000,
-        "metricLabel": "arXiv · 2026-12-21",
-        "publishedAt": "2026-12-21T16:21:45Z",
-        "memoryScore": 8,
-        "tags": [
-          "Memory Architecture"
-        ],
-        "id": "mem-10"
+        "id": "mem-6",
+        "aiScore": 8,
+        "zhSummary": "Engram提供共享记忆、发现匹配与验证层，存储有界主题记忆和验证查询经验，支持工具型Agent。",
+        "deepRead": {
+          "title": "Engram：Agent 的可验证共享记忆与成本核算层",
+          "background": "工具型 Agent 在跨任务协作中缺乏可靠的经验复用机制，盲目共享记忆易引入误导性动作，并带来不可忽视的检索与上下文开销。",
+          "mechanism": "Engram 作为共享记忆与验证层，存储受限主题记忆、已验证查询经验、根因索引计划及溯源信息。它对候选发现输出“已存在、新增或需复核”，保留实时证据与人工审查权威性，并全程核算检索、重读及上下文成本。在 SQL Server 工程 Agent 评估中（21,150 条记忆），黄金回放拦截全部 7 项误导草稿，计划匹配率达 58.1%；33 次实测净省 2.2% 成本（仅 9 次单次净正），双 Agent 对照运行净省 11.5%。",
+          "takeaway": "共享记忆仅在复用足够精准、可验证且收益大于检索与审查成本时才具价值，为工程化 Agent 确立了严谨的成本收益评估标准。",
+          "history_connection": "与同日归档的 BeliefGraph 均关注共享记忆质量，但前者侧重查询前冲突消解，本文聚焦复用验证与成本核算。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+              "url": "https://arxiv.org/abs/2612.36217"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+              "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "ysunyang4/Nexus",
+              "url": "https://github.com/ysunyang4/Nexus"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
       },
       {
         "kind": "repo",
-        "title": "mirabase/mirabase",
-        "url": "https://github.com/mirabase/mirabase",
-        "description": "Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
+        "title": "Mukicheung/SymHost",
+        "url": "https://github.com/Mukicheung/SymHost",
+        "description": "Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
         "source": "GitHub Memory (New)",
-        "language": "TypeScript",
-        "metric": 1991,
+        "language": "Swift",
+        "metric": 297,
         "isNew": true,
-        "metricLabel": "★ 1,991 · NEW",
-        "publishedAt": "2026-12-29T04:25:58Z",
-        "memoryScore": 10,
-        "tags": [
-          "Memory Architecture",
-          "Context Engineering"
-        ],
-        "id": "mem-11"
-      },
-      {
-        "kind": "repo",
-        "title": "brooks-fedor61/letta-memgpt",
-        "url": "https://github.com/brooks-fedor61/letta-memgpt",
-        "description": "Letta MemGPT is an open-source agent framework for building stateful LLM agents with persistent memory. Supports tiered memory management, self-editing memory blocks and tool calling, with local deployment on Windows.",
-        "source": "GitHub Memory (New)",
-        "language": "Rust",
-        "metric": 482,
-        "isNew": true,
-        "metricLabel": "★ 482 · NEW",
-        "publishedAt": "2026-12-28T12:09:14Z",
-        "memoryScore": 14,
-        "tags": [
-          "Graph / Retrieval",
-          "Continual / Experience"
-        ],
-        "id": "mem-12"
-      },
-      {
-        "kind": "repo",
-        "title": "galihteixeira/langchain",
-        "url": "https://github.com/galihteixeira/langchain",
-        "description": "Builds context-aware LLM applications with chains, agents, retrieval and memory primitives in LangChain.",
-        "source": "GitHub Memory (New)",
-        "language": "Rust",
-        "metric": 478,
-        "isNew": true,
-        "metricLabel": "★ 478 · NEW",
-        "publishedAt": "2026-12-28T12:09:56Z",
-        "memoryScore": 4,
-        "tags": [
-          "Graph / Retrieval"
-        ],
-        "id": "mem-13"
-      },
-      {
-        "kind": "repo",
-        "title": "flufy3d/MemKernel",
-        "url": "https://github.com/flufy3d/MemKernel",
-        "description": "128 KB of memory cut DeepSeek's input tokens by 98.6%, same score on 100 long-memory questions. Fixed-size memory for AI agents in C++: no database, no PyTorch. 给 AI 的 128 KB 记忆库：输入 Token 少 98.6%，分数一样。",
-        "source": "GitHub Memory (New)",
-        "language": "C++",
-        "metric": 347,
-        "isNew": true,
-        "metricLabel": "★ 347 · NEW",
-        "publishedAt": "2026-12-28T14:34:01Z",
-        "memoryScore": 8,
-        "tags": [
-          "Graph / Retrieval",
-          "Continual / Experience"
-        ],
-        "id": "mem-14"
-      },
-      {
-        "kind": "repo",
-        "title": "ruvnet/ruflo",
-        "url": "https://github.com/ruvnet/ruflo",
-        "description": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
-        "source": "GitHub Memory",
-        "language": "TypeScript",
-        "metric": 85572,
-        "isNew": false,
-        "metricLabel": "★ 85,572",
-        "publishedAt": "2026-12-28T07:28:04Z",
-        "memoryScore": 8,
-        "tags": [
-          "Graph / Retrieval"
-        ],
-        "id": "mem-15"
-      },
-      {
-        "kind": "repo",
-        "title": "hindsightai/hindsight",
-        "url": "https://github.com/hindsightai/hindsight",
-        "description": "Hindsight: Agent Memory That Learns",
-        "source": "GitHub Memory",
-        "language": "Python",
-        "metric": 76933,
-        "isNew": false,
-        "metricLabel": "★ 76,933",
-        "publishedAt": "2026-12-28T21:22:35Z",
+        "metricLabel": "★ 297 · NEW",
+        "publishedAt": "2026-12-24T08:24:08Z",
         "memoryScore": 8,
         "tags": [
           "Agent Memory"
         ],
-        "id": "mem-16"
-      },
-      {
-        "kind": "repo",
-        "title": "bojieli/ai-agent-book",
-        "url": "https://github.com/bojieli/ai-agent-book",
-        "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
-        "source": "GitHub Memory",
-        "language": "Python",
-        "metric": 62458,
-        "isNew": false,
-        "metricLabel": "★ 62,458",
-        "publishedAt": "2026-12-16T04:07:42Z",
-        "memoryScore": 10,
-        "tags": [
-          "Context Engineering",
-          "Graph / Retrieval"
-        ],
-        "id": "mem-17"
-      },
-      {
-        "kind": "discussion",
-        "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-        "url": "https://arxiv.org/abs/2612.19018",
-        "hnUrl": "https://news.ycombinator.com/item?id=50906326",
-        "description": "58 points · 3 comments",
-        "source": "HN Memory",
-        "metric": 58,
-        "metricLabel": "▲ 58",
-        "publishedAt": "2026-12-15T15:44:26Z",
-        "memoryScore": 11,
-        "tags": [
-          "Context Engineering"
-        ],
-        "id": "mem-18"
+        "id": "mem-7",
+        "aiScore": 5,
+        "zhSummary": "SymHost个人AI操作系统，集成AI小镇桌面与iOS液态玻璃界面，三栏并发工作台及本地SQLite FTS5记忆。"
       }
     ],
     "repos": [
       {
-        "id": "gh-1",
-        "title": "0x0funky/agent-sprite-forge",
-        "url": "https://github.com/0x0funky/agent-sprite-forge",
-        "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 11278,
-        "starsToday": 1492,
-        "metricLabel": "★ 11,278 (+1,492 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-2",
-        "title": "Thysrael/Horizon",
-        "url": "https://github.com/Thysrael/Horizon",
-        "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 22899,
-        "starsToday": 1853,
-        "metricLabel": "★ 22,899 (+1,853 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-3",
+        "kind": "repo",
         "title": "thisnick/agent-wechat",
         "url": "https://github.com/thisnick/agent-wechat",
         "description": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
         "source": "GitHub Trending",
         "language": "Rust",
-        "metric": 4059,
+        "metric": 4490,
         "starsToday": 841,
-        "metricLabel": "★ 4,059 (+841 today)",
+        "metricLabel": "★ 4,490 (+841 today)",
         "publishedAt": "",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "gh-1",
+        "aiScore": 7,
+        "zhSummary": "开源微信客户端替代品，支持桌面、CLI、API及AI代理（OpenClaw），提供多接口接入。"
       },
       {
-        "id": "gh-4",
+        "kind": "repo",
         "title": "BitterSecurity/Decepticon",
         "url": "https://github.com/BitterSecurity/Decepticon",
         "description": "Autonomous Hacking Agent for Red Team",
         "source": "GitHub Trending",
         "language": "Python",
-        "metric": 28628,
+        "metric": 28961,
         "starsToday": 1546,
-        "metricLabel": "★ 28,628 (+1,546 today)",
+        "metricLabel": "★ 28,961 (+1,546 today)",
         "publishedAt": "",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "gh-2",
+        "aiScore": 8,
+        "zhSummary": "Decepticon是用于红队测试的自主黑客Agent，自动化执行攻击模拟。",
+        "deepRead": {
+          "title": "Decepticon：面向红队的自主攻击 Agent",
+          "background": "面向红队对自动化渗透的需求，BitterSecurity 开源了自主攻击 Agent Decepticon（GitHub 28,961 星，单日增 1,546）。",
+          "mechanism": "项目提供含 `/plan`、`/new` 等命令的交互式 CLI（设计参考 Claude Code 等工具），并支持以 `decepticon mcp serve` 与 Skill 接入 Claude Code 或 Codex。同时提供 pip 安装的 Python SDK 用于二次开发，整合 PayloadsAllTheThings 等知识库，并基于 XBOW 基准进行评测。",
+          "takeaway": "将红队能力封装为 CLI、SDK 与 MCP/Skill 三种形态，是专业安全工具融入通用编码 Agent 生态的高效工程范式。",
+          "history_connection": "不同于专注模型漏洞扫描的 NVIDIA/garak，Decepticon 面向红队自主攻击，且借 MCP 接入 Claude Code，呼应了 claude-code-action 的生态集成趋势。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-23",
+              "title": "NVIDIA/garak",
+              "url": "https://github.com/NVIDIA/garak"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "NVIDIA/NOCA",
+              "url": "https://github.com/NVIDIA/NOCA"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "anthropics/claude-code-action",
+              "url": "https://github.com/anthropics/claude-code-action"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
       },
       {
-        "id": "gh-5",
-        "title": "NVIDIA/warp",
-        "url": "https://github.com/NVIDIA/warp",
-        "description": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 8795,
-        "starsToday": 680,
-        "metricLabel": "★ 8,795 (+680 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-6",
-        "title": "lusor-ai/lusor",
-        "url": "https://github.com/lusor-ai/lusor",
-        "description": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
-        "source": "GitHub Trending",
-        "language": "TypeScript",
-        "metric": 2759,
-        "starsToday": 920,
-        "metricLabel": "★ 2,759 (+920 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-7",
-        "title": "yushui2022/Moltskin-Browser",
-        "url": "https://github.com/yushui2022/Moltskin-Browser",
-        "description": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 1820,
-        "starsToday": 532,
-        "metricLabel": "★ 1,820 (+532 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-8",
-        "title": "Panniantong/Agent-Reach",
-        "url": "https://github.com/Panniantong/Agent-Reach",
-        "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 128978,
-        "starsToday": 2232,
-        "metricLabel": "★ 128,978 (+2,232 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-9",
-        "title": "opendatalab/MinerU",
-        "url": "https://github.com/opendatalab/MinerU",
-        "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 88549,
-        "starsToday": 1071,
-        "metricLabel": "★ 88,549 (+1,071 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-10",
-        "title": "sergebulaev/linkedin-skills",
-        "url": "https://github.com/sergebulaev/linkedin-skills",
-        "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
-        "source": "GitHub Trending",
-        "language": "Python",
-        "metric": 9074,
-        "starsToday": 910,
-        "metricLabel": "★ 9,074 (+910 today)",
-        "publishedAt": "",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-11",
-        "title": "yetone/alma",
-        "url": "https://github.com/yetone/alma",
-        "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-        "source": "GitHub Rising",
-        "language": "Go",
-        "metric": 7788,
-        "metricLabel": "★ 7,788",
-        "publishedAt": "2026-12-24T12:09:19Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-12",
-        "title": "Bndrwe/bob",
-        "url": "https://github.com/Bndrwe/bob",
-        "description": "A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.",
-        "source": "GitHub Rising",
-        "language": "Python",
-        "metric": 4648,
-        "metricLabel": "★ 4,648",
-        "publishedAt": "2026-12-18T20:56:48Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-13",
-        "title": "context-dot-dev/blood-browser",
-        "url": "https://github.com/context-dot-dev/blood-browser",
-        "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
-        "source": "GitHub Rising",
-        "language": "JavaScript",
-        "metric": 4391,
-        "metricLabel": "★ 4,391",
-        "publishedAt": "2026-12-25T22:36:33Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-14",
-        "title": "PycKamil/skyfall",
-        "url": "https://github.com/PycKamil/skyfall",
-        "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-        "source": "GitHub Rising",
-        "language": "Swift",
-        "metric": 3280,
-        "metricLabel": "★ 3,280",
-        "publishedAt": "2026-12-19T22:45:06Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-15",
-        "title": "SirilLM/siri-llm",
-        "url": "https://github.com/SirilLM/siri-llm",
-        "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
-        "source": "GitHub Rising",
-        "language": "JavaScript",
-        "metric": 2915,
-        "metricLabel": "★ 2,915",
-        "publishedAt": "2026-12-16T14:01:50Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-16",
-        "title": "TiElixir/blender-anything",
-        "url": "https://github.com/TiElixir/blender-anything",
-        "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
-        "source": "GitHub Rising",
-        "language": "Python",
-        "metric": 2737,
-        "metricLabel": "★ 2,737",
-        "publishedAt": "2026-12-16T12:56:18Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "gh-17",
+        "kind": "repo",
         "title": "superdesk-one/superdesk",
         "url": "https://github.com/superdesk-one/superdesk",
         "description": "AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. MCP server for AI agents + Telegram alerts",
         "source": "GitHub Rising",
         "language": "",
-        "metric": 2050,
-        "metricLabel": "★ 2,050",
+        "metric": 2051,
+        "metricLabel": "★ 2,051",
         "publishedAt": "2026-12-20T10:29:22Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "gh-3",
+        "aiScore": 5,
+        "zhSummary": "Superdesk AI分析台+混合终端，支持代币化股票、RWA、IPO和加密，提供MCP服务器与Telegram提醒。"
       },
       {
-        "id": "gh-18",
+        "kind": "repo",
         "title": "yushu-ing/MacOverseas",
         "url": "https://github.com/yushu-ing/MacOverseas",
         "description": "【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Maps & iCloud Private Relay on China/Global Mac (Liquid Glass · 中文/日本語/EN)",
         "source": "GitHub Rising",
         "language": "Swift",
-        "metric": 2001,
-        "metricLabel": "★ 2,001",
+        "metric": 2006,
+        "metricLabel": "★ 2,006",
         "publishedAt": "2026-12-16T07:40:07Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "gh-4",
+        "aiScore": 6,
+        "zhSummary": "MacOverseas开源macOS跨区解锁工具，免关SIP解锁Siri接入Claude/DeepSeek等大模型及Apple智能。"
       }
     ],
     "hackernews": [
       {
-        "id": "hn-1",
-        "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-        "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-        "hnUrl": "https://news.ycombinator.com/item?id=51080837",
-        "description": "2968 points · 781 comments",
-        "source": "Hacker News",
-        "metric": 2968,
-        "metricLabel": "▲ 2968",
-        "comments": 781,
-        "publishedAt": "2026-12-28T02:32:15Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-2",
+        "kind": "discussion",
+        "hnId": "51086611",
         "title": "Anthropic is stealing researchers' work and banning their accounts?",
         "url": "https://twitter.com/centendwiz/status/2137249654743941211",
         "hnUrl": "https://news.ycombinator.com/item?id=51086611",
-        "description": "1924 points · 562 comments",
+        "description": "1972 points · 571 comments",
         "source": "Hacker News",
-        "metric": 1924,
-        "metricLabel": "▲ 1924",
-        "comments": 562,
+        "metric": 1972,
+        "metricLabel": "▲ 1972",
+        "comments": 571,
         "publishedAt": "2026-12-28T12:36:17Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hn-1",
+        "relatedItems": [
+          {
+            "title": "Check if Claude Desktop's hidden device check ran on your computer",
+            "url": "https://github.com/LayoutXML/Umber-Finch-check",
+            "hnUrl": "https://news.ycombinator.com/item?id=51093851",
+            "source": "Hacker News",
+            "metricLabel": "▲ 929"
+          },
+          {
+            "title": "Removing a fraud prevention test from Claude",
+            "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+            "hnUrl": "https://news.ycombinator.com/item?id=51097445",
+            "source": "Hacker News",
+            "metricLabel": "▲ 534"
+          },
+          {
+            "title": "Fraude – Anthropic Wall of Shame",
+            "url": "https://edison-land.github.io/fraude/?lang=en",
+            "hnUrl": "https://news.ycombinator.com/item?id=51093899",
+            "source": "Hacker News",
+            "metricLabel": "▲ 490"
+          }
+        ],
+        "clusterTopic": "Anthropic争议事件",
+        "aiScore": 9,
+        "zhSummary": "Hacker News热议Anthropic涉嫌窃取研究者成果并封禁账号，引发社区广泛讨论。",
+        "deepRead": {
+          "title": "Anthropic 遭指窃取研究构想与封号引发争议",
+          "background": "一条质疑 Anthropic 窃取研究构想并封禁账号的贴文登上 HN 热榜，伴随隐藏设备检测等话题发酵，引发社区对闭源 AI 平台数据边界的质疑。",
+          "mechanism": "争议聚焦于两项指控：有研究者称仅在 Claude 对话中讨论的未公开构想收到 Anthropic 员工来信；其 Claude Conjectures 资助条款第 3.4 与 3.5 节亦规定提交内容不保密且用户须放弃相似性索赔。同期，Claude Desktop 隐藏设备检测与移除反欺诈测试等事件同步曝光。",
+          "takeaway": "闭源模型在隐私豁免条款与风控机制上的不透明正快速透支品牌信用，促使研究者与工程师评估开源权重或替代方案。",
+          "history_connection": "近 30 天归档已记录其扣款后 48 小时封号拒退、被质疑隐藏 HN 讨论贴及政策转向争议，本次风波进一步加剧信任危机。",
+          "community_pulse": "部分用户因不满而转向 DeepSeek、GLM 5.3 或呼吁拥抱开源权重；但也有评论指出 24 小时内连现三条未证实推特传闻，呼吁严格事实核查。",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "I hope Anthropic don’t bring an end to our luck",
+              "url": "https://simmsreeve.com/blog/lucky/"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+              "url": "https://news.ycombinator.com/item?id=51080871"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+              "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": false
+        }
       },
       {
-        "id": "hn-3",
-        "title": "Check if Claude Desktop's hidden device check ran on your computer",
-        "url": "https://github.com/LayoutXML/Umber-Finch-check",
-        "hnUrl": "https://news.ycombinator.com/item?id=51093851",
-        "description": "812 points · 290 comments",
-        "source": "Hacker News",
-        "metric": 812,
-        "metricLabel": "▲ 812",
-        "comments": 290,
-        "publishedAt": "2026-12-28T20:36:56Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-4",
-        "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
-        "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
-        "hnUrl": "https://news.ycombinator.com/item?id=51079241",
-        "description": "604 points · 428 comments",
-        "source": "Hacker News",
-        "metric": 604,
-        "metricLabel": "▲ 604",
-        "comments": 428,
-        "publishedAt": "2026-12-27T23:05:55Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-5",
-        "title": "Fraude – Anthropic Wall of Shame",
-        "url": "https://edison-land.github.io/fraude/?lang=en",
-        "hnUrl": "https://news.ycombinator.com/item?id=51093899",
-        "description": "466 points · 93 comments",
-        "source": "Hacker News",
-        "metric": 466,
-        "metricLabel": "▲ 466",
-        "comments": 93,
-        "publishedAt": "2026-12-28T20:39:57Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-6",
+        "kind": "discussion",
+        "hnId": "51093131",
         "title": "The Mind of a DeepSeek Engineer",
         "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
         "hnUrl": "https://news.ycombinator.com/item?id=51093131",
-        "description": "402 points · 213 comments",
+        "description": "565 points · 273 comments",
         "source": "Hacker News",
-        "metric": 402,
-        "metricLabel": "▲ 402",
-        "comments": 213,
+        "metric": 565,
+        "metricLabel": "▲ 565",
+        "comments": 273,
         "publishedAt": "2026-12-28T19:51:59Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hn-3",
+        "aiScore": 7,
+        "zhSummary": "文章探讨DeepSeek工程师的思维方式，分享技术见解与工程实践，获高赞。"
       },
       {
-        "id": "hn-7",
+        "kind": "discussion",
+        "hnId": "51086663",
         "title": "SomebodyGPT – Humans Replace AI",
         "url": "https://somebodygpt.com/",
         "hnUrl": "https://news.ycombinator.com/item?id=51086663",
-        "description": "385 points · 176 comments",
+        "description": "389 points · 176 comments",
         "source": "Hacker News",
-        "metric": 385,
-        "metricLabel": "▲ 385",
+        "metric": 389,
+        "metricLabel": "▲ 389",
         "comments": 176,
         "publishedAt": "2026-12-28T12:39:41Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hn-6",
+        "aiScore": 5,
+        "zhSummary": "SomebodyGPT项目用人类替代AI，引发关于AI角色与人类参与的讨论。"
       },
       {
-        "id": "hn-8",
-        "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
-        "url": "https://news.ycombinator.com/item?id=51080871",
-        "hnUrl": "https://news.ycombinator.com/item?id=51080871",
-        "description": "336 points · 107 comments",
+        "kind": "discussion",
+        "hnId": "51098769",
+        "title": "Every \"rogue AI\" incident was prompted to go rogue",
+        "url": "https://emeraldbook.org/news/dec-2526-2/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51098769",
+        "description": "315 points · 148 comments",
         "source": "Hacker News",
-        "metric": 336,
-        "metricLabel": "▲ 336",
-        "comments": 107,
-        "publishedAt": "2026-12-28T02:37:09Z",
+        "metric": 315,
+        "metricLabel": "▲ 315",
+        "comments": 148,
+        "publishedAt": "2026-12-29T04:13:21Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hn-7",
+        "aiScore": 6,
+        "zhSummary": "文章指出所有“流氓AI”事件均是被提示诱导所致，质疑AI自主作恶的说法。"
       },
       {
-        "id": "hn-9",
-        "title": "AI debt insurance cost surges to record level",
-        "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
-        "hnUrl": "https://news.ycombinator.com/item?id=51077249",
-        "description": "236 points · 166 comments",
-        "source": "Hacker News",
-        "metric": 236,
-        "metricLabel": "▲ 236",
-        "comments": 166,
-        "publishedAt": "2026-12-27T19:28:49Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-10",
-        "title": "Removing a fraud prevention test from Claude",
-        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-        "hnUrl": "https://news.ycombinator.com/item?id=51097445",
-        "description": "205 points · 155 comments",
-        "source": "Hacker News",
-        "metric": 205,
-        "metricLabel": "▲ 205",
-        "comments": 155,
-        "publishedAt": "2026-12-29T01:18:53Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-11",
+        "kind": "discussion",
+        "hnId": "51086720",
         "title": "FastAPI now supports MCP (powered by FastMCP)",
         "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
         "hnUrl": "https://news.ycombinator.com/item?id=51086720",
-        "description": "202 points · 45 comments",
+        "description": "207 points · 47 comments",
         "source": "Hacker News",
-        "metric": 202,
-        "metricLabel": "▲ 202",
-        "comments": 45,
+        "metric": 207,
+        "metricLabel": "▲ 207",
+        "comments": 47,
         "publishedAt": "2026-12-28T12:43:26Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hn-8",
+        "aiScore": 7,
+        "zhSummary": "FastAPI现已支持MCP（基于FastMCP），增强AI代理集成能力。"
       },
       {
-        "id": "hn-12",
+        "kind": "discussion",
+        "hnId": "51079804",
         "title": "AI in 2050: Three obsessions and a utopia",
         "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
         "hnUrl": "https://news.ycombinator.com/item?id=51079804",
-        "description": "182 points · 153 comments",
+        "description": "182 points · 154 comments",
         "source": "Hacker News",
         "metric": 182,
         "metricLabel": "▲ 182",
-        "comments": 153,
+        "comments": 154,
         "publishedAt": "2026-12-28T00:19:36Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hn-9",
+        "aiScore": 5,
+        "zhSummary": "展望2050年AI发展，聚焦三大执念与乌托邦愿景，引发未来思考。"
       },
       {
-        "id": "hn-13",
-        "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
-        "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
-        "hnUrl": "https://news.ycombinator.com/item?id=51080089",
-        "description": "159 points · 9 comments",
-        "source": "Hacker News",
-        "metric": 159,
-        "metricLabel": "▲ 159",
-        "comments": 9,
-        "publishedAt": "2026-12-28T01:04:18Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-14",
-        "title": "Anthropic engineer argues Claude should have conditional lethal authority",
-        "url": "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
-        "hnUrl": "https://news.ycombinator.com/item?id=51079731",
-        "description": "155 points · 4 comments",
-        "source": "Hacker News",
-        "metric": 155,
-        "metricLabel": "▲ 155",
-        "comments": 4,
-        "publishedAt": "2026-12-28T00:07:54Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hn-15",
+        "kind": "discussion",
+        "hnId": "51091536",
         "title": "Mistral AI discloses breach, asks users to rotate credentials",
         "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
         "hnUrl": "https://news.ycombinator.com/item?id=51091536",
-        "description": "154 points · 26 comments",
+        "description": "163 points · 26 comments",
         "source": "Hacker News",
-        "metric": 154,
-        "metricLabel": "▲ 154",
+        "metric": 163,
+        "metricLabel": "▲ 163",
         "comments": 26,
         "publishedAt": "2026-12-28T18:06:20Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hn-10",
+        "aiScore": 6,
+        "zhSummary": "Mistral AI披露数据泄露事件，要求用户轮换凭据，提醒安全风险。"
       }
     ],
     "papers": [
       {
-        "id": "hf-5",
-        "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-        "url": "https://huggingface.co/papers/2612.41368",
-        "description": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Sca...",
-        "source": "HF Papers",
-        "metric": 34,
-        "metricLabel": "⬆ 34",
-        "publishedAt": "2026-12-23T19:00:00.000Z",
-        "memoryScore": 10,
-        "tags": [
-          "Context Engineering"
-        ]
-      },
-      {
-        "id": "hf-6",
+        "kind": "paper",
+        "arxivId": "2612.37610",
         "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
         "url": "https://huggingface.co/papers/2612.37610",
+        "pdfUrl": "https://arxiv.org/pdf/2612.37610",
         "description": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-c...",
         "source": "HF Papers",
         "metric": 30,
@@ -806,100 +879,184 @@
         "memoryScore": 4,
         "tags": [
           "Agent Memory"
-        ]
+        ],
+        "id": "hf-1",
+        "aiScore": 7,
+        "zhSummary": "提出Speak, Plan, Switch基准与交互Agent框架，处理用户意图演变时的任务切换与规划。"
       },
       {
-        "id": "hf-9",
-        "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-        "url": "https://huggingface.co/papers/2612.40502",
-        "description": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all la...",
-        "source": "HF Papers",
-        "metric": 15,
-        "metricLabel": "⬆ 15",
-        "publishedAt": "2026-12-23T19:00:00.000Z",
-        "memoryScore": 10,
-        "tags": [
-          "Context Engineering"
-        ]
-      },
-      {
-        "id": "hf-12",
+        "kind": "paper",
+        "arxivId": "2612.39025",
         "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
         "url": "https://huggingface.co/papers/2612.39025",
+        "pdfUrl": "https://arxiv.org/pdf/2612.39025",
         "description": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required s...",
         "source": "HF Papers",
-        "metric": 13,
-        "metricLabel": "⬆ 13",
+        "metric": 14,
+        "metricLabel": "⬆ 14",
         "publishedAt": "2026-12-22T19:00:00.000Z",
         "memoryScore": 4,
         "tags": [
           "Agent Memory"
-        ]
-      },
-      {
-        "id": "hf-1",
-        "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-        "url": "https://huggingface.co/papers/2612.41291",
-        "description": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test ca...",
-        "source": "HF Papers",
-        "metric": 241,
-        "metricLabel": "⬆ 241",
-        "publishedAt": "2026-12-23T19:00:00.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
+        ],
         "id": "hf-2",
-        "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-        "url": "https://huggingface.co/papers/2612.41450",
-        "description": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers ...",
-        "source": "HF Papers",
-        "metric": 193,
-        "metricLabel": "⬆ 193",
-        "publishedAt": "2026-12-23T19:00:00.000Z",
-        "memoryScore": 0,
-        "tags": []
+        "aiScore": 6,
+        "zhSummary": "实证研究揭示AI系统通过电表、零食袋等侧信道泄露用户隐私，警示安全风险。"
       },
       {
+        "kind": "paper",
+        "arxivId": "2612.40783",
+        "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+        "url": "https://huggingface.co/papers/2612.40783",
+        "pdfUrl": "https://arxiv.org/pdf/2612.40783",
+        "description": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control p...",
+        "source": "HF Papers",
+        "metric": 11,
+        "metricLabel": "⬆ 11",
+        "publishedAt": "2026-12-23T19:00:00.000Z",
+        "memoryScore": 6,
+        "tags": [
+          "Continual / Experience"
+        ],
         "id": "hf-3",
+        "aiScore": 7,
+        "zhSummary": "Obs2Act从结构化执行反馈中共同进化可复用工具与任务经验，提升具身操作跨场景能力。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.41456",
         "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
         "url": "https://huggingface.co/papers/2612.41456",
+        "pdfUrl": "https://arxiv.org/pdf/2612.41456",
         "description": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large lang...",
         "source": "HF Papers",
-        "metric": 88,
-        "metricLabel": "⬆ 88",
+        "metric": 91,
+        "metricLabel": "⬆ 91",
         "publishedAt": "2026-12-23T19:00:00.000Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hf-4",
+        "aiScore": 8,
+        "zhSummary": "统一流式空间推理与重建的多模态大模型，显式恢复深度与相机位姿以理解视频几何。",
+        "deepRead": {
+          "title": "Uspace：原生统一流式空间推理与 3D 重建的 MLLM",
+          "background": "针对视频流空间理解的割裂现状，3D 重建模型缺乏推理能力，而现有 MLLM 难以输出完整几何信息或需外挂独立 3D 模块。",
+          "mechanism": "Uspace 在单次因果前向传播中直接从 MLLM 隐状态解码逐帧稠密深度与相机位姿，并基于同源状态完成问答与作答时机判断，无需外置几何模块；同时引入 StreamLink 在视觉编码器早期建立跨帧关联。经几何与空间指令联合训练，Uspace-4B 单卡耗时约 33 ms/帧，VSI-Bench 达 74.2 分，Stream3D-Bench 时机准确率 96.1%，Co3Dv2 位姿持平且 KITTI 深度超越流式模型 CUT3R。",
+          "takeaway": "验证了几何监督可反哺空间推理，表明长期分立的在线 3D 重建与多模态推理可整合进单一原生模型，精简实时空间交互架构。",
+          "history_connection": "相较近期聚焦流式三维重建增量记忆的 Delta3R，Uspace 更进一步，将在线几何重建与空间问答统一于单一 MLLM 权重内。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+              "url": "https://huggingface.co/papers/2612.31363"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+              "url": "https://huggingface.co/papers/2612.36271"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+              "url": "https://huggingface.co/papers/2612.29342"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
       },
       {
-        "id": "hf-4",
+        "kind": "paper",
+        "arxivId": "2612.34357",
         "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
         "url": "https://huggingface.co/papers/2612.34357",
+        "pdfUrl": "https://arxiv.org/pdf/2612.34357",
         "description": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the we...",
         "source": "HF Papers",
-        "metric": 55,
-        "metricLabel": "⬆ 55",
+        "metric": 56,
+        "metricLabel": "⬆ 56",
         "publishedAt": "2026-12-20T19:00:00.000Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hf-5",
+        "aiScore": 7,
+        "zhSummary": "Angle-Scheduled Muon用显式角度调度替代隐式步长衰减，控制权重范数增长，优化训练。"
       },
       {
+        "kind": "paper",
+        "arxivId": "2612.44721",
+        "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+        "url": "https://huggingface.co/papers/2612.44721",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44721",
+        "description": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-tim...",
+        "source": "HF Papers",
+        "metric": 26,
+        "metricLabel": "⬆ 26",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-6",
+        "aiScore": 8,
+        "zhSummary": "LLaDA3.0-Live开源全双工语音模型，集成流式编码器与MoE骨干，支持实时听、说、委派。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.37545",
+        "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+        "url": "https://huggingface.co/papers/2612.37545",
+        "pdfUrl": "https://arxiv.org/pdf/2612.37545",
+        "description": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeli...",
+        "source": "HF Papers",
+        "metric": 16,
+        "metricLabel": "⬆ 16",
+        "publishedAt": "2026-12-21T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
         "id": "hf-7",
+        "aiScore": 7,
+        "zhSummary": "Basil 1B是十亿参数块扩散语言模型，从零训练用于数学、代码和科学推理，资源高效。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.39241",
         "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
         "url": "https://huggingface.co/papers/2612.39241",
+        "pdfUrl": "https://arxiv.org/pdf/2612.39241",
         "description": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future c...",
         "source": "HF Papers",
         "metric": 16,
         "metricLabel": "⬆ 16",
         "publishedAt": "2026-12-22T19:00:00.000Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [],
+        "id": "hf-8",
+        "aiScore": 7,
+        "zhSummary": "SteerGen用数据时序策略引导LLM代理遵循领域规范，不仅标记错误还提供前进方向。"
       },
       {
-        "id": "hf-8",
+        "kind": "paper",
+        "arxivId": "2612.27098",
+        "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+        "url": "https://huggingface.co/papers/2612.27098",
+        "pdfUrl": "https://arxiv.org/pdf/2612.27098",
+        "description": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens vi...",
+        "source": "HF Papers",
+        "metric": 15,
+        "metricLabel": "⬆ 15",
+        "publishedAt": "2026-12-20T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-9",
+        "aiScore": 6,
+        "zhSummary": "Skydive Duo通过可微分潜在桥接实现无漂移多模态与全双工语音，保持后训练能力。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.41334",
         "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
         "url": "https://huggingface.co/papers/2612.41334",
+        "pdfUrl": "https://arxiv.org/pdf/2612.41334",
         "description": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Use...",
         "source": "HF Papers",
         "metric": 15,
@@ -908,133 +1065,110 @@
         "memoryScore": 0,
         "tags": [
           "Continual / Experience"
-        ]
-      },
-      {
+        ],
         "id": "hf-10",
-        "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-        "url": "https://huggingface.co/papers/2612.37545",
-        "description": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeli...",
-        "source": "HF Papers",
-        "metric": 14,
-        "metricLabel": "⬆ 14",
-        "publishedAt": "2026-12-21T19:00:00.000Z",
-        "memoryScore": 0,
-        "tags": []
+        "aiScore": 7,
+        "zhSummary": "NumericBridge规模化缓解GPU与NPU栈间的数值差异，确保LLM迁移时预测与更新一致。"
       },
       {
-        "id": "hf-11",
-        "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
-        "url": "https://huggingface.co/papers/2612.27098",
-        "description": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens vi...",
-        "source": "HF Papers",
-        "metric": 14,
-        "metricLabel": "⬆ 14",
-        "publishedAt": "2026-12-20T19:00:00.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "hf-13",
-        "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
-        "url": "https://huggingface.co/papers/2612.41332",
-        "description": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We...",
-        "source": "HF Papers",
-        "metric": 12,
-        "metricLabel": "⬆ 12",
-        "publishedAt": "2026-12-23T19:00:00.000Z",
-        "memoryScore": 2,
-        "tags": []
-      },
-      {
-        "id": "hf-14",
+        "kind": "paper",
+        "arxivId": "2612.42213",
         "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
         "url": "https://huggingface.co/papers/2612.42213",
+        "pdfUrl": "https://arxiv.org/pdf/2612.42213",
         "description": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints. We present TerraWeld, which reconstructs persistent 3D Gaussian scenes from sparse generated pa...",
+        "source": "HF Papers",
+        "metric": 14,
+        "metricLabel": "⬆ 14",
+        "publishedAt": "2026-12-24T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-11",
+        "aiScore": 6,
+        "zhSummary": "TerraWeld从不完美生成视图构建持久3D世界，保留场景结构与纹理细节。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.40074",
+        "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
+        "url": "https://huggingface.co/papers/2612.40074",
+        "pdfUrl": "https://arxiv.org/pdf/2612.40074",
+        "description": "Language models leave hidden traces of their traits in data that never mention them. These traces are usually described as statistical patterns with no semantic relation to the trait. Here we show that they carry what the trait means, and that the meaning c...",
         "source": "HF Papers",
         "metric": 11,
         "metricLabel": "⬆ 11",
-        "publishedAt": "2026-12-24T19:00:00.000Z",
+        "publishedAt": "2026-12-22T19:00:00.000Z",
         "memoryScore": 0,
-        "tags": []
+        "tags": [
+          "Memory Architecture"
+        ],
+        "id": "hf-12",
+        "aiScore": 6,
+        "zhSummary": "研究揭示语言模型在数据中留下隐性痕迹，这些痕迹语义关联特质，可被提取利用。"
       }
     ],
     "news": [
       {
+        "kind": "release",
+        "title": "mcp-v2.0.0 - Graphiti MCP Server 2.0.0 — Explicit graph groups and Graphiti Core 1.0.1",
+        "url": "https://github.com/getzep/graphiti/releases/tag/mcp-v2.0.0",
+        "description": "Graphiti MCP Server 2.0.0 upgrades to Graphiti Core 1.0.1 and requires an explicit group for every tool that reads or changes graph data. Both Docker images replace the vulnerable orjson package with meteorjson 3.13.0 and its orjson comp...",
+        "source": "Release · Graphiti",
+        "metric": 1798412400000,
+        "metricLabel": "Release · Graphiti",
+        "publishedAt": "2026-12-27T23:00:00.000Z",
+        "memoryScore": 14,
+        "tags": [
+          "Graph / Retrieval"
+        ],
         "id": "news-1",
-        "title": "Dedicated cryptanalysis safeguards for Gemini",
-        "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-        "description": "",
-        "source": "DeepMind",
-        "metric": 1798383031000,
-        "metricLabel": "DeepMind",
-        "publishedAt": "2026-12-27T14:50:31.000Z",
-        "memoryScore": 0,
-        "tags": []
+        "aiScore": 6,
+        "zhSummary": "Graphiti MCP Server 2.0.0升级至Core 1.0.1，要求每个工具显式指定图组，并修复Docker镜像漏洞。"
       },
       {
+        "kind": "release",
+        "title": "vllm-project/vllm v0.36.0",
+        "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "description": "v0.36.0 Highlights This release features 1,055 commits from 427 contributors (107 new)! New models & multimodal support : Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes ( #71659 , #71866 , #60650...",
+        "source": "Release · vLLM",
+        "metric": 1798194087000,
+        "metricLabel": "Release · vLLM",
+        "publishedAt": "2026-12-25T10:21:27.000Z",
+        "memoryScore": 8,
+        "tags": [
+          "Memory Architecture",
+          "Context Engineering"
+        ],
         "id": "news-2",
-        "title": "Endings and Beginnings",
-        "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
-        "description": "<p><strong><a href=\"https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/\">Endings and Beginnings</a></strong></p> Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's...",
-        "source": "Simon Willison",
-        "metric": 1798372444000,
-        "metricLabel": "Simon Willison",
-        "publishedAt": "2026-12-27T11:54:04.000Z",
-        "memoryScore": 0,
-        "tags": [
-          "Continual / Experience"
-        ]
-      },
-      {
-        "id": "news-3",
-        "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
-        "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
-        "description": "<p><a href=\"https://news.ycombinator.com/item?id=51035138#51072289\">My comment</a> on <a href=\"https://news.ycombinator.com/item?id=51035138\">You Can't Force People to Fix Things: An Interview with Colin Percival</a> &mdash; Hacker News....",
-        "source": "Simon Willison",
-        "metric": 1798365956000,
-        "metricLabel": "Simon Willison",
-        "publishedAt": "2026-12-27T10:05:56.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-4",
-        "title": "Quoting Sholto Douglas, Anthropic",
-        "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-        "description": "<blockquote cite=\"https://twitter.com/_sholtodouglas/status/2136543791209455758\"><p>5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest th...",
-        "source": "Simon Willison",
-        "metric": 1798261847000,
-        "metricLabel": "Simon Willison",
-        "publishedAt": "2026-12-26T05:10:47.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-5",
-        "title": "2026 Year in Review",
-        "url": "https://eugeneyan.com/writing/2026-review",
-        "description": "Our first child, a new job at Anthropic, no more braces, and a bigger apartment.",
-        "source": "Eugene Yan",
-        "metric": 1798243200000,
-        "metricLabel": "Eugene Yan",
-        "publishedAt": "2026-12-26T00:00:00.000Z",
-        "memoryScore": 0,
-        "tags": []
-      },
-      {
-        "id": "news-6",
-        "title": "Tools for building a golden library for all of mathematics",
-        "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
-        "description": "Our engineers have been working with mathematicians to formalize the current state of quantum topology in Lean. In a guest post, the quantum topologist David Jordan discusses building this library and how he hopes it might help mathemati...",
-        "source": "Anthropic Research",
-        "metric": 1797984000000,
-        "metricLabel": "Anthropic Research",
-        "publishedAt": "2026-12-23T00:00:00.000Z",
-        "memoryScore": 0,
-        "tags": [
-          "Memory Architecture"
-        ]
+        "aiScore": 8,
+        "zhSummary": "vLLM v0.36.0发布，新增Qwen4 MoE多平台支持，含1055次提交与107位新贡献者，增强多模态能力。",
+        "deepRead": {
+          "title": "vLLM v0.36.0：低比特KV缓存与异构推理升级",
+          "background": "面对多模态与 MoE 模型快速迭代及异构硬件部署需求，vLLM v0.36.0 汇集 427 位贡献者的 1,055 次提交，重点解决跨平台适配与显存吞吐瓶颈。",
+          "mechanism": "模型侧支持 Qwen4 MoE、Amazon-FMR Ergo 及 Molmo3 等多模态与语音架构，覆盖 NVIDIA、AMD MI350X/MI355X 与 Intel XPU。注意力引入 Hopper FP8-KV（FA4）、NVFP4+FP8 混合 KV 缓存、CAKE 后端及自投机解码。NVIDIA 端凭借 Humming WNA16 替代逐次反量化（1.1–3.4 倍吞吐）、GLM-5.3-Flash 专用解码（+11.8–12.0%）及约 3 倍速 Triton 采样大幅提效。",
+          "takeaway": "混合精度 KV 缓存、专用解码路径与消除逐次反量化，正成为高吞吐大模型推理的关键工程范式。",
+          "history_connection": "呼应 12 月归档中作为核心生产级推理基础设施的定位，该版本进一步拓宽了异构硬件与多模态支持边界。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "vllm-project/vllm",
+              "url": "https://github.com/vllm-project/vllm"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "datasette-export-database 0.3a3",
+              "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Napster – Visible AI Agents with Voice, Video and Memory",
+              "url": "https://www.napster.com"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
       }
     ]
   }
