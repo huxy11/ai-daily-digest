@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Daily Digest · Agent 记忆架构 & 每日 AI 情报</title>
+  <link rel="alternate" type="application/rss+xml" title="AI Daily Digest RSS" href="./feed.xml" />
   <style>
     :root {
       --bg: #f7f8fa;
@@ -21,6 +22,10 @@
       --mem-tag-text: #6d28d9;
       --badge-bg: #eef2ff;
       --badge-text: #3730a3;
+      --score-bg: rgba(16, 185, 129, 0.12);
+      --score-text: #047857;
+      --history-bg: rgba(245, 158, 11, 0.1);
+      --history-border: rgba(245, 158, 11, 0.32);
       --radius: 12px;
       --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
     }
@@ -41,6 +46,10 @@
         --mem-tag-text: #ddd6fe;
         --badge-bg: rgba(99, 102, 241, 0.18);
         --badge-text: #c7d2fe;
+        --score-bg: rgba(52, 211, 153, 0.15);
+        --score-text: #6ee7b7;
+        --history-bg: rgba(251, 191, 36, 0.1);
+        --history-border: rgba(251, 191, 36, 0.28);
         --shadow: none;
       }
     }
@@ -60,6 +69,10 @@
       --mem-tag-text: #ddd6fe;
       --badge-bg: rgba(99, 102, 241, 0.18);
       --badge-text: #c7d2fe;
+      --score-bg: rgba(52, 211, 153, 0.15);
+      --score-text: #6ee7b7;
+      --history-bg: rgba(251, 191, 36, 0.1);
+      --history-border: rgba(251, 191, 36, 0.28);
       --shadow: none;
     }
 
@@ -69,11 +82,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 24px 18px 64px;
     }
@@ -101,7 +114,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    select, input[type="search"], button {
+    select, input[type="search"], button, a.btn-link {
       font: inherit;
       font-size: 13px;
       color: var(--text);
@@ -110,11 +123,15 @@
       border-radius: 8px;
       padding: 7px 10px;
       outline: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     input[type="search"] { width: 190px; }
     select:focus, input[type="search"]:focus { border-color: var(--accent); }
-    button { cursor: pointer; }
-    button:hover { background: var(--surface-2); }
+    button, a.btn-link { cursor: pointer; }
+    button:hover, a.btn-link:hover { background: var(--surface-2); }
 
     .banner {
       background: var(--accent-soft);
@@ -147,10 +164,10 @@
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 14px;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .memory-focus-box {
@@ -174,7 +191,7 @@
       margin: 0;
     }
     .memory-insight {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 13.5px;
       color: var(--text);
     }
@@ -183,7 +200,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin: 20px 0 18px;
+      margin: 22px 0 18px;
     }
     .tab {
       padding: 6px 12px;
@@ -193,9 +210,7 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .tab.mem-tab {
-      border-color: var(--mem-border);
-    }
+    .tab.mem-tab { border-color: var(--mem-border); }
     .tab.active {
       background: var(--accent);
       border-color: var(--accent);
@@ -217,8 +232,11 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
       gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
     }
     .list {
       display: flex;
@@ -233,9 +251,7 @@
       box-shadow: var(--shadow);
       transition: border-color 0.15s ease;
     }
-    .card.mem-card {
-      border-color: var(--mem-border);
-    }
+    .card.mem-card { border-color: var(--mem-border); }
     .card:hover { border-color: var(--accent); }
     .card.mem-card:hover { border-color: var(--mem-accent); }
     .card-head {
@@ -253,6 +269,12 @@
     }
     .card a.title:hover { color: var(--accent); }
     .card.mem-card a.title:hover { color: var(--mem-accent); }
+    .badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .badge {
       flex-shrink: 0;
       font-size: 12px;
@@ -260,6 +282,15 @@
       border-radius: 999px;
       background: var(--badge-bg);
       color: var(--badge-text);
+      white-space: nowrap;
+    }
+    .score-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--score-bg);
+      color: var(--score-text);
       white-space: nowrap;
     }
     .tag-row {
@@ -275,6 +306,14 @@
       background: var(--mem-tag-bg);
       color: var(--mem-tag-text);
       font-weight: 500;
+    }
+    .recurring-tag {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--history-bg);
+      border: 1px solid var(--history-border);
+      color: var(--text);
     }
     .card .zh {
       margin: 6px 0 0;
@@ -297,6 +336,73 @@
     }
     .card .foot a { color: var(--muted); text-decoration: none; }
     .card .foot a:hover { color: var(--accent); }
+
+    /* Structured Deep-Read Blocks */
+    .deep-blocks {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+    .deep-row {
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+    .mem-card .deep-row { border-left-color: var(--mem-border); }
+    .deep-row.history-row {
+      background: var(--history-bg);
+      border-left-color: var(--history-border);
+      border-radius: 0 8px 8px 0;
+      padding: 6px 10px;
+    }
+    .deep-label {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .mem-card .deep-label { color: var(--mem-accent); }
+    .history-refs {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .history-refs a {
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .history-refs a:hover { color: var(--accent); border-color: var(--accent); }
+
+    details.sub-box {
+      margin-top: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+    details.sub-box summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 500;
+      user-select: none;
+    }
+    details.sub-box[open] summary { margin-bottom: 6px; color: var(--text); }
+    details.sub-box ul {
+      margin: 4px 0 2px;
+      padding-left: 16px;
+    }
+    details.sub-box li { margin-bottom: 4px; }
+    details.sub-box a { color: var(--accent); text-decoration: none; }
+    details.sub-box a:hover { text-decoration: underline; }
+
     .empty {
       padding: 36px;
       text-align: center;
@@ -312,11 +418,12 @@
     <header>
       <div class="brand">
         <h1>AI Daily Digest</h1>
-        <p>Agent & 记忆架构专项 + 全领域 AI 动态 · arXiv / GitHub Trending / HF Papers / HN / AI Lab</p>
+        <p>Agent & 记忆架构深度精读 + 全领域 AI 动态 · arXiv / GitHub / Releases / HF / HN / Reddit / AI Lab</p>
       </div>
       <div class="controls">
         <select id="dateSelect" aria-label="选择日期"></select>
         <input id="searchInput" type="search" placeholder="筛选 memory / graph / kv..." />
+        <a class="btn-link" href="./feed.xml" target="_blank" rel="noopener noreferrer" title="RSS 订阅">RSS</a>
         <button id="themeBtn" type="button" title="切换深浅色">🌓</button>
       </div>
     </header>
@@ -334,11 +441,21 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(raw = "") {
+      try {
+        const u = new URL(String(raw || "").trim());
+        if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+      } catch {}
+      return "#";
     }
 
     async function loadIndex() {
       const res = await fetch("./data/index.json?_=" + Date.now());
+      if (!res.ok) throw new Error(`加载索引失败 (HTTP ${res.status})`);
       state.index = await res.json();
       const sel = document.getElementById("dateSelect");
       sel.innerHTML = state.index
@@ -349,7 +466,12 @@
         .join("");
 
       const params = new URLSearchParams(location.search);
-      const initialDate = params.get("date") || state.index[0]?.date;
+      const requested = params.get("date") || "";
+      const validDates = new Set(state.index.map((d) => d.date));
+      const initialDate =
+        /^\d{4}-\d{2}-\d{2}$/.test(requested) && validDates.has(requested)
+          ? requested
+          : state.index[0]?.date;
       if (initialDate) {
         sel.value = initialDate;
         await loadDigest(initialDate);
@@ -359,7 +481,11 @@
     }
 
     async function loadDigest(date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) {
+        throw new Error("无效的日期参数");
+      }
       const res = await fetch(`./data/${encodeURIComponent(date)}.json?_=${Date.now()}`);
+      if (!res.ok) throw new Error(`加载日报失败 (HTTP ${res.status})`);
       state.digest = await res.json();
       render();
     }
@@ -367,34 +493,134 @@
     function filterItems(items) {
       const q = state.query.trim().toLowerCase();
       if (!q) return items;
-      return items.filter((it) =>
-        `${it.title} ${it.description || ""} ${it.zhSummary || ""} ${it.source || ""} ${it.language || ""} ${(it.tags || []).join(" ")}`
-          .toLowerCase()
-          .includes(q)
-      );
+      return items.filter((it) => {
+        const dr = it.deepRead || {};
+        const hay = [
+          it.title,
+          it.description,
+          it.zhSummary,
+          it.source,
+          it.language,
+          it.clusterTopic,
+          ...(it.tags || []),
+          dr.title,
+          dr.background,
+          dr.mechanism,
+          dr.takeaway,
+          dr.history_connection,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
     }
 
-    function renderTags(tags = []) {
-      if (!tags.length) return "";
-      return `<div class="tag-row">${tags.map((t) => `<span class="mem-tag">${esc(t)}</span>`).join("")}</div>`;
+    function renderTags(tags = [], item = null) {
+      const chips = (tags || []).map((t) => `<span class="mem-tag">${esc(t)}</span>`);
+      if (item?.recurring) {
+        const prevDate = item.lastSeenDate || item.firstSeenDate;
+        const tip = prevDate ? ` title="上次收录于 ${esc(prevDate)}"` : "";
+        chips.push(`<span class="recurring-tag"${tip}>续热</span>`);
+      }
+      if (!chips.length) return "";
+      return `<div class="tag-row">${chips.join("")}</div>`;
+    }
+
+    function renderDeepBlocks(dr) {
+      if (!dr) return "";
+      const rows = [];
+      if (dr.background) {
+        rows.push(`<div class="deep-row"><span class="deep-label">背景</span>${esc(dr.background)}</div>`);
+      }
+      if (dr.mechanism) {
+        rows.push(`<div class="deep-row"><span class="deep-label">机制</span>${esc(dr.mechanism)}</div>`);
+      }
+      if (dr.takeaway) {
+        rows.push(`<div class="deep-row"><span class="deep-label">启示</span>${esc(dr.takeaway)}</div>`);
+      }
+      if (dr.history_connection) {
+        rows.push(`<div class="deep-row history-row"><span class="deep-label">历史演进</span>${esc(dr.history_connection)}</div>`);
+      }
+      if (dr.community_pulse) {
+        rows.push(`<div class="deep-row"><span class="deep-label">社区声音</span>${esc(dr.community_pulse)}</div>`);
+      }
+      let refsHtml = "";
+      if (dr.historyRefs?.length) {
+        refsHtml = `<div class="history-refs">${dr.historyRefs
+          .map(
+            (r) =>
+              `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.date)} · ${esc(
+                r.title.length > 44 ? r.title.slice(0, 41) + "..." : r.title
+              )}</a>`
+          )
+          .join("")}</div>`;
+      }
+      return `<div class="deep-blocks">${rows.join("")}${refsHtml}</div>`;
+    }
+
+    function renderPickCard(p, isMemory = false) {
+      const dr = p.deepRead;
+      const fallbackText = isMemory ? p.architecture_takeaway : p.why_it_matters;
+      return `
+        <article class="card ${isMemory ? "mem-card" : ""}">
+          <div class="card-head">
+            <a class="title" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
+            <span class="badge">${esc(p.metricLabel || p.source)}</span>
+          </div>
+          ${renderTags(p.tags)}
+          ${dr ? renderDeepBlocks(dr) : fallbackText ? `<p class="zh">${esc(fallbackText)}</p>` : ""}
+          <div class="foot">
+            <span>${esc(p.source)}</span>
+            ${dr?.hasComments ? `<span>含社区讨论</span>` : ""}
+            ${dr?.hasBody ? `<span>含正文/摘要精读</span>` : ""}
+          </div>
+        </article>
+      `;
     }
 
     function renderCard(it, isMemorySection = false) {
       const isMem = isMemorySection || (it.memoryScore || 0) >= 4;
+      const scoreBadge = Number.isFinite(it.aiScore)
+        ? `<span class="score-pill" title="AI 价值评分">${esc(it.aiScore)}/10</span>`
+        : "";
+
+      const deepDetails = it.deepRead
+        ? `<details class="sub-box"><summary>📖 展开结构化精读（${esc(it.deepRead.title || "背景/机制/启示")}）</summary>${renderDeepBlocks(it.deepRead)}</details>`
+        : "";
+
+      const clusterDetails = it.relatedItems?.length
+        ? `<details class="sub-box">
+             <summary>🔗 已合并 ${it.relatedItems.length} 条同话题讨论${it.clusterTopic ? ` · ${esc(it.clusterTopic)}` : ""}</summary>
+             <ul>${it.relatedItems
+               .map(
+                 (r) =>
+                   `<li><a href="${esc(safeUrl(r.hnUrl || r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> <span style="color:var(--muted)">(${esc(r.metricLabel || r.source)})</span></li>`
+               )
+               .join("")}</ul>
+           </details>`
+        : "";
+
       return `
         <article class="card ${isMem ? "mem-card" : ""}">
           <div class="card-head">
-            <a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
-            <span class="badge">${esc(it.metricLabel || it.source)}</span>
+            <a class="title" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
+            <span class="badges">
+              ${scoreBadge}
+              <span class="badge">${esc(it.metricLabel || it.source)}</span>
+            </span>
           </div>
-          ${renderTags(it.tags)}
+          ${renderTags(it.tags, it)}
           ${it.zhSummary ? `<p class="zh">${esc(it.zhSummary)}</p>` : ""}
           ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
+          ${deepDetails}
+          ${clusterDetails}
           <div class="foot">
             <span>${esc(it.source)}</span>
             ${it.language ? `<span>${esc(it.language)}</span>` : ""}
-            ${it.pdfUrl ? `<a href="${esc(it.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
-            ${it.hnUrl ? `<a href="${esc(it.hnUrl)}" target="_blank" rel="noopener noreferrer">HN 讨论</a>` : ""}
+            ${it.pdfUrl ? `<a href="${esc(safeUrl(it.pdfUrl))}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
+            ${it.hnUrl ? `<a href="${esc(safeUrl(it.hnUrl))}" target="_blank" rel="noopener noreferrer">HN 讨论</a>` : ""}
+            ${it.discussionUrl ? `<a href="${esc(safeUrl(it.discussionUrl))}" target="_blank" rel="noopener noreferrer">社区讨论</a>` : ""}
           </div>
         </article>
       `;
@@ -408,16 +634,26 @@
       const sections = [
         { key: "agentMemory", label: "🧠 Agent & 记忆架构", items: memItems, isMem: true },
         { key: "repos", label: "热门开源 Repo", items: filterItems(d.sections?.repos || []) },
-        { key: "hackernews", label: "社区热议 HN", items: filterItems(d.sections?.hackernews || []) },
+        { key: "hackernews", label: "社区热议 HN / Reddit", items: filterItems(d.sections?.hackernews || []) },
         { key: "papers", label: "前沿论文 HF", items: filterItems(d.sections?.papers || []) },
-        { key: "news", label: "官方博客与资讯", items: filterItems(d.sections?.news || []) },
+        { key: "news", label: "博客与核心 Release", items: filterItems(d.sections?.news || []) },
       ];
 
       let html = "";
 
       if (!d.llm?.enabled) {
-        html += `<div class="banner">当前为规则聚合模式。在仓库 <b>Settings → Secrets → Actions</b> 配置 <code>LLM_API_KEY</code>（以及可选的 <code>LLM_BASE_URL</code> / <code>LLM_MODEL</code>）即可开启每日 AI 中文总结与记忆架构深度拆解。</div>`;
+        html += `<div class="banner">当前为规则聚合模式。在仓库 <b>Settings → Secrets → Actions</b> 配置 <code>LLM_API_KEY</code>（或 <code>VERCEL_API_GATEWAY_KEY</code>）及可选 <code>LLM_MODEL</code> / <code>LLM_STRONG_MODEL</code> 即可开启双模型中文总结与深度精读。</div>`;
       }
+
+      const callsInfo = d.llm?.stats?.callsUsed
+        ? `<span>LLM 调用：${d.llm.stats.callsUsed}/${d.llm.stats.maxCalls}</span>`
+        : "";
+      const dedupInfo = d.stats?.dedupedCrossDay
+        ? `<span>跨天去重：${d.stats.dedupedCrossDay} 条</span>`
+        : "";
+      const clusterInfo = d.stats?.clusterMerged
+        ? `<span>话题合并：${d.stats.clusterMerged} 条</span>`
+        : "";
 
       html += `
         <section class="summary-card">
@@ -432,37 +668,25 @@
             <span>更新：${esc(d.generatedAt)} (UTC+8)</span>
             <span>总计：${d.stats?.total || 0} 条</span>
             ${d.stats?.agentMemory ? `<span>🧠 记忆架构专项：${d.stats.agentMemory} 条</span>` : ""}
+            ${dedupInfo}
+            ${clusterInfo}
             ${d.llm?.enabled ? `<span>模型：${esc(d.llm.model)}</span>` : ""}
+            ${callsInfo}
           </div>
         </section>
       `;
 
-      // Agent & 记忆架构研究焦点卡片
       const hasMemFocus = d.llm?.memory_insight || d.llm?.memory_picks?.length;
       if (hasMemFocus && (state.tab === "all" || state.tab === "agentMemory") && !state.query) {
         html += `
           <section class="memory-focus-box">
             <div class="memory-focus-head">
-              <p class="memory-focus-title">🧠 Agent 记忆架构 & 上下文工程 · 研究观察</p>
+              <p class="memory-focus-title">🧠 Agent 记忆架构 & 上下文工程 · 深度精读与研究观察</p>
             </div>
             ${d.llm?.memory_insight ? `<p class="memory-insight">${esc(d.llm.memory_insight)}</p>` : ""}
             ${
               d.llm?.memory_picks?.length
-                ? `<div class="grid">${d.llm.memory_picks
-                    .map(
-                      (p) => `
-                        <article class="card mem-card">
-                          <div class="card-head">
-                            <a class="title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
-                            <span class="badge">${esc(p.metricLabel || p.source)}</span>
-                          </div>
-                          ${renderTags(p.tags)}
-                          <p class="zh">${esc(p.architecture_takeaway)}</p>
-                          <div class="foot"><span>${esc(p.source)}</span></div>
-                        </article>
-                      `
-                    )
-                    .join("")}</div>`
+                ? `<div class="grid">${d.llm.memory_picks.map((p) => renderPickCard(p, true)).join("")}</div>`
                 : ""
             }
           </section>
@@ -470,19 +694,8 @@
       }
 
       if (d.llm?.highlights?.length && state.tab === "all" && !state.query) {
-        html += `<div class="section-title">🔥 全领域今日精选</div><div class="grid">`;
-        for (const h of d.llm.highlights) {
-          html += `
-            <article class="card">
-              <div class="card-head">
-                <a class="title" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>
-                <span class="badge">${esc(h.metricLabel || h.source)}</span>
-              </div>
-              <p class="zh">${esc(h.why_it_matters)}</p>
-              <div class="foot"><span>${esc(h.source)}</span></div>
-            </article>
-          `;
-        }
+        html += `<div class="section-title">🔥 全领域重磅精读</div><div class="grid">`;
+        html += d.llm.highlights.map((h) => renderPickCard(h, false)).join("");
         html += `</div>`;
       }
 
@@ -530,7 +743,9 @@
     document.getElementById("dateSelect").addEventListener("change", (e) => {
       const date = e.target.value;
       history.replaceState(null, "", `?date=${encodeURIComponent(date)}`);
-      loadDigest(date);
+      loadDigest(date).catch((err) => {
+        document.getElementById("app").innerHTML = `<div class="empty">加载失败：${esc(err.message)}</div>`;
+      });
     });
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.query = e.target.value;

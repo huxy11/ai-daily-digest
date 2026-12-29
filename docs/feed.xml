@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI Daily Digest · Agent 记忆架构 &amp; 每日 AI 情报</title>
+    <link>https://huxy11.github.io/ai-daily-digest/</link>
+    <atom:link href="https://huxy11.github.io/ai-daily-digest/feed.xml" rel="self" type="application/rss+xml" />
+    <description>每日 AI 技术情报聚合与 Agent 记忆架构深度精读</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 29 Dec 2026 08:29:59 GMT</lastBuildDate>
+    <item>
+      <title>2026-12-23 · 记忆架构聚焦版本与遗忘治理，NVIDIA开源NOCA桌面智能体</title>
+      <link>https://huxy11.github.io/ai-daily-digest/?date=2026-12-23</link>
+      <guid isPermaLink="true">https://huxy11.github.io/ai-daily-digest/?date=2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<h3>今日速览</h3><ul><li>Agent 记忆与上下文工程迎来密集突破：arXiv 集中涌现分层 5W 可审计检索（TAGGRAPH v2）、版本感知状态重建（T-MEM）、范围完备召回（RepeatMem）与遗忘粒度基准（AgentForgetBench），开源侧则出现上下文编译器 Mirabase。</li><li>桌面操作与长程多智能体系统加速开源演进：NVIDIA 开源隔离环境计算机使用智能体 NOCA 单日暴涨 2,518 星；学术界推出全双工实时桌面智能体 MiniSkydive、自管理多智能体协作框架及长程 RL 模型 Intellect-4。</li><li>前沿实验室加码垂直行业落地与智能体安全护栏：OpenAI 推出搭载 GPT-6.3 Astra 的金融服务版 ChatGPT 并更新安全案例机制；DeepMind 发布智能体实时安全监督系统；Mistral 推出面向科研人员的 Mistral Discovery。</li><li>开发者社区对 Anthropic 的策略不满集中爆发：围绕安全拦截误伤（如自站 XSS 审计受阻）、订阅成本及定价竞争争议，Hacker News 多条高赞讨论聚焦弃用 Claude Code 与取消 Max 订阅，同时社区发起 CommonTraces 众包智能体运行轨迹。</li></ul>
+<h3>Agent 记忆架构观察</h3><p>今日 Agent 记忆研究呈现出从“静态稠密检索”向“状态演化管理与系统级事务治理”跃迁的清晰脉络。针对长程交互中的证据遗漏、时间漂移与可审计性难题，TAGGRAPH v2、RepeatMem 与 T-MEM 分别从 5W 层次过滤、范围完备性和版本感知视角重构了记忆召回原语，而 IMPRINT 则直接反思了单一稠密向量检索的固有局限。更具基础设施意义的是，AgentForgetBench 首次系统拆解对象、事件与关联三类遗忘粒度，BranchMem 通过共享页池支撑智能体分支探索时的数据库状态分叉，与开源端 Mirabase 的版本化上下文编译理念形成呼应，预示着 Agent 记忆正逐步演进为具备版本控制、精准遗忘与分支隔离能力的数据底座。</p>
+<h3>精选精读</h3><ul><li><a href="https://arxiv.org/abs/2612.36145">TAGGRAPH v2：基于分层 5W 过滤的可审计智能体记忆检索</a> — 针对增长交互历史与受限阅读器上下文之间的矛盾，利用分层 5W（何人/何事/何时/何地/为何）结构化过滤缩小检索空间，兼顾证据召回精度与检索路径的可审计性，适合高合规与复杂溯源场景借鉴。</li><li><a href="https://arxiv.org/abs/2612.34037">T-MEM：面向演化状态的长期记忆版本感知证据检索</a> — 直面长程交互中用户偏好与事实不断变更的痛点，引入版本感知检索机制以区分历史记录与当前有效状态，防止陈旧上下文污染推理，是解决语义记忆冲突与状态更新的关键方向。</li><li><a href="https://arxiv.org/abs/2612.33038">AgentForgetBench：量化智能体记忆删除粒度的评估基准</a> — 将智能体记忆遗忘系统划分为对象（单一事实）、事件（单条消息）与关联（关系边）三个操作粒度，为评估陈旧记忆清理的彻底性与副作用提供了标准标尺，补齐了记忆生命周期管理的关键评测缺口。</li><li><a href="https://arxiv.org/abs/2612.35121">BranchMem：支撑智能体数据库状态分叉的高效共享页池</a> — 针对智能体探索多条行动路径时频繁分叉数据库状态的需求，在存算分离架构下设计共享页池优化跨分支读取开销，将事务级分支隔离引入长程智能体环境状态管理。</li><li><a href="https://github.com/NVIDIA/NOCA">NVIDIA 开源计算机使用智能体与 CLI 工具 NOCA</a> — NVIDIA 推出面向隔离目标机器的桌面、浏览器与终端自动化智能体 NOCA，单日狂揽超 2,500 星，标志着硬件巨头正加速布局安全沙箱化的 Computer-Use 基础设施。</li><li><a href="https://huggingface.co/papers/2612.34628">自管理智能体团队实现超越个体的群体智能</a> — 以 181 赞登顶当日 HF 论文榜，系统探讨多智能体如何在同等成本下通过自主协作机制突破单体能力上限，为下一代去中心化多智能体编排提供理论与实证支撑。</li><li><a href="https://openai.com/index/chatgpt-financial-services-updates">OpenAI 推出搭载 GPT-6.3 Astra 的金融服务版 ChatGPT</a> — GPT-6.3 Astra 正式落地金融垂直场景，强化金融推理、专业检索与公司筛选能力，体现头部模型厂商正将新一代推理能力深度封装进高价值行业工作流。</li><li><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">DeepMind 发布面向 AI 智能体的实时安全监督机制</a> — 随着自主智能体权限扩大，静态护栏已难应对动态环境风险；DeepMind 对内置实时安全监督智能体的早期评估，为生产级智能体运行时监控提供了重要范式。</li><li><a href="https://mistral.ai/news/mistral-discovery/">Mistral 推出面向科学家的前沿 AI 平台 Mistral Discovery</a> — 在 Hacker News 斩获超 1,300 赞，Mistral 将前沿模型能力直接交到科研人员手中，进一步加速 AI for Science 在实验设计与知识发现中的普及。</li></ul>]]></description>
+    </item>
+    <item>
+      <title>2026-12-22 · Claude 5.6发布伴争议，OpenAI启动Voyager</title>
+      <link>https://huxy11.github.io/ai-daily-digest/?date=2026-12-22</link>
+      <guid isPermaLink="true">https://huxy11.github.io/ai-daily-digest/?date=2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<h3>今日速览</h3><ul><li>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，前者登顶评测榜首；但因禁止将模型用于新模型预训练及强监管倾向，引发开发者社区大规模反弹。</li><li>OpenAI 推出前沿能力合作计划 Voyager，同时披露 GPT-Ada 助力物理学长期难题与快速游戏开发，以及 GPT-6.3 Astra 在金融分析场景提效 40% 的案例。</li><li>开源桌面与 3D 智能体工具热度攀升，对标 OpenAI Skydive 的 freefall 与跨平台 Rust 工具 DeskDive 走红，极速 3D 建模引擎 bob 也受到关注。</li><li>端侧推理与前沿论文持续演进，LiquidAI 借 DFlash2 将端侧 LFM3 提速至多 4.5 倍，学术界聚焦多模态以图思考、长程轨迹合成及物理 PCB 自动设计。</li></ul>
+<h3>精选精读</h3><ul><li><a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6</a> — 第三方评测显示 Opus 5.6 已登顶性能榜首，标志着闭源前沿模型能力继续上探；但伴随发布而来的严格使用条款，也凸显出模型能力领先与开发者生态信任之间的张力。</li><li><a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html">Anthropic 禁止 Claude 用于预训练新模型并引发社区反弹</a> — 限制合成数据与蒸馏用途叠加社区对政策及监管游说的质疑，在 Hacker News 与 GitHub 引发多起高热度讨论，反映出头部厂商商业护城河与开放开发生态的深层冲突。</li><li><a href="https://openai.com/index/voyager">OpenAI 推出前沿能力接入计划 Voyager</a> — 该计划面向企业与科研机构开放下一代突破性 AI 能力，结合同期披露的 GPT-Ada 物理研究进展，显示 OpenAI 正加速将顶级模型能力导入高门槛科研与产业攻关场景。</li><li><a href="https://github.com/walidboulanouar/freefall">开源语音屏幕代理 freefall 获近四万星标</a> — 作为 OpenAI Skydive 的高人气开源替代方案，freefall 支持 macOS 语音操控并可自由切换底层模型，与同日上榜的 DeskDive 共同加速桌面级 GUI 智能体的普及。</li><li><a href="https://huggingface.co/papers/2612.12272">论文系统解析多模态“以图思考”推理机制</a> — 区域定位、裁剪聚焦与多步视觉引用已成为多模态推理的标准范式，该研究对其内部机制的系统解构，有助于指导下一代视觉语言模型的训练与推理优化。</li></ul>]]></description>
+    </item>
+  </channel>
+</rss>

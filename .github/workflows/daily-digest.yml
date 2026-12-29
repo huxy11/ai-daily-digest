@@ -31,15 +31,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          VERCEL_API_GATEWAY_KEY: ${{ secrets.VERCEL_API_GATEWAY_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL || vars.LLM_MODEL }}
+          LLM_STRONG_MODEL: ${{ secrets.LLM_STRONG_MODEL || vars.LLM_STRONG_MODEL }}
+          LLM_MAX_CALLS: ${{ vars.LLM_MAX_CALLS }}
+          LLM_ENRICH_TOP_K: ${{ vars.LLM_ENRICH_TOP_K }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_TYPE: ${{ vars.WEBHOOK_TYPE }}
         run: node scripts/generate.mjs
 
-      - name: Commit updated digest data & archive
+      - name: Commit updated digest data, RSS feed & archive
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data archive
+          git add docs/data docs/feed.xml archive
           if ! git diff --cached --quiet; then
             git commit -m "chore: update AI daily digest ($(TZ=Asia/Shanghai date +%Y-%m-%d))"
             git push
