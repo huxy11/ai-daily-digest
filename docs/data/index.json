@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-29",
+    "total": 71,
+    "agentMemory": 18,
+    "headline": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+    "llmEnabled": false
+  },
+  {
     "date": "2026-12-28",
     "total": 74,
     "agentMemory": 18,
