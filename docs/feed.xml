@@ -6,7 +6,16 @@
     <atom:link href="https://huxy11.github.io/ai-daily-digest/feed.xml" rel="self" type="application/rss+xml" />
     <description>每日 AI 技术情报聚合与 Agent 记忆架构深度精读</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 08:54:48 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:58:25 GMT</lastBuildDate>
+    <item>
+      <title>2026-12-30 · Agent原生分支数据库落地，端侧循环KV与实时CUA刷新效率上限</title>
+      <link>https://huxy11.github.io/ai-daily-digest/?date=2026-12-30</link>
+      <guid isPermaLink="true">https://huxy11.github.io/ai-daily-digest/?date=2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<h3>今日速览</h3><ul><li>Agent 记忆与上下文基建：Zeta 以“单日志多消费者”架构实现零拷贝分支与多粒度撤销，BloodDB 将带规则门禁的三路合并与 SIMD 向量图检索收敛至单文件本地库，RAGFlow 与 FileMem 分别推进解耦上下文中台与跨模态表示复用。</li><li>端侧高效推理与实时智能体：Marlin-4B 借助零额外参数的循环 KV 记忆内化长思维链，在 2.6 GB 体积下实现 114.9 tok/s 推理；Kanti TTS 将纯 C99 神经语音压至 254 KB；SpeedCUA 通过 4B+27B 非对称自博弈 RL 刷新实时桌面操控效能。</li><li>智能体工程与工具链生态：raea 以声明式 TSX 与 Rust/Bevy GPU 引擎支持智能体编排音视频与 3D 批量生产，skills 与 impeccable 则分别从真实工程技能复用与前端输出审计切入，提升编码智能体交付稳定性。</li><li>AI 隐私边界与系统安全承压：Anthropic 移除静默设备扫描功能、索尼 PS 不可退出的 AI 隐私新规引发社区强烈质疑，同时 Linux 曝出影响默认双栈配置的高危远程内核内存破坏漏洞 ConfusedTCP（CVE-2026-157840）。</li></ul>
+<h3>Agent 记忆架构观察</h3><p>今日 Agent 记忆与上下文工程呈现出向“原生存储内核”下沉与“多层级表示收敛”的双重演进主线：Zeta 以单日志驱动多存储消费者重构服务端分支回滚与 HTAP 隔离拓扑，BloodDB 则把 Git 式三路合并门禁、字段级溯源与 SIMD 向量图检索压入零依赖单文件引擎，共同将隔离试错确立为数据库一级原语。同时，上下文处理正打通系统层到模型层的高效通路，包括 RAGFlow 的 CPU 解耦文档中台、FileMem 的跨模态粒度复用表示，以及 Marlin-4B 在模型内部以循环 KV 记忆压缩长思维链开销的探索。延续近五日将“长程记忆视为数据库负载”及 BranchMem、Mirabase 探索版本化隔离的脉络，今日研究从前几日偏重页面池读取优化、权限边界治理（12-25~27）以及无损编译与防投毒测试（12-28~29），进一步转向了兼顾事务一致性与本地零运维落地的原生引擎构建。</p>
+<h3>精选精读</h3><ul><li><a href="https://arxiv.org/abs/2612.45476">Zeta：面向 Agent 的单日志多消费者数据库家族</a> — 以单日志驱动多存储消费者，将分支回滚与 HTAP 隔离转化为消费拓扑问题，为 Agent 原生数据库提供了清晰的架构范式。</li><li><a href="https://github.com/0xkernveil/BloodDB">BloodDB：面向智能体的单文件分支化向量与图记忆库</a> — 将 Git 式分支门禁与向量图检索收敛至单文件，为本地智能体的隔离试错、可解释召回及状态溯源提供了轻量级基础设施范式。</li><li><a href="https://github.com/infiniflow/ragflow">RAGFlow：融合 Agent 能力的开源上下文数据库</a> — 将文档摄入、同步与 API 服务解耦，并以 CPU 推理承接版面与表格识别，为团队构建自托管上下文中台提供了降低 GPU 依赖的工程参考。</li><li><a href="https://github.com/simeronAI/marlin">Marlin：零额外参数的端侧循环 KV 记忆模型</a> — 以循环记忆压缩显式长思维链的 Token 开销，为端侧算力受限设备提供了提升多跳与数学推理效率的新路径。</li><li><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">Linux 远程内核内存破坏漏洞 ConfusedTCP</a> — 双栈兼容机制的复杂性持续暴露内核内存安全风险；在稳定版补丁就绪前，运维需优先通过防火墙过滤特定 ICMPv4 报文进行缓解。</li><li><a href="https://kantiai.com/">Kanti TTS：254KB 纯 C99 开源神经语音合成</a> — 百 KB 级纯 C99 神经引擎大幅降低了本地 TTS 资源门槛，为嵌入式硬件及浏览器离线兜底播报提供了轻量实现路径。</li><li><a href="https://github.com/shinyobjectz/raea">raea：智能体驱动的本地 GPU 视频与 3D 引擎</a> — 以声明式 TSX 组件替代传统时间轴，为 Claude Code、Codex 等智能体提供了可版本控制、高复用的本地多媒体工程范式。</li><li><a href="https://huggingface.co/papers/2612.41976">SpeedCUA：非对称自博弈实时桌面智能体</a> — 异构大小模型分工结合交替冻结的协同强化学习，为兼顾实时低延迟与复杂任务鲁棒性提供了可落地的训练范式。</li></ul>]]></description>
+    </item>
     <item>
       <title>2026-12-29 · Agent记忆深化防投毒与指针编译，MCP生态升温且闭源信任承压</title>
       <link>https://huxy11.github.io/ai-daily-digest/?date=2026-12-29</link>

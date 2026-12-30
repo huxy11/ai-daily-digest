@@ -1,0 +1,1142 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-30",
+  "generatedAt": "2026/12/30 11:58",
+  "stats": {
+    "total": 31,
+    "agentMemory": 2,
+    "repos": 8,
+    "hackernews": 6,
+    "papers": 12,
+    "news": 3,
+    "dedupedCrossDay": 38,
+    "clusterMerged": 4
+  },
+  "llm": {
+    "enabled": true,
+    "model": "deepseek/deepseek-v4-flash + google/gemini-4-hydrogen",
+    "fastModel": "deepseek/deepseek-v4-flash",
+    "strongModel": "google/gemini-4-hydrogen",
+    "headline": "Agent原生分支数据库落地，端侧循环KV与实时CUA刷新效率上限",
+    "executive_summary": [
+      "Agent 记忆与上下文基建：Zeta 以“单日志多消费者”架构实现零拷贝分支与多粒度撤销，BloodDB 将带规则门禁的三路合并与 SIMD 向量图检索收敛至单文件本地库，RAGFlow 与 FileMem 分别推进解耦上下文中台与跨模态表示复用。",
+      "端侧高效推理与实时智能体：Marlin-4B 借助零额外参数的循环 KV 记忆内化长思维链，在 2.6 GB 体积下实现 114.9 tok/s 推理；Kanti TTS 将纯 C99 神经语音压至 254 KB；SpeedCUA 通过 4B+27B 非对称自博弈 RL 刷新实时桌面操控效能。",
+      "智能体工程与工具链生态：raea 以声明式 TSX 与 Rust/Bevy GPU 引擎支持智能体编排音视频与 3D 批量生产，skills 与 impeccable 则分别从真实工程技能复用与前端输出审计切入，提升编码智能体交付稳定性。",
+      "AI 隐私边界与系统安全承压：Anthropic 移除静默设备扫描功能、索尼 PS 不可退出的 AI 隐私新规引发社区强烈质疑，同时 Linux 曝出影响默认双栈配置的高危远程内核内存破坏漏洞 ConfusedTCP（CVE-2026-157840）。"
+    ],
+    "memory_insight": "今日 Agent 记忆与上下文工程呈现出向“原生存储内核”下沉与“多层级表示收敛”的双重演进主线：Zeta 以单日志驱动多存储消费者重构服务端分支回滚与 HTAP 隔离拓扑，BloodDB 则把 Git 式三路合并门禁、字段级溯源与 SIMD 向量图检索压入零依赖单文件引擎，共同将隔离试错确立为数据库一级原语。同时，上下文处理正打通系统层到模型层的高效通路，包括 RAGFlow 的 CPU 解耦文档中台、FileMem 的跨模态粒度复用表示，以及 Marlin-4B 在模型内部以循环 KV 记忆压缩长思维链开销的探索。延续近五日将“长程记忆视为数据库负载”及 BranchMem、Mirabase 探索版本化隔离的脉络，今日研究从前几日偏重页面池读取优化、权限边界治理（12-25~27）以及无损编译与防投毒测试（12-28~29），进一步转向了兼顾事务一致性与本地零运维落地的原生引擎构建。",
+    "memory_picks": [
+      {
+        "id": "mem-1",
+        "title": "Zeta：面向 Agent 的单日志多消费者数据库家族",
+        "originalTitle": "Zeta: One Log, Many Consumers -- A Database Family Built for AI Agents",
+        "url": "https://arxiv.org/abs/2612.45476",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-28",
+        "tags": [
+          "Agent Memory"
+        ],
+        "architecture_takeaway": "以单日志驱动多存储消费者，将分支回滚与 HTAP 隔离转化为消费拓扑问题，为 Agent 原生数据库提供了清晰的架构范式。",
+        "deepRead": {
+          "title": "Zeta：面向 Agent 的单日志多消费者数据库家族",
+          "background": "AI Agent 正成为新型数据库用户，需管理大规模业务数据并维持自身探索回退与只追加状态，且依赖熟悉的 SQL 接口，亟需原生适配此类新负载的底层数据库架构。",
+          "mechanism": "Zeta 以 Rust 从零构建，核心是将事务状态限定于日志与内存，行存、列存分析、变更流及全库分支均作为日志消费者。其在兼容 PostgreSQL/MySQL 接口下提供零拷贝分支、历史视图与多粒度撤销，并在上层集成记忆系统 Zengram 与查询语言 Pipette。单分片提交仅为一次追加，读无需跨节点查事务状态且无提交后清理，通过调度消费者位置即可隔离分析与事务；提交协议已获 TLA+ 验证，目前属早期报告，性能待后续披露。",
+          "takeaway": "以单日志驱动多存储消费者，将分支回滚与 HTAP 隔离转化为消费拓扑问题，为 Agent 原生数据库提供了清晰的架构范式。",
+          "history_connection": "呼应近期将长程 Agent 记忆视为数据库负载的研究方向，并与优化分支数据库读取效率的 BranchMem 形成引擎与页池层面的互补。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+              "url": "https://huggingface.co/papers/2612.37744"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "BranchMem: A Shared Page Pool for Efficient Reads in Branching Databases",
+              "url": "https://arxiv.org/abs/2612.35121"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+              "url": "https://arxiv.org/abs/2612.36815"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "mem-2",
+        "title": "BloodDB：面向智能体的单文件分支化向量与图记忆库",
+        "originalTitle": "0xkernveil/BloodDB",
+        "url": "https://github.com/0xkernveil/BloodDB",
+        "source": "GitHub Memory (New)",
+        "metricLabel": "★ 154 · NEW",
+        "tags": [
+          "Agent Memory"
+        ],
+        "architecture_takeaway": "将 Git 式分支门禁与向量图检索收敛至单文件，为本地智能体的隔离试错、可解释召回及状态溯源提供了轻量级基础设施范式。",
+        "deepRead": {
+          "title": "BloodDB：面向智能体的单文件分支化向量与图记忆库",
+          "background": "AI 智能体操作本地真实状态时，传统嵌入式数据库缺乏隔离试错与安全回滚机制，而服务端数据库又引入了部署与运维复杂度。",
+          "mechanism": "BloodDB 基于 Blood 语言构建单文件 .bdb 嵌入式版本库，支持低开销快照（1 GiB 库仅需 4.5 KiB 快照）、可写分支、字段级 diff/blame 及带规则门禁（Merge Gates）的三路合并。它在单事务内原生整合精确 SIMD 向量检索、知识图谱邻域读取与 JSON 条件过滤，提供零依赖原生二进制与 WASM 运行时，并刻意舍弃复杂 SQL 与多写 OLTP，通过 Skill 与 MCP 接入智能体工作流。",
+          "takeaway": "将 Git 式分支门禁与向量图检索收敛至单文件，为本地智能体的隔离试错、可解释召回及状态溯源提供了轻量级基础设施范式。",
+          "history_connection": "相比近期归档的 BranchMem（优化分离式分支数据库的共享页池读取）及 Nexus、mirabase（侧重本地检查点与版本化上下文），BloodDB 将分支合并门禁、向量与图记忆直接下沉至零依赖本地单文件引擎。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-28",
+              "title": "mirabase/mirabase",
+              "url": "https://github.com/mirabase/mirabase"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "ysunyang4/Nexus",
+              "url": "https://github.com/ysunyang4/Nexus"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "BranchMem: A Shared Page Pool for Efficient Reads in Branching Databases",
+              "url": "https://arxiv.org/abs/2612.35121"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "highlights": [
+      {
+        "id": "gh-2",
+        "title": "RAGFlow：融合 Agent 能力的开源上下文数据库",
+        "originalTitle": "infiniflow/ragflow",
+        "url": "https://github.com/infiniflow/ragflow",
+        "source": "GitHub Trending",
+        "metricLabel": "★ 96,778 (+280 today)",
+        "why_it_matters": "将文档摄入、同步与 API 服务解耦，并以 CPU 推理承接版面与表格识别，为团队构建自托管上下文中台提供了降低 GPU 依赖的工程参考。",
+        "deepRead": {
+          "title": "RAGFlow：融合 Agent 能力的开源上下文数据库",
+          "background": "大模型应用正从单一检索向通用上下文基础设施演进，RAGFlow 定位为 Agent 原生数据库，旨在为 LLM 提供高质量的检索与上下文层（GitHub 星标近 9.7 万）。",
+          "mechanism": "项目融合 RAG 与 Agent 能力，服务架构拆分为 Admin、Syncer、Ingestor 与 API 等模块。基于 Docker Compose 部署（节选提及 v1.1.0），入口脚本默认依据 MySQL 配置先执行数据库迁移再启动各服务；在 1.0 开源版中，其 DeepDoc 组件使用 CPU 推理完成版面分析、OCR 及表格识别。",
+          "takeaway": "将文档摄入、同步与 API 服务解耦，并以 CPU 推理承接版面与表格识别，为团队构建自托管上下文中台提供了降低 GPU 依赖的工程参考。",
+          "history_connection": "与近期归档论文将 Agent 记忆抽象为数据库负载的思路呼应，RAGFlow 在工程上探索了“Agent 原生数据库”落地路径；相较偏重链式编排的 LangChain，其更聚焦底层文档解析与上下文服务化。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-28",
+              "title": "galihteixeira/langchain",
+              "url": "https://github.com/galihteixeira/langchain"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "vllm-project/vllm",
+              "url": "https://github.com/vllm-project/vllm"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+              "url": "https://arxiv.org/abs/2612.36815"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hn-5",
+        "title": "Marlin：零额外参数的端侧循环 KV 记忆模型",
+        "originalTitle": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+        "url": "https://github.com/simeronAI/marlin",
+        "source": "Hacker News",
+        "metricLabel": "▲ 473",
+        "why_it_matters": "以循环记忆压缩显式长思维链的 Token 开销，为端侧算力受限设备提供了提升多跳与数学推理效率的新路径。",
+        "deepRead": {
+          "title": "Marlin：零额外参数的端侧循环 KV 记忆模型",
+          "background": "端侧小模型在复杂数学与编程上表现不佳，而长思维链模型输出冗长导致本地推理极慢。Marlin 旨在零额外参数下兼顾推理精度与本地速度。",
+          "mechanism": "项目提出循环 KV 记忆架构，将推理过程内化以缩短输出。Marlin-4B（2.6 GB）在 Apple M4 Max 上达 114.9 tok/s，6 项测试均分 66.0%；纯自蒸馏的 Marlin-4B-Dory 将 K=2 下 MATH-500 从 21.4% 提至 70.0%；M=4 时 Ouro 的未见两跳组合从 0% 跃升至 98.8% 以上。",
+          "takeaway": "以循环记忆压缩显式长思维链的 Token 开销，为端侧算力受限设备提供了提升多跳与数学推理效率的新路径。",
+          "history_connection": "与此前收录的 Neutrino-2（4.8 GB 运行 26B 推理模型）同属端侧低内存强推理探索，但 Marlin 侧重通过循环记忆强化 4B/9B 小基座。",
+          "community_pulse": "社区认可其端侧提速思路，但指出标题击败的 Mistral 24B 属已弃用的旧版，且 Gemma 4 E4B 在 LiveCodeBench（52.0% 对 27.4%）等基准仍领先。",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "Beating optimized CUDA with ordinary Rust",
+              "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+              "url": "https://mistral.ai/news/mistral-discovery/"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+              "url": "https://www.fermionresearch.com/research/neutrino-2/"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hn-9",
+        "title": "Linux 远程内核内存破坏漏洞 ConfusedTCP",
+        "originalTitle": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+        "source": "Hacker News",
+        "metricLabel": "▲ 178",
+        "why_it_matters": "双栈兼容机制的复杂性持续暴露内核内存安全风险；在稳定版补丁就绪前，运维需优先通过防火墙过滤特定 ICMPv4 报文进行缓解。",
+        "deepRead": {
+          "title": "Linux 远程内核内存破坏漏洞 ConfusedTCP",
+          "background": "CVE-2026-157840 是 Linux IP/TCP 协议栈高危漏洞，自 v3.6 起在默认配置下影响双栈服务器。该缺陷允许未认证的远程攻击者触发内核崩溃，配合绕过 KASLR 后可实现代码执行。",
+          "mechanism": "漏洞将被越界读取的值用作 per-CPU 统计自增指针。三条远程触发路径均无需竞争条件：v4mapped 地址哈希碰撞（1.2 TB 流量）、SYN cookie 爆破（40 GB 流量，4 核 VM 实测 48 分钟崩溃），以及针对绑定 :: 的 L2TP over UDP/IPv6 隧道的确定性攻击。主线 v7.4 已修复，但 6.12/6.6/6.1 稳定版尚无补丁。",
+          "takeaway": "双栈兼容机制的复杂性持续暴露内核内存安全风险；在稳定版补丁就绪前，运维需优先通过防火墙过滤特定 ICMPv4 报文进行缓解。",
+          "history_connection": "",
+          "community_pulse": "社区重点修正了邮件归档中被截断的 iptables 缓解命令，对年底前稳定版缺少补丁表示担忧，并探讨了借鉴 OpenBSD 禁用 IPv6 套接字处理 IPv4 以降低协议栈复杂度的设计。",
+          "historyRefs": [
+            {
+              "date": "2026-12-23",
+              "title": "Claude Opus 5.6 requires data retention by default",
+              "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "itsflownium/mercury-hermes-rust-rewrite",
+              "url": "https://github.com/itsflownium/mercury-hermes-rust-rewrite"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "ccch1mneyyy/dsh-Go",
+              "url": "https://github.com/ccch1mneyyy/dsh-Go"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hn-6",
+        "title": "Kanti TTS：254KB 纯 C99 开源神经语音合成",
+        "originalTitle": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+        "url": "https://kantiai.com/",
+        "source": "Hacker News",
+        "metricLabel": "▲ 215",
+        "why_it_matters": "百 KB 级纯 C99 神经引擎大幅降低了本地 TTS 资源门槛，为嵌入式硬件及浏览器离线兜底播报提供了轻量实现路径。",
+        "deepRead": {
+          "title": "Kanti TTS：254KB 纯 C99 开源神经语音合成",
+          "background": "端侧与微控制器常受限于内存与算力，难以运行本地神经语音合成。Kanti AI 开源了纯 CPU 引擎 Kanti Tiny，瞄准极低资源的离线 TTS 场景。",
+          "mechanism": "该引擎完全基于纯 C99 实现，语音数据仅 0.23 MB（227,686 字节，含 189,893 B 声学权重、2,417 B 查找表及 35,376 B 英语发音数据），计入程序代码总计 259,878 字节（约 254 KB）。桌面端峰值内存 1.6 MB，引擎工作内存仅 501,932 字节，目前尚未进入盲听测试评分。",
+          "takeaway": "百 KB 级纯 C99 神经引擎大幅降低了本地 TTS 资源门槛，为嵌入式硬件及浏览器离线兜底播报提供了轻量实现路径。",
+          "history_connection": "",
+          "community_pulse": "社区对其 254 KB 体积下的语音表现感到惊艳，关注其在 ESP32 与 OpenWebUI 浏览器端离线兜底的应用；同时指出目前仅支持英语、缺乏情感控制，在 ESP32-C3 上生成 1 秒语音需约 6 秒尚非实时，并询问 Kanti Small 是否开源。",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+              "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+              "url": "https://github.com/erfanzar/inferrex"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+              "url": "https://huggingface.co/papers/2612.38306"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "gh-1",
+        "title": "raea：智能体驱动的本地 GPU 视频与 3D 引擎",
+        "originalTitle": "shinyobjectz/raea",
+        "url": "https://github.com/shinyobjectz/raea",
+        "source": "GitHub Trending",
+        "metricLabel": "★ 8,055 (+295 today)",
+        "why_it_matters": "以声明式 TSX 组件替代传统时间轴，为 Claude Code、Codex 等智能体提供了可版本控制、高复用的本地多媒体工程范式。",
+        "deepRead": {
+          "title": "raea：智能体驱动的本地 GPU 视频与 3D 引擎",
+          "background": "多尺寸与多版本广告视频常需大量重复剪辑，传统 GUI 工具也难以被 AI 直接编排。raea 让智能体通过命令行与代码在本地 GPU 生成并编辑视频、动效与 3D 内容。",
+          "mechanism": "基于 Rust、Bevy、Bun 与 FFmpeg，raea 支持在单文件 .tsx 中混排 DOM 与 3D 组件，180 帧渲染可快至 0.8 秒。它支持按台词剪辑（字幕自动对齐）、一稿多规格复用（--all 批量导出）及 raea serve 浏览器批注反馈；0.3 版提速明显但不再兼容 0.2 旧项目，采用 FSL-1.1-ALv2 协议。",
+          "takeaway": "以声明式 TSX 组件替代传统时间轴，为 Claude Code、Codex 等智能体提供了可版本控制、高复用的本地多媒体工程范式。",
+          "history_connection": "与近期归档的 Bndrwe/bob 均面向“AI 智能体原生渲染”，但 bob 聚焦轻量化 3D 建模，raea 则延伸至跨平台音视频剪辑与多版本广告生产。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "Bndrwe/bob",
+              "url": "https://github.com/Bndrwe/bob"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+              "url": "https://huggingface.co/papers/2612.41443"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+              "url": "https://huggingface.co/papers/2612.31363"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hf-5",
+        "title": "SpeedCUA：非对称自博弈实时桌面智能体",
+        "originalTitle": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+        "url": "https://huggingface.co/papers/2612.41976",
+        "source": "HF Papers",
+        "metricLabel": "⬆ 23",
+        "why_it_matters": "异构大小模型分工结合交替冻结的协同强化学习，为兼顾实时低延迟与复杂任务鲁棒性提供了可落地的训练范式。",
+        "deepRead": {
+          "title": "SpeedCUA：非对称自博弈实时桌面智能体",
+          "background": "计算机使用智能体（CUA）常因推理延迟难以适应动态变化的实时环境；小模型响应快却缺乏规划与纠错能力，而传统大小模型协同又受限于慢速阻塞式编排。",
+          "mechanism": "SpeedCUA 采用“4B 执行者 + 27B 监督者”非对称架构：前者执行 GUI 与代码操作，后者负责规划、纠错指导、完工审查并在难题时接管。训练采用协同自博弈 RL，每轮采集协同轨迹后先冻结执行者更新监督者，再冻结新监督者更新执行者，双方共享“任务成功+少步数奖励”。在 cua-speedrun 协议下的 OSWorld-Verified 与 OSWorld 2.0 中取得同量级专用模型 SOTA 得分且大幅提速，并在 Realtime-Bench 的实时网页与游戏任务上超越通用及专用基线。",
+          "takeaway": "异构大小模型分工结合交替冻结的协同强化学习，为兼顾实时低延迟与复杂任务鲁棒性提供了可落地的训练范式。",
+          "history_connection": "与近期归档的 MiniSkydive 同聚焦 CUA 实时交互延迟痛点，但 MiniSkydive 探索全双工桌面协同机制，SpeedCUA 则侧重大小模型非对称自博弈 RL 加速。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-23",
+              "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+              "url": "https://huggingface.co/papers/2612.35593"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "Intellect-4",
+              "url": "https://huggingface.co/papers/2612.35428"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+              "url": "https://news.ycombinator.com/item?id=51050528"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "stats": {
+      "fastModel": "deepseek/deepseek-v4-flash",
+      "strongModel": "google/gemini-4-hydrogen",
+      "dualModel": true,
+      "callsUsed": 11,
+      "maxCalls": 20,
+      "clusterMergedCount": 4,
+      "enrichedCount": 8,
+      "stages": {
+        "clusterAndRank": "ok",
+        "batchSummaries": "ok",
+        "deepEnrichment": "ok",
+        "executiveSynthesis": "ok"
+      },
+      "errors": []
+    }
+  },
+  "sections": {
+    "agentMemory": [
+      {
+        "kind": "paper",
+        "arxivId": "2612.45476",
+        "title": "Zeta: One Log, Many Consumers -- A Database Family Built for AI Agents",
+        "url": "https://arxiv.org/abs/2612.45476",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45476",
+        "description": "[Gene Zhang] AI agents are becoming a new kind of database user. They build and operate enterprise applications whose business data is as large as any, and they keep state of their own: they explore and back out, keep append-only records of what they did, run everywhere...",
+        "source": "arXiv",
+        "metric": 1798486195000,
+        "metricLabel": "arXiv · 2026-12-28",
+        "publishedAt": "2026-12-28T19:29:55Z",
+        "memoryScore": 8,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "mem-1",
+        "aiScore": 8,
+        "zhSummary": "提出面向AI代理的数据库家族Zeta，以单一日志支撑多消费者，管理企业级业务数据与代理状态。",
+        "deepRead": {
+          "title": "Zeta：面向 Agent 的单日志多消费者数据库家族",
+          "background": "AI Agent 正成为新型数据库用户，需管理大规模业务数据并维持自身探索回退与只追加状态，且依赖熟悉的 SQL 接口，亟需原生适配此类新负载的底层数据库架构。",
+          "mechanism": "Zeta 以 Rust 从零构建，核心是将事务状态限定于日志与内存，行存、列存分析、变更流及全库分支均作为日志消费者。其在兼容 PostgreSQL/MySQL 接口下提供零拷贝分支、历史视图与多粒度撤销，并在上层集成记忆系统 Zengram 与查询语言 Pipette。单分片提交仅为一次追加，读无需跨节点查事务状态且无提交后清理，通过调度消费者位置即可隔离分析与事务；提交协议已获 TLA+ 验证，目前属早期报告，性能待后续披露。",
+          "takeaway": "以单日志驱动多存储消费者，将分支回滚与 HTAP 隔离转化为消费拓扑问题，为 Agent 原生数据库提供了清晰的架构范式。",
+          "history_connection": "呼应近期将长程 Agent 记忆视为数据库负载的研究方向，并与优化分支数据库读取效率的 BranchMem 形成引擎与页池层面的互补。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+              "url": "https://huggingface.co/papers/2612.37744"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "BranchMem: A Shared Page Pool for Efficient Reads in Branching Databases",
+              "url": "https://arxiv.org/abs/2612.35121"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+              "url": "https://arxiv.org/abs/2612.36815"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "repo",
+        "title": "0xkernveil/BloodDB",
+        "url": "https://github.com/0xkernveil/BloodDB",
+        "description": "Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in Blood.",
+        "source": "GitHub Memory (New)",
+        "language": "Python",
+        "metric": 154,
+        "isNew": true,
+        "metricLabel": "★ 154 · NEW",
+        "publishedAt": "2026-12-29T07:58:51Z",
+        "memoryScore": 8,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "mem-2",
+        "aiScore": 7.5,
+        "zhSummary": "BloodDB是单文件版本化数据库，支持分支、三方合并、SIMD向量搜索与WASM，作为本地数据与AI代理记忆的Git。",
+        "deepRead": {
+          "title": "BloodDB：面向智能体的单文件分支化向量与图记忆库",
+          "background": "AI 智能体操作本地真实状态时，传统嵌入式数据库缺乏隔离试错与安全回滚机制，而服务端数据库又引入了部署与运维复杂度。",
+          "mechanism": "BloodDB 基于 Blood 语言构建单文件 .bdb 嵌入式版本库，支持低开销快照（1 GiB 库仅需 4.5 KiB 快照）、可写分支、字段级 diff/blame 及带规则门禁（Merge Gates）的三路合并。它在单事务内原生整合精确 SIMD 向量检索、知识图谱邻域读取与 JSON 条件过滤，提供零依赖原生二进制与 WASM 运行时，并刻意舍弃复杂 SQL 与多写 OLTP，通过 Skill 与 MCP 接入智能体工作流。",
+          "takeaway": "将 Git 式分支门禁与向量图检索收敛至单文件，为本地智能体的隔离试错、可解释召回及状态溯源提供了轻量级基础设施范式。",
+          "history_connection": "相比近期归档的 BranchMem（优化分离式分支数据库的共享页池读取）及 Nexus、mirabase（侧重本地检查点与版本化上下文），BloodDB 将分支合并门禁、向量与图记忆直接下沉至零依赖本地单文件引擎。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-28",
+              "title": "mirabase/mirabase",
+              "url": "https://github.com/mirabase/mirabase"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "ysunyang4/Nexus",
+              "url": "https://github.com/ysunyang4/Nexus"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "BranchMem: A Shared Page Pool for Efficient Reads in Branching Databases",
+              "url": "https://arxiv.org/abs/2612.35121"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "repos": [
+      {
+        "kind": "repo",
+        "title": "shinyobjectz/raea",
+        "url": "https://github.com/shinyobjectz/raea",
+        "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+        "source": "GitHub Trending",
+        "language": "TypeScript",
+        "metric": 8055,
+        "starsToday": 295,
+        "metricLabel": "★ 8,055 (+295 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-1",
+        "aiScore": 8,
+        "zhSummary": "raea是渲染引擎，用React和TypeScript描述视频、动效、3D与游戏，基于Rust和Bevy在本地GPU渲染。",
+        "deepRead": {
+          "title": "raea：智能体驱动的本地 GPU 视频与 3D 引擎",
+          "background": "多尺寸与多版本广告视频常需大量重复剪辑，传统 GUI 工具也难以被 AI 直接编排。raea 让智能体通过命令行与代码在本地 GPU 生成并编辑视频、动效与 3D 内容。",
+          "mechanism": "基于 Rust、Bevy、Bun 与 FFmpeg，raea 支持在单文件 .tsx 中混排 DOM 与 3D 组件，180 帧渲染可快至 0.8 秒。它支持按台词剪辑（字幕自动对齐）、一稿多规格复用（--all 批量导出）及 raea serve 浏览器批注反馈；0.3 版提速明显但不再兼容 0.2 旧项目，采用 FSL-1.1-ALv2 协议。",
+          "takeaway": "以声明式 TSX 组件替代传统时间轴，为 Claude Code、Codex 等智能体提供了可版本控制、高复用的本地多媒体工程范式。",
+          "history_connection": "与近期归档的 Bndrwe/bob 均面向“AI 智能体原生渲染”，但 bob 聚焦轻量化 3D 建模，raea 则延伸至跨平台音视频剪辑与多版本广告生产。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "Bndrwe/bob",
+              "url": "https://github.com/Bndrwe/bob"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+              "url": "https://huggingface.co/papers/2612.41443"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+              "url": "https://huggingface.co/papers/2612.31363"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "repo",
+        "title": "infiniflow/ragflow",
+        "url": "https://github.com/infiniflow/ragflow",
+        "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+        "source": "GitHub Trending",
+        "language": "Go",
+        "metric": 96778,
+        "starsToday": 280,
+        "metricLabel": "★ 96,778 (+280 today)",
+        "publishedAt": "",
+        "memoryScore": 4,
+        "tags": [
+          "Graph / Retrieval"
+        ],
+        "id": "gh-2",
+        "aiScore": 8.5,
+        "zhSummary": "RAGFlow从RAG引擎演进为代理原生数据库，成为上下文基础设施，支持图与检索。",
+        "deepRead": {
+          "title": "RAGFlow：融合 Agent 能力的开源上下文数据库",
+          "background": "大模型应用正从单一检索向通用上下文基础设施演进，RAGFlow 定位为 Agent 原生数据库，旨在为 LLM 提供高质量的检索与上下文层（GitHub 星标近 9.7 万）。",
+          "mechanism": "项目融合 RAG 与 Agent 能力，服务架构拆分为 Admin、Syncer、Ingestor 与 API 等模块。基于 Docker Compose 部署（节选提及 v1.1.0），入口脚本默认依据 MySQL 配置先执行数据库迁移再启动各服务；在 1.0 开源版中，其 DeepDoc 组件使用 CPU 推理完成版面分析、OCR 及表格识别。",
+          "takeaway": "将文档摄入、同步与 API 服务解耦，并以 CPU 推理承接版面与表格识别，为团队构建自托管上下文中台提供了降低 GPU 依赖的工程参考。",
+          "history_connection": "与近期归档论文将 Agent 记忆抽象为数据库负载的思路呼应，RAGFlow 在工程上探索了“Agent 原生数据库”落地路径；相较偏重链式编排的 LangChain，其更聚焦底层文档解析与上下文服务化。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-28",
+              "title": "galihteixeira/langchain",
+              "url": "https://github.com/galihteixeira/langchain"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "vllm-project/vllm",
+              "url": "https://github.com/vllm-project/vllm"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+              "url": "https://arxiv.org/abs/2612.36815"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "repo",
+        "title": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "description": "Skills for Real Engineers. Straight from my .agents directory.",
+        "source": "GitHub Trending",
+        "language": "Shell",
+        "metric": 361074,
+        "starsToday": 1134,
+        "metricLabel": "★ 361,074 (+1,134 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-3",
+        "aiScore": 7,
+        "zhSummary": "skills项目提供来自作者.agents目录的实用技能，面向真实工程师的代理技能集。"
+      },
+      {
+        "kind": "repo",
+        "title": "pbakaus/impeccable",
+        "url": "https://github.com/pbakaus/impeccable",
+        "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+        "source": "GitHub Trending",
+        "language": "Rust",
+        "metric": 133166,
+        "starsToday": 561,
+        "metricLabel": "★ 133,166 (+561 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-4",
+        "aiScore": 7.5,
+        "zhSummary": "impeccable为编码代理提供设计词汇，通过润色、批判和审计来审查输出，防止AI劣质内容发布。"
+      },
+      {
+        "kind": "repo",
+        "title": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "description": "The agent that grows with you",
+        "source": "GitHub Trending",
+        "language": "Python",
+        "metric": 277615,
+        "starsToday": 390,
+        "metricLabel": "★ 277,615 (+390 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-5",
+        "aiScore": 7,
+        "zhSummary": "hermes-agent是随用户成长的代理，强调可扩展性和适应性。"
+      },
+      {
+        "kind": "repo",
+        "title": "andrew-babo/gflow4ai",
+        "url": "https://github.com/andrew-babo/gflow4ai",
+        "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
+        "source": "GitHub Rising",
+        "language": "TypeScript",
+        "metric": 2070,
+        "metricLabel": "★ 2,070",
+        "publishedAt": "2026-12-29T09:47:29Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-6",
+        "aiScore": 6.5,
+        "zhSummary": "gflow4ai是开源Windows工作室，让Claude、ChatGPT等MCP/REST代理利用Google Flow账户生成图像和视频。"
+      },
+      {
+        "kind": "repo",
+        "title": "thom-heinrich/piratecontextprotocol",
+        "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+        "description": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.",
+        "source": "GitHub Rising",
+        "language": "Python",
+        "metric": 1956,
+        "metricLabel": "★ 1,956",
+        "publishedAt": "2026-12-20T12:23:43Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-7",
+        "aiScore": 6,
+        "zhSummary": "Freebotter基于PCP协议，通过链接即可连接，为免费聊天机器人提供终端、屏幕共享、无限上传和记忆等付费功能。"
+      },
+      {
+        "kind": "repo",
+        "title": "pingdotgg/t3os",
+        "url": "https://github.com/pingdotgg/t3os",
+        "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
+        "source": "GitHub Rising",
+        "language": "Python",
+        "metric": 1856,
+        "metricLabel": "★ 1,856",
+        "publishedAt": "2026-12-21T09:14:37Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-8",
+        "aiScore": 6.5,
+        "zhSummary": "t3os是面向代理的操作系统，早期alpha版本，功能尚不完善需谨慎使用。"
+      }
+    ],
+    "hackernews": [
+      {
+        "kind": "discussion",
+        "hnId": "51102198",
+        "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+        "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+        "hnUrl": "https://news.ycombinator.com/item?id=51102198",
+        "description": "701 points · 403 comments",
+        "source": "Hacker News",
+        "metric": 701,
+        "metricLabel": "▲ 701",
+        "comments": 403,
+        "publishedAt": "2026-12-29T11:37:46Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-2",
+        "aiScore": 7,
+        "zhSummary": "索尼更新PlayStation隐私政策，引入AI规则且用户无法选择退出，引发争议。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51101985",
+        "title": "Anthropic removes Claude feature that silently scanned your devices",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+        "hnUrl": "https://news.ycombinator.com/item?id=51101985",
+        "description": "633 points · 254 comments",
+        "source": "Hacker News",
+        "metric": 633,
+        "metricLabel": "▲ 633",
+        "comments": 254,
+        "publishedAt": "2026-12-29T11:12:53Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-4",
+        "relatedItems": [
+          {
+            "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+            "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+            "hnUrl": "https://news.ycombinator.com/item?id=51104148",
+            "source": "Hacker News",
+            "metricLabel": "▲ 917"
+          },
+          {
+            "title": "Why Anthropic is a bad company",
+            "url": "https://osano.ai/words/anthropic-is-evil",
+            "hnUrl": "https://news.ycombinator.com/item?id=51107845",
+            "source": "Hacker News",
+            "metricLabel": "▲ 655"
+          },
+          {
+            "title": "Anthropic has lost the plot",
+            "url": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
+            "hnUrl": "https://news.ycombinator.com/item?id=51101800",
+            "source": "Hacker News",
+            "metricLabel": "▲ 192"
+          },
+          {
+            "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude?",
+            "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/",
+            "hnUrl": "https://news.ycombinator.com/item?id=51104907",
+            "source": "Hacker News",
+            "metricLabel": "▲ 191"
+          }
+        ],
+        "clusterTopic": "Anthropic/Claude信任危机",
+        "aiScore": 7.5,
+        "zhSummary": "Anthropic移除Claude中静默扫描用户设备的功能，该功能此前引发隐私担忧。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51105330",
+        "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+        "url": "https://github.com/simeronAI/marlin",
+        "hnUrl": "https://news.ycombinator.com/item?id=51105330",
+        "description": "473 points · 123 comments",
+        "source": "Hacker News",
+        "metric": 473,
+        "metricLabel": "▲ 473",
+        "comments": 123,
+        "publishedAt": "2026-12-29T15:45:09Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-5",
+        "aiScore": 8.5,
+        "zhSummary": "Marlin-4B模型仅2.6GB，以115T/s速度击败Mistral 24B和Gemma 12B，效率极高。",
+        "deepRead": {
+          "title": "Marlin：零额外参数的端侧循环 KV 记忆模型",
+          "background": "端侧小模型在复杂数学与编程上表现不佳，而长思维链模型输出冗长导致本地推理极慢。Marlin 旨在零额外参数下兼顾推理精度与本地速度。",
+          "mechanism": "项目提出循环 KV 记忆架构，将推理过程内化以缩短输出。Marlin-4B（2.6 GB）在 Apple M4 Max 上达 114.9 tok/s，6 项测试均分 66.0%；纯自蒸馏的 Marlin-4B-Dory 将 K=2 下 MATH-500 从 21.4% 提至 70.0%；M=4 时 Ouro 的未见两跳组合从 0% 跃升至 98.8% 以上。",
+          "takeaway": "以循环记忆压缩显式长思维链的 Token 开销，为端侧算力受限设备提供了提升多跳与数学推理效率的新路径。",
+          "history_connection": "与此前收录的 Neutrino-2（4.8 GB 运行 26B 推理模型）同属端侧低内存强推理探索，但 Marlin 侧重通过循环记忆强化 4B/9B 小基座。",
+          "community_pulse": "社区认可其端侧提速思路，但指出标题击败的 Mistral 24B 属已弃用的旧版，且 Gemma 4 E4B 在 LiveCodeBench（52.0% 对 27.4%）等基准仍领先。",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "Beating optimized CUDA with ordinary Rust",
+              "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+              "url": "https://mistral.ai/news/mistral-discovery/"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+              "url": "https://www.fermionresearch.com/research/neutrino-2/"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51104266",
+        "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+        "url": "https://kantiai.com/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51104266",
+        "description": "215 points · 78 comments",
+        "source": "Hacker News",
+        "metric": 215,
+        "metricLabel": "▲ 215",
+        "comments": 78,
+        "publishedAt": "2026-12-29T14:34:56Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-6",
+        "aiScore": 8,
+        "zhSummary": "Kanti TTS是仅254KB的CPU-only开源神经TTS模型，体积极小且无需GPU。",
+        "deepRead": {
+          "title": "Kanti TTS：254KB 纯 C99 开源神经语音合成",
+          "background": "端侧与微控制器常受限于内存与算力，难以运行本地神经语音合成。Kanti AI 开源了纯 CPU 引擎 Kanti Tiny，瞄准极低资源的离线 TTS 场景。",
+          "mechanism": "该引擎完全基于纯 C99 实现，语音数据仅 0.23 MB（227,686 字节，含 189,893 B 声学权重、2,417 B 查找表及 35,376 B 英语发音数据），计入程序代码总计 259,878 字节（约 254 KB）。桌面端峰值内存 1.6 MB，引擎工作内存仅 501,932 字节，目前尚未进入盲听测试评分。",
+          "takeaway": "百 KB 级纯 C99 神经引擎大幅降低了本地 TTS 资源门槛，为嵌入式硬件及浏览器离线兜底播报提供了轻量实现路径。",
+          "history_connection": "",
+          "community_pulse": "社区对其 254 KB 体积下的语音表现感到惊艳，关注其在 ESP32 与 OpenWebUI 浏览器端离线兜底的应用；同时指出目前仅支持英语、缺乏情感控制，在 ESP32-C3 上生成 1 秒语音需约 6 秒尚非实时，并询问 Kanti Small 是否开源。",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+              "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+              "url": "https://github.com/erfanzar/inferrex"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+              "url": "https://huggingface.co/papers/2612.38306"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51109304",
+        "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+        "hnUrl": "https://news.ycombinator.com/item?id=51109304",
+        "description": "178 points · 31 comments",
+        "source": "Hacker News",
+        "metric": 178,
+        "metricLabel": "▲ 178",
+        "comments": 31,
+        "publishedAt": "2026-12-29T20:17:47Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-9",
+        "aiScore": 8,
+        "zhSummary": "ConfusedTCP漏洞导致Linux默认配置下远程内核内存破坏，影响严重。",
+        "deepRead": {
+          "title": "Linux 远程内核内存破坏漏洞 ConfusedTCP",
+          "background": "CVE-2026-157840 是 Linux IP/TCP 协议栈高危漏洞，自 v3.6 起在默认配置下影响双栈服务器。该缺陷允许未认证的远程攻击者触发内核崩溃，配合绕过 KASLR 后可实现代码执行。",
+          "mechanism": "漏洞将被越界读取的值用作 per-CPU 统计自增指针。三条远程触发路径均无需竞争条件：v4mapped 地址哈希碰撞（1.2 TB 流量）、SYN cookie 爆破（40 GB 流量，4 核 VM 实测 48 分钟崩溃），以及针对绑定 :: 的 L2TP over UDP/IPv6 隧道的确定性攻击。主线 v7.4 已修复，但 6.12/6.6/6.1 稳定版尚无补丁。",
+          "takeaway": "双栈兼容机制的复杂性持续暴露内核内存安全风险；在稳定版补丁就绪前，运维需优先通过防火墙过滤特定 ICMPv4 报文进行缓解。",
+          "history_connection": "",
+          "community_pulse": "社区重点修正了邮件归档中被截断的 iptables 缓解命令，对年底前稳定版缺少补丁表示担忧，并探讨了借鉴 OpenBSD 禁用 IPv6 套接字处理 IPv4 以降低协议栈复杂度的设计。",
+          "historyRefs": [
+            {
+              "date": "2026-12-23",
+              "title": "Claude Opus 5.6 requires data retention by default",
+              "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+            },
+            {
+              "date": "2026-12-24",
+              "title": "itsflownium/mercury-hermes-rust-rewrite",
+              "url": "https://github.com/itsflownium/mercury-hermes-rust-rewrite"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "ccch1mneyyy/dsh-Go",
+              "url": "https://github.com/ccch1mneyyy/dsh-Go"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51099528",
+        "title": "AI is making everything sound the same",
+        "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51099528",
+        "description": "154 points · 81 comments",
+        "source": "Hacker News",
+        "metric": 154,
+        "metricLabel": "▲ 154",
+        "comments": 81,
+        "publishedAt": "2026-12-29T05:47:47Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-10",
+        "aiScore": 6,
+        "zhSummary": "文章讨论AI导致内容同质化，所有输出听起来相似的问题。"
+      }
+    ],
+    "papers": [
+      {
+        "kind": "paper",
+        "arxivId": "2612.42665",
+        "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+        "url": "https://huggingface.co/papers/2612.42665",
+        "pdfUrl": "https://arxiv.org/pdf/2612.42665",
+        "description": "Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, but a representation useful for retrieval may omit details needed to answer a particular question....",
+        "source": "HF Papers",
+        "metric": 19,
+        "metricLabel": "⬆ 19",
+        "publishedAt": "2026-12-25T19:00:00.000Z",
+        "memoryScore": 4,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "hf-1",
+        "aiScore": 7.5,
+        "zhSummary": "FileMem研究个人文件助手如何以适当细节级别记忆文件，跨文档、图像、音视频复用表示以减少重复处理。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.44332",
+        "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+        "url": "https://huggingface.co/papers/2612.44332",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44332",
+        "description": "Cross-architecture kernel migration requires both functional correctness and high performance. Adapting to architectural differences often involves repeated profiling, optimization, and validation on target hardware, a feedback-driven process we call Contin...",
+        "source": "HF Papers",
+        "metric": 15,
+        "metricLabel": "⬆ 15",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 8,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "hf-2",
+        "aiScore": 7,
+        "zhSummary": "C2A-Kernel-Bench基准测试持续内核演化，用于CUDA到昇腾迁移，兼顾功能正确性与高性能。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.45408",
+        "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+        "url": "https://huggingface.co/papers/2612.45408",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45408",
+        "description": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous gen...",
+        "source": "HF Papers",
+        "metric": 14,
+        "metricLabel": "⬆ 14",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 4,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "hf-3",
+        "aiScore": 7,
+        "zhSummary": "GWM-Elysium-v1提出代理驱动的世界模型，实现实时全流式交互，保持视听细节与一致性。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.45387",
+        "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+        "url": "https://huggingface.co/papers/2612.45387",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45387",
+        "description": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordin...",
+        "source": "HF Papers",
+        "metric": 33,
+        "metricLabel": "⬆ 33",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-4",
+        "aiScore": 7.5,
+        "zhSummary": "研究多机器人操作共享预测大脑，协调动作同时保证个体操作可靠性，平衡去中心化与性能。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.41976",
+        "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+        "url": "https://huggingface.co/papers/2612.41976",
+        "pdfUrl": "https://arxiv.org/pdf/2612.41976",
+        "description": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recov...",
+        "source": "HF Papers",
+        "metric": 23,
+        "metricLabel": "⬆ 23",
+        "publishedAt": "2026-12-24T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-5",
+        "aiScore": 8,
+        "zhSummary": "提出非对称自博弈方法训练实时计算机使用代理，降低推理延迟以适应动态交互环境。",
+        "deepRead": {
+          "title": "SpeedCUA：非对称自博弈实时桌面智能体",
+          "background": "计算机使用智能体（CUA）常因推理延迟难以适应动态变化的实时环境；小模型响应快却缺乏规划与纠错能力，而传统大小模型协同又受限于慢速阻塞式编排。",
+          "mechanism": "SpeedCUA 采用“4B 执行者 + 27B 监督者”非对称架构：前者执行 GUI 与代码操作，后者负责规划、纠错指导、完工审查并在难题时接管。训练采用协同自博弈 RL，每轮采集协同轨迹后先冻结执行者更新监督者，再冻结新监督者更新执行者，双方共享“任务成功+少步数奖励”。在 cua-speedrun 协议下的 OSWorld-Verified 与 OSWorld 2.0 中取得同量级专用模型 SOTA 得分且大幅提速，并在 Realtime-Bench 的实时网页与游戏任务上超越通用及专用基线。",
+          "takeaway": "异构大小模型分工结合交替冻结的协同强化学习，为兼顾实时低延迟与复杂任务鲁棒性提供了可落地的训练范式。",
+          "history_connection": "与近期归档的 MiniSkydive 同聚焦 CUA 实时交互延迟痛点，但 MiniSkydive 探索全双工桌面协同机制，SpeedCUA 则侧重大小模型非对称自博弈 RL 加速。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-23",
+              "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+              "url": "https://huggingface.co/papers/2612.35593"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "Intellect-4",
+              "url": "https://huggingface.co/papers/2612.35428"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+              "url": "https://news.ycombinator.com/item?id=51050528"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.45409",
+        "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+        "url": "https://huggingface.co/papers/2612.45409",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45409",
+        "description": "Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistant...",
+        "source": "HF Papers",
+        "metric": 21,
+        "metricLabel": "⬆ 21",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-6",
+        "aiScore": 7,
+        "zhSummary": "YiMu支持实时控制虚拟化身，响应连续控制信号并保持时间连贯性。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.45136",
+        "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+        "url": "https://huggingface.co/papers/2612.45136",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45136",
+        "description": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc compariso...",
+        "source": "HF Papers",
+        "metric": 18,
+        "metricLabel": "⬆ 18",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-7",
+        "aiScore": 7,
+        "zhSummary": "Code2Pref用视觉代码作为接口构建多模态偏好，提升奖励模型的可靠性。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.43788",
+        "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+        "url": "https://huggingface.co/papers/2612.43788",
+        "pdfUrl": "https://arxiv.org/pdf/2612.43788",
+        "description": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluati...",
+        "source": "HF Papers",
+        "metric": 15,
+        "metricLabel": "⬆ 15",
+        "publishedAt": "2026-12-26T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-8",
+        "aiScore": 7.5,
+        "zhSummary": "Ruler-SI提出噪声校准的自适应验证方法，帮助代理自我改进时区分真实进步与随机波动。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.31986",
+        "title": "Learning Transferable Interaction Capabilities in Omni-modal LLMs",
+        "url": "https://huggingface.co/papers/2612.31986",
+        "pdfUrl": "https://arxiv.org/pdf/2612.31986",
+        "description": "Omni-modal large language models (Omni-LLMs) integrate vision, audio, and text for a joint understanding of multimodal content. However, multimodal understanding capabilities do not necessarily transfer to multimodal interaction, where users communicate wit...",
+        "source": "HF Papers",
+        "metric": 14,
+        "metricLabel": "⬆ 14",
+        "publishedAt": "2026-12-18T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-9",
+        "aiScore": 7,
+        "zhSummary": "研究全模态LLM中可迁移交互能力的学习，整合视觉、音频和文本理解。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.44391",
+        "title": "Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome",
+        "url": "https://huggingface.co/papers/2612.44391",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44391",
+        "description": "Background: Assigning a variant to a gene copy may depend on a few distinguishing bases. Benchmarks of gene function and regulatory activity rarely test whether DNA language models can locate each copy and identify those differences. Results: We developed C...",
+        "source": "HF Papers",
+        "metric": 14,
+        "metricLabel": "⬆ 14",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-10",
+        "aiScore": 6.5,
+        "zhSummary": "Codar-DNA-Bench系统评估DNA语言模型在人类基因组同源和重复区域上的表现，测试变异分配能力。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.44940",
+        "title": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
+        "url": "https://huggingface.co/papers/2612.44940",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44940",
+        "description": "Image models can now animate: they draw the frames of a motion on one sprite sheet, which is cut into frames and played as a GIF. Existing benchmarks, however, score single images, a few key states of a process, or continuous video, not whether such frames ...",
+        "source": "HF Papers",
+        "metric": 13,
+        "metricLabel": "⬆ 13",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-11",
+        "aiScore": 6.5,
+        "zhSummary": "提出GIF生成基准和代理工作流，评估图像模型按提示动画化的能力，超越单图评分。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.41890",
+        "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+        "url": "https://huggingface.co/papers/2612.41890",
+        "pdfUrl": "https://arxiv.org/pdf/2612.41890",
+        "description": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live s...",
+        "source": "HF Papers",
+        "metric": 13,
+        "metricLabel": "⬆ 13",
+        "publishedAt": "2026-12-24T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [
+          "Continual / Experience"
+        ],
+        "id": "hf-12",
+        "aiScore": 7.5,
+        "zhSummary": "Chronicle框架统一数据合成、后训练和评估，用于实时双脑语音代理，协调前脑与后脑。"
+      }
+    ],
+    "news": [
+      {
+        "kind": "article",
+        "title": "Jarvis",
+        "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+        "description": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark Jarvis experience I've ever had. Tags: generative-ai , openai ,...",
+        "source": "Simon Willison",
+        "metric": 1798594091000,
+        "metricLabel": "Simon Willison",
+        "publishedAt": "2026-12-30T01:28:11.000Z",
+        "memoryScore": 0,
+        "tags": [
+          "Continual / Experience"
+        ],
+        "id": "news-1",
+        "aiScore": 7,
+        "zhSummary": "Simon Willison用OpenAI Skydive语音控制Mac上的Bambu Studio，口述3D对象并自动建模打印，体验如钢铁侠Jarvis。"
+      },
+      {
+        "kind": "article",
+        "title": "Quoting Amos Wenger",
+        "url": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+        "description": "I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age. ...",
+        "source": "Simon Willison",
+        "metric": 1798593563000,
+        "metricLabel": "Simon Willison",
+        "publishedAt": "2026-12-30T01:19:23.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "news-2",
+        "aiScore": 5,
+        "zhSummary": "引用Amos Wenger对亲手写代码的怀念，类比年轻时争论零基索引与一基索引的乐趣。"
+      },
+      {
+        "kind": "article",
+        "title": "Datasette video advent calendar retrospective",
+        "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+        "description": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's ...",
+        "source": "Simon Willison",
+        "metric": 1798575875000,
+        "metricLabel": "Simon Willison",
+        "publishedAt": "2026-12-29T20:24:35.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "news-3",
+        "aiScore": 6,
+        "zhSummary": "Datasette视频降临节日历回顾，12月每天发布短视频展示2026年Datasette生态新增功能。"
+      }
+    ]
+  }
+}
