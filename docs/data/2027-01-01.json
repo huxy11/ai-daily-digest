@@ -1,0 +1,1181 @@
+{
+  "schemaVersion": 3,
+  "date": "2027-01-01",
+  "generatedAt": "2027/01/01 12:21",
+  "stats": {
+    "total": 34,
+    "agentMemory": 3,
+    "repos": 5,
+    "hackernews": 10,
+    "papers": 14,
+    "news": 2,
+    "dedupedCrossDay": 38,
+    "clusterMerged": 0
+  },
+  "llm": {
+    "enabled": true,
+    "model": "deepseek/deepseek-v4-flash + google/gemini-4-hydrogen",
+    "fastModel": "deepseek/deepseek-v4-flash",
+    "strongModel": "google/gemini-4-hydrogen",
+    "headline": "记忆审计揭决策失稳，Grok 5交锋开源，Claude陷隐私风波",
+    "executive_summary": [
+      "Agent 记忆评估与分层控制呈现“细粒度归因与架构减法”趋势：MM-MemAudit 证实 8B 摘要多耗 3–4 倍写入 token 仍不敌保留原文的 LiteReopen，且检索图像致 20.8% 答案翻转正负抵消；整合记忆研究证明 Hit@3 同为 87.06% 时跨条件决策不一致率仍升 5.24 个百分点；OS-JEPA 则在控制期剥离世界模型预测器，仅凭冻结自我中心反射与情景规划实现零样本控制。",
+      "大模型年末上演极限算力闭源与极简团队开源的正面交锋：SpaceX Super Intelligence 依托新 C++ 栈与 22 万块 GPU 仅用 11 天训成 1.8T 循环 Transformer 模型 Grok 5（评分追平 Gemini 4 Neon），同日 4 人团队 River 仅耗资约 750 万美元在 GB300 集群发布 2.66T 参数（52.8B 激活、1M 上下文）开源模型 River-1-Base。",
+      "具身推理、复杂文档工程与长程工作流基准并行推进：WoRV-0 凭借仿真过程级监督与文本动作表征，让 9B 开源模型在 RoboMME 获 93.1% 成功率超越 GPT-6 Astra；MinerU 4.x（超 9 万星）以 SKILL.md 规范和游标分页溯源解决长文档上下文过载；而 OmniALE 音视频工作流基准显示 Claude Opus 5.6 均分仅 62.34，70.5% 零分源于交付缺失或未过门控。",
+      "Claude 客户端遥测隐私与安全治理引爆社区质疑：开发者实证 macOS 版 Claude Desktop 借第一方 CNAME 伪装加载 Sift 信标，将约 75 项设备指纹与明文私人对话标题一并回传（HN ▲1347），叠加 Opus 5.6 拒绝调侃 Anthropic 等议题，客户端元数据权限隔离再度承压。"
+    ],
+    "memory_insight": "今日 Agent 记忆架构与上下文工程呈现出“评估尺度向决策一致性下沉”与“跨模态及控制表示做减法”的双重主线：MM-MemAudit（mem-1）与整合记忆稳定性研究（mem-2）共同证伪了聚合准确率与 Hit@3 的充分性，前者揭示检索图像引发的 20.8% 答案翻转相互抵消以及 8B 摘要多耗 3–4 倍写入 token 仍劣于原文保留，后者则证明即便检索命中率稳定在 87.06%，记忆整合重排证据身份仍会触发逾 5 个百分点的跨条件决策失稳。这直接延续并深化了近五日（12-27 至 12-31）从“有损摘要转向无损指针/原文保留（SPECTRA、mem-5）”以及“检索维护去 LLM 化”的演进脉络，也将此前 Auth2State 超越单点召回指标的批判进一步推向个体决策不变性与干预归因。相比前两日偏重多智能体图谱攻防（MemProp）与原生事务内核（Zeta、BloodDB），今日研究显著向多模态按需加载与具身轻量化控制外延：工具侧以 MinerU 4.x 的游标分页溯源与“纯文本拒答再检图”策略规避上下文过载和跨模态干扰，而 OS-JEPA（mem-3）与 WorldBind、WoRV-0 则探索将推理记忆内化或将控制期预测器剥离为“冻结反射 + 情景子目标”，表明长程记忆系统正围绕最小必要模态负载与可验证决策稳定性重构工程边界。",
+    "memory_picks": [
+      {
+        "id": "mem-1",
+        "title": "拆解多模态 Agent 记忆：单一均值掩盖的瓶颈",
+        "originalTitle": "What Aggregate Accuracy Hides in Multimodal Agent Memory",
+        "url": "https://arxiv.org/abs/2612.50504",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-31",
+        "tags": [
+          "Agent Memory"
+        ],
+        "architecture_takeaway": "评估应转向答案翻转与真值归因；系统设计宜保留原始记录、按需检索图像并强化状态推理。",
+        "deepRead": {
+          "title": "拆解多模态 Agent 记忆：单一均值掩盖的瓶颈",
+          "background": "多模态 Agent 记忆评测常以单一准确率均值为金标准，这会混淆不对齐的实验设置，使正负答案翻转相互抵消，从而掩盖存储、检索与推理阶段的真实错误。",
+          "mechanism": "论文提出干预式框架 MM-MemAudit，在控制截断、图像负载与真值历史下追踪答案变化。评测显示：对齐配置后，8B 摘要代理多耗 3-4 倍写入 token 仍未击败保留原文的 LiteReopen；检索图像帧仅微增 0.6% 均值，却致 20.8% 答案翻转并大部抵消，干扰纯文本问题。为此采用“纯文本拒答再检图”（触发率 21.2%），超越纯文本与全图方案 2.8 与 1.7 个百分点；且即便注入完整状态历史，69%-83% 错误依然存在。",
+          "takeaway": "评估应转向答案翻转与真值归因；系统设计宜保留原始记录、按需检索图像并强化状态推理。",
+          "history_connection": "呼应 12-29 归档对记忆评估失真的审计，本文将问题从纯文本检索扩展至多模态存储开销与跨模态检索干扰。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-29",
+              "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+              "url": "https://arxiv.org/abs/2612.43880"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Napster – Visible AI Agents with Voice, Video and Memory",
+              "url": "https://www.napster.com"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.40465"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "mem-2",
+        "title": "超越检索指标：整合Agent记忆中的决策不稳定性",
+        "originalTitle": "Decision instability beyond retrieval metrics in consolidated agent memory",
+        "url": "https://arxiv.org/abs/2612.49782",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-31",
+        "tags": [
+          "Memory Architecture",
+          "Continual / Experience"
+        ],
+        "architecture_takeaway": "聚合检索率与任务准确率无法保证个体决策一致，未来构建和验证整合记忆系统需引入决策级评估指标。",
+        "deepRead": {
+          "title": "超越检索指标：整合Agent记忆中的决策不稳定性",
+          "background": "语言智能体常整合历史经验以适配有限记忆，但现有评估多局限于信息是否仍可被检索。研究证明，检索指标的稳定并不意味着记忆所支持的个体决策得以保留。",
+          "mechanism": "研究者通过固定查询与标签的受控实验追踪“表征—检索—决策”链路。尽管原始与整合记忆的 Hit@3 均为 87.06% 且下游准确率相近，整合却重组了证据，使跨条件决策不一致率高出同记忆基线 5.24 个百分点（跨模型汇总为 5.40 个百分点）。交叉控制表明检索经验身份变化是主因，且不稳定集中于特定脆弱样本（替换消费模型与检索器时复现频率高出预期 3.88 倍与 5.48 倍），并在另一整合任务中复现。",
+          "takeaway": "聚合检索率与任务准确率无法保证个体决策一致，未来构建和验证整合记忆系统需引入决策级评估指标。",
+          "history_connection": "与近期超越召回率评估隐私边界的 Auth2State 相似，本研究同样突破单一检索指标局限，为 letta-memgpt 等分层记忆系统的可靠性评估补齐了决策维度。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-27",
+              "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+              "url": "https://arxiv.org/abs/2612.36145"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "brooks-fedor61/letta-memgpt",
+              "url": "https://github.com/brooks-fedor61/letta-memgpt"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.40465"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "mem-3",
+        "title": "OS-JEPA：冻结反射与情景规划的零样本分层控制",
+        "originalTitle": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+        "url": "https://arxiv.org/abs/2612.49238",
+        "source": "arXiv",
+        "metricLabel": "arXiv · 2026-12-30",
+        "tags": [
+          "Memory Architecture"
+        ],
+        "architecture_takeaway": "潜在预测精度与控制有效性并非同一属性：安全环境中冻结反射与情景记忆已足够，单步预测先验反而有害，预测器更适用于高风险想象推演（基于全网格观测假设）。",
+        "deepRead": {
+          "title": "OS-JEPA：冻结反射与情景规划的零样本分层控制",
+          "background": "针对潜在预测、运动反射与情景规划能否解耦的问题，作者提出 OS-JEPA。仅在空房间无演示训练时，PPO 与 LeJEPA+PPO 在 DoorKey 和 Unlock 任务零样本成功率为 0.0%。",
+          "mechanism": "该方案以 60,680 参数的 RGB 编码器与门控预测器构建无奖励世界模型，并由 ACS2-ego 试错习得 27–35 条可读自我中心反射规则后冻结；情景图据此分配子目标并触发无标签通用交互原语。控制时无需预测器，仅凭 7,760 参数编码器即在 8 项非 FourRooms 任务获 100% 成功率，FourRooms 达 66.8%（RGB）与 64.0%（符号）。",
+          "takeaway": "潜在预测精度与控制有效性并非同一属性：安全环境中冻结反射与情景记忆已足够，单步预测先验反而有害，预测器更适用于高风险想象推演（基于全网格观测假设）。",
+          "history_connection": "对比近日内置世界模型驱动零样本操控的 WorldRUA，本文进一步验证了控制期剥离世界模型预测器的轻量化路线。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+              "url": "https://huggingface.co/papers/2612.38306"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+              "url": "https://arxiv.org/abs/2612.36145"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+              "url": "https://arxiv.org/abs/2612.36217"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "highlights": [
+      {
+        "id": "gh-2",
+        "title": "MinerU 4.x：面向智能体工作流的复杂文档解析引擎",
+        "originalTitle": "opendatalab/MinerU",
+        "url": "https://github.com/opendatalab/MinerU",
+        "source": "GitHub Trending",
+        "metricLabel": "★ 90,681 (+968 today)",
+        "why_it_matters": "将复杂多格式文档解析封装为支持分页按需加载与块级引用的标准 Agent Skill，可帮助智能体在控制上下文开销的同时提升长文档处理的准确度与可追溯性。",
+        "deepRead": {
+          "title": "MinerU 4.x：面向智能体工作流的复杂文档解析引擎",
+          "background": "PDF、扫描件及各类办公文档排版异构，包含大量表格、公式与图表，直接输入大模型或智能体极易丢失版面结构并引发上下文过载。",
+          "mechanism": "OpenDataLab 开源的 MinerU（GitHub 超 9 万星，已演进至 4.x 稳定版）支持解析 PDF/OFD、Office/WPS/iWork、LaTeX、EPUB 及网页等格式，并结合 OCR 提取文本、表格、公式与图表，转换为 Markdown 或结构化 JSON。针对 Agent 场景，项目提供了 SKILL.md 技能规范与 CLI 工具（mineru parse、mineru-kit），默认截取前 10 页并支持基于游标的分页增量解析、本地缓存复用及原页/块级溯源引用。",
+          "takeaway": "将复杂多格式文档解析封装为支持分页按需加载与块级引用的标准 Agent Skill，可帮助智能体在控制上下文开销的同时提升长文档处理的准确度与可追溯性。",
+          "history_connection": "",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "earendil-works/pi",
+              "url": "https://github.com/earendil-works/pi"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "nexu-io/opentv",
+              "url": "https://github.com/nexu-io/opentv"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "ruvnet/ruflo",
+              "url": "https://github.com/ruvnet/ruflo"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hn-1",
+        "title": "Claude 桌面端缓存实证：Sift 明文接收对话标题",
+        "originalTitle": "Claude Sift Beacon Evidence",
+        "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+        "source": "Hacker News",
+        "metricLabel": "▲ 1347",
+        "why_it_matters": "AI 客户端接入第三方风控遥测时，默认采集的页面标题和 URL 往往隐含高敏用户意图；工程实现上应剥离第三方脚本对会话元数据的读取权限，避免 CNAME 伪装叠加默认信标引发隐私越界。",
+        "deepRead": {
+          "title": "Claude 桌面端缓存实证：Sift 明文接收对话标题",
+          "background": "Anthropic 虽在公开清单中将 Sift Science 列为反欺诈子处理商，但开发者通过提取 macOS 版 Claude Desktop 的本地 Chromium 缓存，暴露出该集成存在隐蔽追踪与隐私元数据泄露风险。",
+          "mechanism": "仓库公开了两份原始缓存（含 Sift TLS 证书链与哈希校验）及 macOS 本地自查脚本。证据显示，客户端通过第一方 CNAME 伪装（s-cdn.anthropic.com 指向 b-0.hexagon-cdn.com）加载内嵌 fingerprintjs2 的 s.js；其默认 GIF 信标在传输账号会话 ID、对话 UUID 及约 75 项设备指纹的同时，还将明文私人对话标题一并回传（不含消息正文）。",
+          "takeaway": "AI 客户端接入第三方风控遥测时，默认采集的页面标题和 URL 往往隐含高敏用户意图；工程实现上应剥离第三方脚本对会话元数据的读取权限，避免 CNAME 伪装叠加默认信标引发隐私越界。",
+          "history_connection": "",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-29",
+              "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+              "url": "https://arxiv.org/abs/2612.44151"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34037"
+            },
+            {
+              "date": "2026-12-31",
+              "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+              "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hf-3",
+        "title": "WoRV-0：融合记忆与推理的 9B 机器人控制模型",
+        "originalTitle": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+        "url": "https://huggingface.co/papers/2612.47164",
+        "source": "HF Papers",
+        "metricLabel": "⬆ 108",
+        "why_it_matters": "项目已开源权重、代码与数据，表明过程级仿真监督结合文本动作表征，能让轻量开源 VLM 以极低成本胜任具身推理控制。",
+        "deepRead": {
+          "title": "WoRV-0：融合记忆与推理的 9B 机器人控制模型",
+          "background": "在需记忆与推理的 RoboMME 任务上，GPT-6 Astra 零样本成功率达 92.1%，而开源机器人控制 VLM 仅 2.6%–18.5%。",
+          "mechanism": "WoRV-0 利用数据引擎记录仿真专家的观察、记忆与决策，监督 9B 模型记住不可见线索并从结果归纳规则，通过文本表征 Adaptive Keypose 指定移动方式与反馈时机。经 2.6 万条演示、401 H200 GPU 小时训练，单权重在 RoboMME 达 93.1%、Mind2Act Clean 验证集获 33.8、LIBERO-PRO 达 71.5%，训练算力与每回合模型耗时约为 PEAR 的 1/82 与 1/84。",
+          "takeaway": "项目已开源权重、代码与数据，表明过程级仿真监督结合文本动作表征，能让轻量开源 VLM 以极低成本胜任具身推理控制。",
+          "history_connection": "相较近期归档的 Microduck（Isaac Sim 智能体控制指南），本作将仿真进一步用作过程监督数据引擎，内化了轻量模型的记忆与推理能力。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+              "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+              "url": "https://github.com/CyberTofue/Superintelligence-1"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Can Video Generation Models Really Learn to Reason?",
+              "url": "https://huggingface.co/papers/2612.19990"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "news-1",
+        "title": "Grok 5 与 River-1-Base 岁末同日发布",
+        "originalTitle": "Grok 5 and River-1-Base",
+        "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+        "source": "Simon Willison",
+        "metricLabel": "Simon Willison",
+        "why_it_matters": "底层 C++ 栈与高功耗利用率可将超大规模训练压至十余天，而低激活比大参数架构配合 GB300 集群使 4 人小团队也能以百万美元级成本打造开源基座。",
+        "deepRead": {
+          "title": "Grok 5 与 River-1-Base 岁末同日发布",
+          "background": "2026 年末，SpaceX Super Intelligence 与前 xAI 联合创始人创立的 River 同日发布前沿大模型，分别展示闭源极限算力与极简开源路线。",
+          "mechanism": "Grok 5 是 1.8T 参数循环 Transformer，依托新 C++ 栈与 22 万块 NVIDIA GPU 在 11 天内完成 100T token 训练，GB300 机柜中位功耗达额定值的 86%，Artificial Analysis 得分 60 追平 Gemini 4 Neon。River-1-Base 为 2.66T 参数（52.8B 激活、1M 上下文）开源模型，由 4 人团队基于 GB300 耗时约 60 天、耗资约 750 万美元完成训练。",
+          "takeaway": "底层 C++ 栈与高功耗利用率可将超大规模训练压至十余天，而低激活比大参数架构配合 GB300 集群使 4 人小团队也能以百万美元级成本打造开源基座。",
+          "history_connection": "同日历史归档报道 SpaceX 曾使用 Anthropic AI 训练 Grok，与本次 Grok 5 在外部评分上紧追 Anthropic 顶级模型形成对照。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-31",
+              "title": "SpaceX used Anthropic AI to train Grok",
+              "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "google-gemini/demolab",
+              "url": "https://github.com/google-gemini/demolab"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "2026 Year in Review",
+              "url": "https://eugeneyan.com/writing/2026-review"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "id": "hf-4",
+        "title": "OmniALE：专业音视频工作流的多模态智能体基准",
+        "originalTitle": "Omni Agents' Last Exam",
+        "url": "https://huggingface.co/papers/2612.48994",
+        "source": "HF Papers",
+        "metricLabel": "⬆ 94",
+        "why_it_matters": "70.5% 的零分源于交付缺失或未过校验门控，而感知与理解仍是首要错误来源。这警示在落地长程多模态智能体时，除优化底层音画联合感知外，还需重点加固产出完整性与门控自检机制。",
+        "deepRead": {
+          "title": "OmniALE：专业音视频工作流的多模态智能体基准",
+          "background": "现有评测多局限于音视频问答、孤立媒体编辑或非音画协同的软件任务，未能衡量智能体在真实专业制作中完成多步依赖决策与交付生产级成品的能力。",
+          "mechanism": "OmniALE 包含 8 大领域共 88 项强依赖音画协同的长程任务。智能体运行在集成专业媒体软件与 24 个本地专用模型的统一 GPU 环境中，由宿主机验证器通过完整性校验、工程重渲染、确定性指标及多模态裁判评分；17 组前沿模型与框架配置的三轮测评中，榜首 Claude Opus 5.6 均分仅 62.34/100。",
+          "takeaway": "70.5% 的零分源于交付缺失或未过校验门控，而感知与理解仍是首要错误来源。这警示在落地长程多模态智能体时，除优化底层音画联合感知外，还需重点加固产出完整性与门控自检机制。",
+          "history_connection": "继近期关于智能体运行框架（Harness）解剖及 HyperCLOVA X OMNI 等音视频工具调用代理的进展后，本研究将评估重心从基础多模态交互推进至长程专业制作闭环的工程可靠性。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses",
+              "url": "https://arxiv.org/abs/2612.33998"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Napster – Visible AI Agents with Voice, Video and Memory",
+              "url": "https://www.napster.com"
+            },
+            {
+              "date": "2026-12-31",
+              "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+              "url": "https://huggingface.co/papers/2612.43893"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "stats": {
+      "fastModel": "deepseek/deepseek-v4-flash",
+      "strongModel": "google/gemini-4-hydrogen",
+      "dualModel": true,
+      "callsUsed": 11,
+      "maxCalls": 20,
+      "clusterMergedCount": 0,
+      "enrichedCount": 8,
+      "stages": {
+        "clusterAndRank": "ok",
+        "batchSummaries": "ok",
+        "deepEnrichment": "ok",
+        "executiveSynthesis": "ok"
+      },
+      "errors": []
+    }
+  },
+  "sections": {
+    "agentMemory": [
+      {
+        "kind": "paper",
+        "arxivId": "2612.50504",
+        "title": "What Aggregate Accuracy Hides in Multimodal Agent Memory",
+        "url": "https://arxiv.org/abs/2612.50504",
+        "pdfUrl": "https://arxiv.org/pdf/2612.50504",
+        "description": "[Congwen Liang, Quan Zhou, Yaoyu Jiang et al.] A single end-to-end accuracy mean has become the de facto gold standard for multimodal agent memory. Yet one summary score conflates mismatched setups, cancels opposing answer changes under aligned conditions, and hides errors across storage, retrieval, and...",
+        "source": "arXiv",
+        "metric": 1798724938000,
+        "metricLabel": "arXiv · 2026-12-31",
+        "publishedAt": "2026-12-31T13:48:58Z",
+        "memoryScore": 17,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "mem-1",
+        "aiScore": 8.5,
+        "zhSummary": "指出多模态智能体记忆评估中单一端到端准确率均值掩盖了细粒度性能差异，需更细致的指标。",
+        "deepRead": {
+          "title": "拆解多模态 Agent 记忆：单一均值掩盖的瓶颈",
+          "background": "多模态 Agent 记忆评测常以单一准确率均值为金标准，这会混淆不对齐的实验设置，使正负答案翻转相互抵消，从而掩盖存储、检索与推理阶段的真实错误。",
+          "mechanism": "论文提出干预式框架 MM-MemAudit，在控制截断、图像负载与真值历史下追踪答案变化。评测显示：对齐配置后，8B 摘要代理多耗 3-4 倍写入 token 仍未击败保留原文的 LiteReopen；检索图像帧仅微增 0.6% 均值，却致 20.8% 答案翻转并大部抵消，干扰纯文本问题。为此采用“纯文本拒答再检图”（触发率 21.2%），超越纯文本与全图方案 2.8 与 1.7 个百分点；且即便注入完整状态历史，69%-83% 错误依然存在。",
+          "takeaway": "评估应转向答案翻转与真值归因；系统设计宜保留原始记录、按需检索图像并强化状态推理。",
+          "history_connection": "呼应 12-29 归档对记忆评估失真的审计，本文将问题从纯文本检索扩展至多模态存储开销与跨模态检索干扰。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-29",
+              "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+              "url": "https://arxiv.org/abs/2612.43880"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Napster – Visible AI Agents with Voice, Video and Memory",
+              "url": "https://www.napster.com"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.40465"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.49782",
+        "title": "Decision instability beyond retrieval metrics in consolidated agent memory",
+        "url": "https://arxiv.org/abs/2612.49782",
+        "pdfUrl": "https://arxiv.org/pdf/2612.49782",
+        "description": "[Unmesa Ray, JeeWoong Park] Language agents increasingly consolidate stored experiences to operate under bounded memory, yet consolidated memory is commonly evaluated by whether relevant information remains retrievable. We show that retrieval preservation does not imply preservation o...",
+        "source": "arXiv",
+        "metric": 1798692116000,
+        "metricLabel": "arXiv · 2026-12-31",
+        "publishedAt": "2026-12-31T04:41:56Z",
+        "memoryScore": 13,
+        "tags": [
+          "Memory Architecture",
+          "Continual / Experience"
+        ],
+        "id": "mem-2",
+        "aiScore": 8,
+        "zhSummary": "探讨语言智能体在有限记忆下整合经验后，决策稳定性超越传统检索指标评估的必要性。",
+        "deepRead": {
+          "title": "超越检索指标：整合Agent记忆中的决策不稳定性",
+          "background": "语言智能体常整合历史经验以适配有限记忆，但现有评估多局限于信息是否仍可被检索。研究证明，检索指标的稳定并不意味着记忆所支持的个体决策得以保留。",
+          "mechanism": "研究者通过固定查询与标签的受控实验追踪“表征—检索—决策”链路。尽管原始与整合记忆的 Hit@3 均为 87.06% 且下游准确率相近，整合却重组了证据，使跨条件决策不一致率高出同记忆基线 5.24 个百分点（跨模型汇总为 5.40 个百分点）。交叉控制表明检索经验身份变化是主因，且不稳定集中于特定脆弱样本（替换消费模型与检索器时复现频率高出预期 3.88 倍与 5.48 倍），并在另一整合任务中复现。",
+          "takeaway": "聚合检索率与任务准确率无法保证个体决策一致，未来构建和验证整合记忆系统需引入决策级评估指标。",
+          "history_connection": "与近期超越召回率评估隐私边界的 Auth2State 相似，本研究同样突破单一检索指标局限，为 letta-memgpt 等分层记忆系统的可靠性评估补齐了决策维度。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-27",
+              "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+              "url": "https://arxiv.org/abs/2612.36145"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "brooks-fedor61/letta-memgpt",
+              "url": "https://github.com/brooks-fedor61/letta-memgpt"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.40465"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.49238",
+        "title": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+        "url": "https://arxiv.org/abs/2612.49238",
+        "pdfUrl": "https://arxiv.org/pdf/2612.49238",
+        "description": "[Olivier Sagit] Can compact latent prediction, learned motor reflexes and episodic planning be decoupled without sacrificing zero-shot transfer? We study this question with OS-JEPA, a modular agent trained in MiniGrid exclusively in empty rooms, with no demonstrations, no ...",
+        "source": "arXiv",
+        "metric": 1798658401000,
+        "metricLabel": "arXiv · 2026-12-30",
+        "publishedAt": "2026-12-30T19:20:01Z",
+        "memoryScore": 8,
+        "tags": [
+          "Memory Architecture"
+        ],
+        "id": "mem-3",
+        "aiScore": 7.5,
+        "zhSummary": "提出紧凑JEPA模型解耦潜在预测、运动反射与情景规划，实现零样本分层控制。",
+        "deepRead": {
+          "title": "OS-JEPA：冻结反射与情景规划的零样本分层控制",
+          "background": "针对潜在预测、运动反射与情景规划能否解耦的问题，作者提出 OS-JEPA。仅在空房间无演示训练时，PPO 与 LeJEPA+PPO 在 DoorKey 和 Unlock 任务零样本成功率为 0.0%。",
+          "mechanism": "该方案以 60,680 参数的 RGB 编码器与门控预测器构建无奖励世界模型，并由 ACS2-ego 试错习得 27–35 条可读自我中心反射规则后冻结；情景图据此分配子目标并触发无标签通用交互原语。控制时无需预测器，仅凭 7,760 参数编码器即在 8 项非 FourRooms 任务获 100% 成功率，FourRooms 达 66.8%（RGB）与 64.0%（符号）。",
+          "takeaway": "潜在预测精度与控制有效性并非同一属性：安全环境中冻结反射与情景记忆已足够，单步预测先验反而有害，预测器更适用于高风险想象推演（基于全网格观测假设）。",
+          "history_connection": "对比近日内置世界模型驱动零样本操控的 WorldRUA，本文进一步验证了控制期剥离世界模型预测器的轻量化路线。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+              "url": "https://huggingface.co/papers/2612.38306"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+              "url": "https://arxiv.org/abs/2612.36145"
+            },
+            {
+              "date": "2026-12-26",
+              "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+              "url": "https://arxiv.org/abs/2612.36217"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      }
+    ],
+    "repos": [
+      {
+        "kind": "repo",
+        "title": "KeygraphHQ/shannon",
+        "url": "https://github.com/KeygraphHQ/shannon",
+        "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+        "source": "GitHub Trending",
+        "language": "TypeScript",
+        "metric": 56064,
+        "starsToday": 207,
+        "metricLabel": "★ 56,064 (+207 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-1",
+        "aiScore": 8,
+        "zhSummary": "Shannon是面向Web应用和API的AI渗透测试工具，分析源码并执行真实漏洞利用。"
+      },
+      {
+        "kind": "repo",
+        "title": "opendatalab/MinerU",
+        "url": "https://github.com/opendatalab/MinerU",
+        "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+        "source": "GitHub Trending",
+        "language": "Python",
+        "metric": 90681,
+        "starsToday": 968,
+        "metricLabel": "★ 90,681 (+968 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "recurring": true,
+        "lastSeenDate": "2026-12-28",
+        "id": "gh-2",
+        "aiScore": 9,
+        "zhSummary": "MinerU将PDF和Office等复杂文档转换为LLM就绪的markdown/JSON，供智能体工作流使用。",
+        "deepRead": {
+          "title": "MinerU 4.x：面向智能体工作流的复杂文档解析引擎",
+          "background": "PDF、扫描件及各类办公文档排版异构，包含大量表格、公式与图表，直接输入大模型或智能体极易丢失版面结构并引发上下文过载。",
+          "mechanism": "OpenDataLab 开源的 MinerU（GitHub 超 9 万星，已演进至 4.x 稳定版）支持解析 PDF/OFD、Office/WPS/iWork、LaTeX、EPUB 及网页等格式，并结合 OCR 提取文本、表格、公式与图表，转换为 Markdown 或结构化 JSON。针对 Agent 场景，项目提供了 SKILL.md 技能规范与 CLI 工具（mineru parse、mineru-kit），默认截取前 10 页并支持基于游标的分页增量解析、本地缓存复用及原页/块级溯源引用。",
+          "takeaway": "将复杂多格式文档解析封装为支持分页按需加载与块级引用的标准 Agent Skill，可帮助智能体在控制上下文开销的同时提升长文档处理的准确度与可追溯性。",
+          "history_connection": "",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-25",
+              "title": "earendil-works/pi",
+              "url": "https://github.com/earendil-works/pi"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "nexu-io/opentv",
+              "url": "https://github.com/nexu-io/opentv"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "ruvnet/ruflo",
+              "url": "https://github.com/ruvnet/ruflo"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "repo",
+        "title": "hatchet-dev/hatchet",
+        "url": "https://github.com/hatchet-dev/hatchet",
+        "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+        "source": "GitHub Trending",
+        "language": "Go",
+        "metric": 8808,
+        "starsToday": 35,
+        "metricLabel": "★ 8,808 (+35 today)",
+        "publishedAt": "",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-3",
+        "aiScore": 7,
+        "zhSummary": "Hatchet是用于后台任务、AI智能体和持久化工作流编排的引擎。"
+      },
+      {
+        "kind": "repo",
+        "title": "DeadInternetStudios/wet-pixels",
+        "url": "https://github.com/DeadInternetStudios/wet-pixels",
+        "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+        "source": "GitHub Rising",
+        "language": "Python",
+        "metric": 4090,
+        "metricLabel": "★ 4,090",
+        "publishedAt": "2026-12-30T17:21:59Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-4",
+        "aiScore": 6,
+        "zhSummary": "wet-pixels提供AI智能体技能和Python工具包，为像素艺术添加实时3D光照和天气效果。"
+      },
+      {
+        "kind": "repo",
+        "title": "AliSharjeell/BUADive",
+        "url": "https://github.com/AliSharjeell/BUADive",
+        "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+        "source": "GitHub Rising",
+        "language": "Rust",
+        "metric": 1461,
+        "metricLabel": "★ 1,461",
+        "publishedAt": "2026-12-25T15:26:17Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "gh-5",
+        "aiScore": 7,
+        "zhSummary": "BUADive是基于Rust构建的超快计算机使用智能体，支持语音交互和任务中途改主意。"
+      }
+    ],
+    "hackernews": [
+      {
+        "kind": "discussion",
+        "hnId": "51130170",
+        "title": "Claude Sift Beacon Evidence",
+        "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+        "hnUrl": "https://news.ycombinator.com/item?id=51130170",
+        "description": "1347 points · 2 comments",
+        "source": "Hacker News",
+        "metric": 1347,
+        "metricLabel": "▲ 1347",
+        "comments": 2,
+        "publishedAt": "2026-12-31T08:50:46Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-1",
+        "aiScore": 9,
+        "zhSummary": "Claude Sift信标证据相关讨论，高热度但具体内容未提供。",
+        "deepRead": {
+          "title": "Claude 桌面端缓存实证：Sift 明文接收对话标题",
+          "background": "Anthropic 虽在公开清单中将 Sift Science 列为反欺诈子处理商，但开发者通过提取 macOS 版 Claude Desktop 的本地 Chromium 缓存，暴露出该集成存在隐蔽追踪与隐私元数据泄露风险。",
+          "mechanism": "仓库公开了两份原始缓存（含 Sift TLS 证书链与哈希校验）及 macOS 本地自查脚本。证据显示，客户端通过第一方 CNAME 伪装（s-cdn.anthropic.com 指向 b-0.hexagon-cdn.com）加载内嵌 fingerprintjs2 的 s.js；其默认 GIF 信标在传输账号会话 ID、对话 UUID 及约 75 项设备指纹的同时，还将明文私人对话标题一并回传（不含消息正文）。",
+          "takeaway": "AI 客户端接入第三方风控遥测时，默认采集的页面标题和 URL 往往隐含高敏用户意图；工程实现上应剥离第三方脚本对会话元数据的读取权限，避免 CNAME 伪装叠加默认信标引发隐私越界。",
+          "history_connection": "",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-29",
+              "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+              "url": "https://arxiv.org/abs/2612.44151"
+            },
+            {
+              "date": "2026-12-23",
+              "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+              "url": "https://arxiv.org/abs/2612.34037"
+            },
+            {
+              "date": "2026-12-31",
+              "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+              "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026"
+            }
+          ],
+          "hasComments": true,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51130327",
+        "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+        "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
+        "hnUrl": "https://news.ycombinator.com/item?id=51130327",
+        "description": "502 points · 513 comments",
+        "source": "Hacker News",
+        "metric": 502,
+        "metricLabel": "▲ 502",
+        "comments": 513,
+        "publishedAt": "2026-12-31T09:16:33Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-2",
+        "aiScore": 8,
+        "zhSummary": "斯里兰卡机构训练人员用AI生成仇恨内容涌入英国，引发广泛关注。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51138850",
+        "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+        "url": "https://twitter.com/thdxr/status/2138493207973376212",
+        "hnUrl": "https://news.ycombinator.com/item?id=51138850",
+        "description": "371 points · 146 comments",
+        "source": "Hacker News",
+        "metric": 371,
+        "metricLabel": "▲ 371",
+        "comments": 146,
+        "publishedAt": "2026-12-31T21:12:35Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-3",
+        "aiScore": 7.5,
+        "zhSummary": "Opus 5.6拒绝参与关于Anthropic或Dario的玩笑，引发社区讨论。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51137223",
+        "title": "Every new Democrat in the House has campaign money from people at Anthropic",
+        "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
+        "hnUrl": "https://news.ycombinator.com/item?id=51137223",
+        "description": "314 points · 176 comments",
+        "source": "Hacker News",
+        "metric": 314,
+        "metricLabel": "▲ 314",
+        "comments": 176,
+        "publishedAt": "2026-12-31T19:00:34Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-4",
+        "aiScore": 7,
+        "zhSummary": "报道称每位新民主党众议员都有来自Anthropic人员的竞选资金。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51128612",
+        "title": "Request Your Claude Data",
+        "url": "https://declauding.org/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51128612",
+        "description": "284 points · 45 comments",
+        "source": "Hacker News",
+        "metric": 284,
+        "metricLabel": "▲ 284",
+        "comments": 45,
+        "publishedAt": "2026-12-31T04:22:03Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-5",
+        "aiScore": 7,
+        "zhSummary": "用户可请求获取自己的Claude数据，相关讨论热度高。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51133791",
+        "title": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
+        "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51133791",
+        "description": "255 points · 263 comments",
+        "source": "Hacker News",
+        "metric": 255,
+        "metricLabel": "▲ 255",
+        "comments": 263,
+        "publishedAt": "2026-12-31T15:09:24Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-6",
+        "aiScore": 8,
+        "zhSummary": "OpenAI三个月亏损超过Anthropic历史总亏损，引发热议。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51132881",
+        "title": "\"Good Enough\" Local Inference on Mac",
+        "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51132881",
+        "description": "255 points · 152 comments",
+        "source": "Hacker News",
+        "metric": 255,
+        "metricLabel": "▲ 255",
+        "comments": 152,
+        "publishedAt": "2026-12-31T14:04:36Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-7",
+        "aiScore": 7,
+        "zhSummary": "讨论Mac上“足够好”的本地推理方案，关注本地模型性能。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51129158",
+        "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+        "url": "https://www.hallattorneys.com/dockets/anthropic",
+        "hnUrl": "https://news.ycombinator.com/item?id=51129158",
+        "description": "205 points · 48 comments",
+        "source": "Hacker News",
+        "metric": 205,
+        "metricLabel": "▲ 205",
+        "comments": 48,
+        "publishedAt": "2026-12-31T05:56:02Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-8",
+        "aiScore": 7.5,
+        "zhSummary": "针对Anthropic Claude Desktop的隐私集体诉讼投诉。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51139409",
+        "title": "Ask HN: Good alternatives to Claude?",
+        "url": "https://news.ycombinator.com/item?id=51139409",
+        "hnUrl": "https://news.ycombinator.com/item?id=51139409",
+        "description": "196 points · 140 comments",
+        "source": "Hacker News",
+        "metric": 196,
+        "metricLabel": "▲ 196",
+        "comments": 140,
+        "publishedAt": "2026-12-31T22:05:00Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-9",
+        "aiScore": 6.5,
+        "zhSummary": "用户询问Claude的替代品，引发推荐讨论。"
+      },
+      {
+        "kind": "discussion",
+        "hnId": "51129875",
+        "title": "California outlaws free AI tools that won't tag your pictures",
+        "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+        "hnUrl": "https://news.ycombinator.com/item?id=51129875",
+        "description": "190 points · 99 comments",
+        "source": "Hacker News",
+        "metric": 190,
+        "metricLabel": "▲ 190",
+        "comments": 99,
+        "publishedAt": "2026-12-31T08:00:01Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hn-10",
+        "aiScore": 7,
+        "zhSummary": "加州立法禁止不标注图片的免费AI工具，涉及版权与透明度。"
+      }
+    ],
+    "papers": [
+      {
+        "kind": "paper",
+        "arxivId": "2612.48479",
+        "title": "R-DiT: Recursive Diffusion Transformers",
+        "url": "https://huggingface.co/papers/2612.48479",
+        "pdfUrl": "https://arxiv.org/pdf/2612.48479",
+        "description": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost ...",
+        "source": "HF Papers",
+        "metric": 25,
+        "metricLabel": "⬆ 25",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 4,
+        "tags": [
+          "Continual / Experience"
+        ],
+        "id": "hf-1",
+        "aiScore": 7,
+        "zhSummary": "R-DiT提出递归扩散Transformer，通过递归估计提升扩散模型效率。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.47186",
+        "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+        "url": "https://huggingface.co/papers/2612.47186",
+        "pdfUrl": "https://arxiv.org/pdf/2612.47186",
+        "description": "Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations. Existing explicit 3D memories associate surfaces by noisy 3D proximity and suffer from false splits/merges and ...",
+        "source": "HF Papers",
+        "metric": 14,
+        "metricLabel": "⬆ 14",
+        "publishedAt": "2026-12-28T19:00:00.000Z",
+        "memoryScore": 9,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "hf-2",
+        "aiScore": 7,
+        "zhSummary": "WorldBind使用Surfel锚定记忆实现持久世界生成，解决视角变化下的场景一致性。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.47164",
+        "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+        "url": "https://huggingface.co/papers/2612.47164",
+        "pdfUrl": "https://arxiv.org/pdf/2612.47164",
+        "description": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot con...",
+        "source": "HF Papers",
+        "metric": 108,
+        "metricLabel": "⬆ 108",
+        "publishedAt": "2026-12-28T19:00:00.000Z",
+        "memoryScore": 3,
+        "tags": [
+          "Agent Memory"
+        ],
+        "id": "hf-3",
+        "aiScore": 9,
+        "zhSummary": "WoRV-0通过模拟演示实现原生机器人控制，具备记忆和推理能力。",
+        "deepRead": {
+          "title": "WoRV-0：融合记忆与推理的 9B 机器人控制模型",
+          "background": "在需记忆与推理的 RoboMME 任务上，GPT-6 Astra 零样本成功率达 92.1%，而开源机器人控制 VLM 仅 2.6%–18.5%。",
+          "mechanism": "WoRV-0 利用数据引擎记录仿真专家的观察、记忆与决策，监督 9B 模型记住不可见线索并从结果归纳规则，通过文本表征 Adaptive Keypose 指定移动方式与反馈时机。经 2.6 万条演示、401 H200 GPU 小时训练，单权重在 RoboMME 达 93.1%、Mind2Act Clean 验证集获 33.8、LIBERO-PRO 达 71.5%，训练算力与每回合模型耗时约为 PEAR 的 1/82 与 1/84。",
+          "takeaway": "项目已开源权重、代码与数据，表明过程级仿真监督结合文本动作表征，能让轻量开源 VLM 以极低成本胜任具身推理控制。",
+          "history_connection": "相较近期归档的 Microduck（Isaac Sim 智能体控制指南），本作将仿真进一步用作过程监督数据引擎，内化了轻量模型的记忆与推理能力。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-22",
+              "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+              "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+              "url": "https://github.com/CyberTofue/Superintelligence-1"
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Can Video Generation Models Really Learn to Reason?",
+              "url": "https://huggingface.co/papers/2612.19990"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.48994",
+        "title": "Omni Agents' Last Exam",
+        "url": "https://huggingface.co/papers/2612.48994",
+        "pdfUrl": "https://arxiv.org/pdf/2612.48994",
+        "description": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchma...",
+        "source": "HF Papers",
+        "metric": 94,
+        "metricLabel": "⬆ 94",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 2,
+        "tags": [],
+        "id": "hf-4",
+        "aiScore": 8.5,
+        "zhSummary": "Omni Agents' Last Exam评估多模态智能体独立完成真实世界任务的能力。",
+        "deepRead": {
+          "title": "OmniALE：专业音视频工作流的多模态智能体基准",
+          "background": "现有评测多局限于音视频问答、孤立媒体编辑或非音画协同的软件任务，未能衡量智能体在真实专业制作中完成多步依赖决策与交付生产级成品的能力。",
+          "mechanism": "OmniALE 包含 8 大领域共 88 项强依赖音画协同的长程任务。智能体运行在集成专业媒体软件与 24 个本地专用模型的统一 GPU 环境中，由宿主机验证器通过完整性校验、工程重渲染、确定性指标及多模态裁判评分；17 组前沿模型与框架配置的三轮测评中，榜首 Claude Opus 5.6 均分仅 62.34/100。",
+          "takeaway": "70.5% 的零分源于交付缺失或未过校验门控，而感知与理解仍是首要错误来源。这警示在落地长程多模态智能体时，除优化底层音画联合感知外，还需重点加固产出完整性与门控自检机制。",
+          "history_connection": "继近期关于智能体运行框架（Harness）解剖及 HyperCLOVA X OMNI 等音视频工具调用代理的进展后，本研究将评估重心从基础多模态交互推进至长程专业制作闭环的工程可靠性。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-24",
+              "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses",
+              "url": "https://arxiv.org/abs/2612.33998"
+            },
+            {
+              "date": "2026-12-28",
+              "title": "Napster – Visible AI Agents with Voice, Video and Memory",
+              "url": "https://www.napster.com"
+            },
+            {
+              "date": "2026-12-31",
+              "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+              "url": "https://huggingface.co/papers/2612.43893"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.45391",
+        "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+        "url": "https://huggingface.co/papers/2612.45391",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45391",
+        "description": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may...",
+        "source": "HF Papers",
+        "metric": 79,
+        "metricLabel": "⬆ 79",
+        "publishedAt": "2026-12-27T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [
+          "Memory Architecture",
+          "Continual / Experience"
+        ],
+        "id": "hf-5",
+        "aiScore": 8,
+        "zhSummary": "Reelvolve通过递归自进化代码-视频智能体，改进代码与视频模型的协作。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.47620",
+        "title": "Learning the dynamics of clinical trajectories during hospitalization",
+        "url": "https://huggingface.co/papers/2612.47620",
+        "pdfUrl": "https://arxiv.org/pdf/2612.47620",
+        "description": "Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. During hospitalization, this challenge is compoun...",
+        "source": "HF Papers",
+        "metric": 67,
+        "metricLabel": "⬆ 67",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-6",
+        "aiScore": 6.5,
+        "zhSummary": "学习住院期间临床轨迹动态，整合异构数据为统一患者表征。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.48821",
+        "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+        "url": "https://huggingface.co/papers/2612.48821",
+        "pdfUrl": "https://arxiv.org/pdf/2612.48821",
+        "description": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit re...",
+        "source": "HF Papers",
+        "metric": 51,
+        "metricLabel": "⬆ 51",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-7",
+        "aiScore": 8,
+        "zhSummary": "SkyCUA采用双系统架构减少推理延迟，实现实时计算机使用智能体。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.48633",
+        "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+        "url": "https://huggingface.co/papers/2612.48633",
+        "pdfUrl": "https://arxiv.org/pdf/2612.48633",
+        "description": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but ...",
+        "source": "HF Papers",
+        "metric": 43,
+        "metricLabel": "⬆ 43",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 2,
+        "tags": [],
+        "id": "hf-8",
+        "aiScore": 7.5,
+        "zhSummary": "Youtu-VL-GUI是紧凑的纯GUI智能体，仅通过截图和键鼠控制多系统。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.46430",
+        "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+        "url": "https://huggingface.co/papers/2612.46430",
+        "pdfUrl": "https://arxiv.org/pdf/2612.46430",
+        "description": "Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To br...",
+        "source": "HF Papers",
+        "metric": 27,
+        "metricLabel": "⬆ 27",
+        "publishedAt": "2026-12-28T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [
+          "Memory Architecture"
+        ],
+        "id": "hf-9",
+        "aiScore": 7,
+        "zhSummary": "VisualFD-27k构建27k小时音视频全双工对话数据集，支持流式因果视觉-语音生成。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.45939",
+        "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+        "url": "https://huggingface.co/papers/2612.45939",
+        "pdfUrl": "https://arxiv.org/pdf/2612.45939",
+        "description": "Looped Transformers repeatedly apply a shared block of layers per token, which inherently entails parameter reuse. Although recent looped LLMs report higher accuracy alongside shorter Chain-of-Thought (CoT) responses, prior studies do not isolate the effect...",
+        "source": "HF Papers",
+        "metric": 21,
+        "metricLabel": "⬆ 21",
+        "publishedAt": "2026-12-28T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-10",
+        "aiScore": 7,
+        "zhSummary": "研究循环Transformer是否真正减少推理LLM的思维链长度，探讨参数复用影响。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.47616",
+        "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
+        "url": "https://huggingface.co/papers/2612.47616",
+        "pdfUrl": "https://arxiv.org/pdf/2612.47616",
+        "description": "Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. Sparse line structures make reliable endpoint corresponden...",
+        "source": "HF Papers",
+        "metric": 19,
+        "metricLabel": "⬆ 19",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [
+          "Continual / Experience"
+        ],
+        "id": "hf-11",
+        "aiScore": 6,
+        "zhSummary": "学习运动对应关系用于生成线条动画中间帧，保持线条清晰。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.48731",
+        "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
+        "url": "https://huggingface.co/papers/2612.48731",
+        "pdfUrl": "https://arxiv.org/pdf/2612.48731",
+        "description": "Current approaches to reinforcing physical understanding in multimodal large language models (MLLMs) follow two tracks: physical question answering (QA) training and agentic robot training. The former scales easily but lacks physical interaction; the latter...",
+        "source": "HF Papers",
+        "metric": 14,
+        "metricLabel": "⬆ 14",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-12",
+        "aiScore": 7.5,
+        "zhSummary": "VisionCoder通过将世界重建为可执行代码来增强多模态大模型的物理理解。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.48085",
+        "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+        "url": "https://huggingface.co/papers/2612.48085",
+        "pdfUrl": "https://arxiv.org/pdf/2612.48085",
+        "description": "Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation. Yet weaving them faces moving head versus fixed robot cameras, unstructured narrations and artic...",
+        "source": "HF Papers",
+        "metric": 11,
+        "metricLabel": "⬆ 11",
+        "publishedAt": "2026-12-29T19:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "hf-13",
+        "aiScore": 6.5,
+        "zhSummary": "WeaveWAM融合公共人类和机器人数据，构建因果世界动作模型。"
+      },
+      {
+        "kind": "paper",
+        "arxivId": "2612.46912",
+        "title": "StreamingR2V: Towards Long and Interactive Reference-to-Video Generation",
+        "url": "https://huggingface.co/papers/2612.46912",
+        "pdfUrl": "https://arxiv.org/pdf/2612.46912",
+        "description": "Reference-to-video (R2V) generation renders user-specified subjects faithfully, but only within a short clip whose reference set is fixed before generation begins. In practice, however, subjects often enter or leave partway through a shot, and users need in...",
+        "source": "HF Papers",
+        "metric": 10,
+        "metricLabel": "⬆ 10",
+        "publishedAt": "2026-12-28T19:00:00.000Z",
+        "memoryScore": 2,
+        "tags": [
+          "Memory Architecture"
+        ],
+        "id": "hf-14",
+        "aiScore": 6.5,
+        "zhSummary": "StreamingR2V支持长时交互式参考视频生成，动态更新参考集。"
+      }
+    ],
+    "news": [
+      {
+        "kind": "article",
+        "title": "Grok 5 and River-1-Base",
+        "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+        "description": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on ...",
+        "source": "Simon Willison",
+        "metric": 1798760016000,
+        "metricLabel": "Simon Willison",
+        "publishedAt": "2026-12-31T23:33:36.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "news-1",
+        "aiScore": 8.5,
+        "zhSummary": "2026年末两家实验室发布Grok 5和River-1-Base模型，SpaceX Super Intelligence更名。",
+        "deepRead": {
+          "title": "Grok 5 与 River-1-Base 岁末同日发布",
+          "background": "2026 年末，SpaceX Super Intelligence 与前 xAI 联合创始人创立的 River 同日发布前沿大模型，分别展示闭源极限算力与极简开源路线。",
+          "mechanism": "Grok 5 是 1.8T 参数循环 Transformer，依托新 C++ 栈与 22 万块 NVIDIA GPU 在 11 天内完成 100T token 训练，GB300 机柜中位功耗达额定值的 86%，Artificial Analysis 得分 60 追平 Gemini 4 Neon。River-1-Base 为 2.66T 参数（52.8B 激活、1M 上下文）开源模型，由 4 人团队基于 GB300 耗时约 60 天、耗资约 750 万美元完成训练。",
+          "takeaway": "底层 C++ 栈与高功耗利用率可将超大规模训练压至十余天，而低激活比大参数架构配合 GB300 集群使 4 人小团队也能以百万美元级成本打造开源基座。",
+          "history_connection": "同日历史归档报道 SpaceX 曾使用 Anthropic AI 训练 Grok，与本次 Grok 5 在外部评分上紧追 Anthropic 顶级模型形成对照。",
+          "community_pulse": "",
+          "historyRefs": [
+            {
+              "date": "2026-12-31",
+              "title": "SpaceX used Anthropic AI to train Grok",
+              "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+            },
+            {
+              "date": "2026-12-25",
+              "title": "google-gemini/demolab",
+              "url": "https://github.com/google-gemini/demolab"
+            },
+            {
+              "date": "2026-12-27",
+              "title": "2026 Year in Review",
+              "url": "https://eugeneyan.com/writing/2026-review"
+            }
+          ],
+          "hasComments": false,
+          "hasBody": true
+        }
+      },
+      {
+        "kind": "article",
+        "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery",
+        "description": "",
+        "source": "Hugging Face",
+        "metric": 1798588800000,
+        "metricLabel": "Hugging Face",
+        "publishedAt": "2026-12-30T00:00:00.000Z",
+        "memoryScore": 0,
+        "tags": [],
+        "id": "news-2",
+        "aiScore": 7,
+        "zhSummary": "Agentic Resource Discovery 1.0和Banyan旨在连接智能体与全球开放数据。"
+      }
+    ]
+  }
+}

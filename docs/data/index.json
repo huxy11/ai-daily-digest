@@ -1,5 +1,12 @@
 [
   {
+    "date": "2027-01-01",
+    "total": 34,
+    "agentMemory": 3,
+    "headline": "记忆审计揭决策失稳，Grok 5交锋开源，Claude陷隐私风波",
+    "llmEnabled": true
+  },
+  {
     "date": "2026-12-31",
     "total": 38,
     "agentMemory": 6,
