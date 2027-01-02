@@ -1,5 +1,12 @@
 [
   {
+    "date": "2027-01-02",
+    "total": 32,
+    "agentMemory": 1,
+    "headline": "全模态超超图突破记忆瓶颈，端侧AI生态升温，Codex曝源码外传",
+    "llmEnabled": true
+  },
+  {
     "date": "2027-01-01",
     "total": 34,
     "agentMemory": 3,

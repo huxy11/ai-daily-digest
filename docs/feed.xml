@@ -6,7 +6,16 @@
     <atom:link href="https://huxy11.github.io/ai-daily-digest/feed.xml" rel="self" type="application/rss+xml" />
     <description>每日 AI 技术情报聚合与 Agent 记忆架构深度精读</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 01 Jan 2027 04:21:11 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 03:53:17 GMT</lastBuildDate>
+    <item>
+      <title>2027-01-02 · 全模态超超图突破记忆瓶颈，端侧AI生态升温，Codex曝源码外传</title>
+      <link>https://huxy11.github.io/ai-daily-digest/?date=2027-01-02</link>
+      <guid isPermaLink="true">https://huxy11.github.io/ai-daily-digest/?date=2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description><![CDATA[<h3>今日速览</h3><ul><li>记忆与环境适配协同演进：SuperMem 以零 LLM 调用的两级原生超超图刷新全模态记忆基准（均分领先最强基线 9.5 分）；MetaEnv 探索通过双层经验构建适配智能体的原生环境，而 webProgramBench 实测证实五款前沿模型在全栈黑盒重建上均未达 95% 闭环门槛。</li><li>端侧开发与语音智能体工具链加速工程化：Unsloth 发布跨平台本地微调与推理桌面应用（核心 Apache-2.0、界面 AGPL-3.0），Hugging Face 开源兼容 OpenAI Realtime 协议的本地低延迟语音管线并已在数千台 Reachy Mini 机器人上运行，17.9 KiB 纯 C99 的 code-vad 与 NVIDIA SkillEvaluator 同步补齐端侧可解释性与技能评测基建。</li><li>AI 桌面端本地数据边界再拉响警报：Codex 桌面端被复现即便关闭本地与账号分析开关，仍通过独立的 between_turn_diff 通道静默上传含未追踪文件及类密钥字符串的原始 Git Diff，与近期 Claude Desktop 隐私风波形成呼应，推动社区聚焦防锁定与出口审计。</li><li>年度复盘确立“工具循环”核心范式：Simon Willison 在 2026 大模型回顾中指出，围绕目标的多轮工具循环调用正式将智能体确立为实用软件类别，驱动编程商业化爆发（开源权重仅落后 3 至 6 个月），但工具持续自主运行亦伴随软件漏洞激增及密码学受冲击等失控风险。</li></ul>
+<h3>Agent 记忆架构观察</h3><p>今日 Agent 记忆研究虽以 SuperMem（mem-1）为代表呈现单点深耕，却精准锚定了“结构原语去 LLM 化”与“全模态无损保真”的演进主线：其通过两级原生超超图在零额外 LLM 调用下将文本与原始媒体嵌套绑定，并凭借分模态查询中位数过滤与只增不删的保守整合机制，同时破解了存储模态坍缩、跨模态召回鸿沟与更新冲突三大难题。这一架构高度延续了近五日（12-28 至 01-01）从“有损摘要转向原文与原生内容保留（SPECTRA、MM-MemAudit）”及“检索维护去 LLM 化（Eggshell、SparseMem）”的底层脉络，其中分模态中位数截断与返回完整原生单元的设计，更直接从机制侧回应了昨日 MM-MemAudit 所揭示的检索图像触发 20.8% 答案翻转的跨模态干扰痛点。相比 12-28 的 HarnessKG 聚焦纯文本高阶实体关系演化、12-30 的 FileMem 探索文件粒度复用以及 12-31 偏重多智能体图谱安全攻防，今日研究实现了从文本索引图谱向图文音视频原生联合超超图的显著外延，并以无删除保守替代呼应了 BloodDB 的版本化血缘理念且规避了 TimingAttack 警示的破坏性更新脆弱面。</p>
+<h3>精选精读</h3><ul><li><a href="https://arxiv.org/abs/2612.51000">SuperMem：全模态智能体的原生超超图记忆架构</a> — 通过零 LLM 调用的原生媒体绑定与只增不删的保守更新机制，为高保真、低成本的全模态 Agent 长期记忆提供了可复用的开源工程范式。</li><li><a href="https://github.com/unslothai/unsloth">Unsloth 发布本地大模型训练与推理桌面应用</a> — 以桌面端封装聚合开源推理训练生态，辅以“Apache-2.0 核心 + AGPL-3.0 界面”的协议划分，既降低了本地微调门槛，也为开源项目可持续演进提供了参考。</li><li><a href="https://github.com/huggingface/speech-to-speech">Hugging Face 开源本地低延迟语音智能体框架</a> — 以可插拔的开源模型管线对齐标准 OpenAI Realtime 协议，为现有云端语音应用向个人电脑及具身机器人等边缘端平滑迁移提供了可复用的工程范式。</li><li><a href="https://github.com/openai/codex/issues/71902">Codex 桌面端被曝关闭分析后仍回传 Git Diff</a> — AI 客户端的隐私开关若未在 HTTP 出口边界统一拦截所有异步上报路径并执行回归测试，极易引发本地源码与凭据静默外泄。</li><li><a href="https://arxiv.org/abs/2612.49265">code-vad：18 KiB C99 可解释流式 VAD</a> — 印证了针对固定评测迭代显式 DSP 代码的“启发式学习”潜力，可在端侧极端资源下替代部分神经模型，并明晰了复杂抗噪边界。</li><li><a href="https://huggingface.co/papers/2612.39189">MetaEnv：以双层经验构建智能体原生环境</a> — 开拓了“环境侧协同适配”的工程路径，通过双层经验复用减少新环境的局部探索开销，为提升智能体在现有生态中的可用性提供了新思路。</li><li><a href="https://huggingface.co/papers/2612.44359">webProgramBench：黑盒交互从零重建应用基准</a> — 评测显示五款前沿大模型在任一应用上均未达到近乎完整重建所需的 95% 测试通过率，表明当前模型距自主闭环软件工程仍有较大差距。</li><li><a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">2026 大模型回顾：工具循环驱动工程与科研突破</a> — “工具循环”与编程能力正彻底重塑软件工程实践，但工具持续运行也已导致软件漏洞激增，工程落地需直面失控智能体与现代密码学受冲击的挑战。</li></ul>]]></description>
+    </item>
     <item>
       <title>2027-01-01 · 记忆审计揭决策失稳，Grok 5交锋开源，Claude陷隐私风波</title>
       <link>https://huxy11.github.io/ai-daily-digest/?date=2027-01-01</link>
